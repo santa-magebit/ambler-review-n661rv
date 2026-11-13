@@ -42,6 +42,7 @@ come from the "Styleguide and Spacing" page (`14714:56317`) and live in
 | `/vault/cards/listaction/` | My Account | Stored Payment Methods | `34266:54872` |
 | `/privacy-settings/` | My Account | Privacy Settings | `34385:27016` |
 | `/about-ambler-surgical/` | CMS Pages | CMS - About Ambler Surgical - 1920px | `34974:1141` |
+| `/ambler-alliance/` | approved, done in claude (section Ambler Alliance - [ADJUSTED]) | CMS - Ambler Alliance - 1920px (1600px `35415:1166`, phone `35420:1481`; client version, copy source: `35406:1037`) | `35418:11058` |
 | `/free-lifetime-repair/` | (section Free Lifetime Repair - Adjusted) | Free Lifetime Repair - Web (client version, copy source: `35098:38806`) | `35122:1207` |
 | `/repair-services/micro-instrument-repair/` | WIP | Repair - Micro Instrument (client's 1600px frame, built with the redesign's components; FAQ answers from the live page) | `35098:38988` |
 | `/repair-services/cryosurgical-handpiece-repair/` | WIP | Repair - Cryosurgical Handpiece (client's 1600px frame, built like Micro Instrument; FAQ answers from the live page) | `35098:39248` |

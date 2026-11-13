@@ -174,8 +174,11 @@
    Phones (mobile 34897:7756): Medium 24/32 title 16px above the list; the navy card runs edge to edge under the
    section, 32px padding, full-width button.
    faq: [{ id, q, a: [paragraphs] | null (answer not written: data-proto), link?: { label, href } }]
-   figma: { section, list, card } node ids. #}
-{% macro faqSection(faq, figma, border="border-y") %}
+   figma: { section, list, card, note? } node ids.
+   card: { title, text } for the contact card (default "Can't find your answer?").
+   note: fine print under the questions, 32px below them (24px on phones), 14/20 in the questions' width
+   (Ambler Alliance 35418:11190); on phones it stays above the navy card. #}
+{% macro faqSection(faq, figma, border="border-y", card=null, note="") %}
 <section class="border-outline bg-menu {{ border }}" data-figma="{{ figma.section }}">
   <div class="container-page flex flex-col gap-4 py-10 md:gap-8">
     <h2 class="text-h3 font-medium text-heading md:text-h2 md:font-bold">Frequently Asked Questions</h2>
@@ -208,11 +211,12 @@
           {% endif %}
         </div>
         {% endfor %}
+        {% if note %}<p class="mt-6 text-sm text-body md:mt-8" {% if figma.note %}data-figma="{{ figma.note }}"{% endif %}>{{ note }}</p>{% endif %}
       </div>
       <div class="-mx-5 -mb-10 flex min-w-0 flex-col items-start gap-6 bg-primary-500 px-5 py-8 md:mx-0 md:mb-0 md:rounded md:p-7" data-figma="{{ figma.card }}">
         <div class="flex flex-col gap-4">
-          <h2 class="text-h3 font-medium text-white md:text-h2 md:font-bold">Can't find your answer?</h2>
-          <p class="text-base text-[#d3dce5] md:text-lg">Our instrument specialists respond within one business day.</p>
+          <h2 class="text-h3 font-medium text-white md:text-h2 md:font-bold">{{ card.title if card else "Can't find your answer?" }}</h2>
+          <p class="text-base text-[#d3dce5] md:text-lg">{{ card.text if card else "Our instrument specialists respond within one business day." }}</p>
         </div>
         {{ arrowButton("Contact Our Team", "/contact/", "", "w-full md:w-auto") }}
       </div>

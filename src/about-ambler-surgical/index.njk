@@ -39,7 +39,7 @@ permalink: /about-ambler-surgical/
     <div class="hidden shrink-0 items-center gap-8 min-[1400px]:flex" data-figma="34974:1166">
       <span aria-hidden="true" class="h-6 w-px bg-outline"></span>
       <a href="#" data-proto class="flex items-center gap-2 text-base font-medium text-primary-500 hover:text-primary-700">Upcoming Meetings{% icon "arrow-narrow-right" %}</a>
-      <a href="#" data-proto class="flex items-center gap-2 text-base font-medium text-primary-500 hover:text-primary-700">Ambler Alliance{% icon "arrow-narrow-right" %}</a>
+      <a href="/ambler-alliance/" class="flex items-center gap-2 text-base font-medium text-primary-500 hover:text-primary-700">Ambler Alliance{% icon "arrow-narrow-right" %}</a>
       <a href="/search/" x-data="catalogSearch" @click.prevent="open()" class="flex items-center gap-2 text-base font-medium text-primary-500 hover:text-primary-700">Cross Reference{% icon "arrow-narrow-right" %}</a>
     </div>
   </div>
@@ -180,6 +180,8 @@ permalink: /about-ambler-surgical/
       <p class="flex-1 text-base text-secondary-200">{{ card.text }}</p>
       {% if card.action == "search" %}
       {{ c.arrowButton(card.button, "/search/", 'x-data="catalogSearch" @click.prevent="open()"') }}
+      {% elif card.href %}
+      {{ c.arrowButton(card.button, card.href) }}
       {% else %}
       {{ c.arrowButton(card.button, "#", "data-proto") }}
       {% endif %}

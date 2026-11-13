@@ -13,6 +13,7 @@ export default {
   "0f5459fa": "/img/0f5459fa.png", // image 195x32
   "0fd85d1e": "/img/0fd85d1e.png", // Fiegert 1 147x40
   "11463f33": "/img/11463f33.png", // image 195x32
+  "14c60877": "/img/14c60877.jpg", // Hero Image Oph 2600x1451 (Ambler Alliance hero handshake, 35406:1106, the 4096px Figma fill scaled down)
   "1582796d": "/img/1582796d.jpg", // MaxAC 20D Lens 1000x963 (Sterilization Products "Ultrasonic Cleaners" card, the 1672px Figma fill as JPEG)
   "17193ea2": "/img/17193ea2.png", // Instrument Pic 750x430 (ENT "Sinus" and "General Nasal" cards, 35406:1338)
   "1907881e": "/img/1907881e.png", // mobile-header 366x258
@@ -51,6 +52,7 @@ export default {
   "568ab6e3": "/img/568ab6e3.jpg", // Hero Image Oph 1125x375 (Sterilization Products hero, 35098:39470)
   "5701dcf9": "/img/5701dcf9.jpg", // Hero 1920x528
   "583abbc0": "/img/583abbc0.jpg", // mobile-header 366x200
+  "5c7a3629": "/img/5c7a3629.jpg", // Instrument Image 1800x1005 (Ambler Alliance "Simplify Surgical Purchasing" band, 35406:1138, the 4096px Figma fill scaled down)
   "5d62af3b": "/img/5d62af3b.png", // mobile-header 366x310
   "622363e5": "/img/622363e5.jpg", // Toothbrush-style cleaning brush 243001BBG, amblersurgical.com product photo 1400x562 (also the "Cleaning Brushes" card)
   "630c4e4c": "/img/630c4e4c.jpg", // mobile-header 366x200

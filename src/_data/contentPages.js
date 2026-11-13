@@ -170,7 +170,7 @@ const about = {
     {
       title: "Broad contract participation.",
       text: "Contracted supplier for HealthTrust, SCA, MAGNET, USPI, Surgery Partners, AmSurg, and GSA. Not on one of these?",
-      link: { label: "Ambler Alliance", proto: true },
+      link: { label: "Ambler Alliance", href: "/ambler-alliance/" },
       after: " offers similar savings.",
     },
   ],
@@ -273,7 +273,7 @@ const about = {
       title: "Ambler Alliance",
       text: "Partner with Ambler Surgical and form an Alliance!",
       button: "Learn More",
-      action: "proto",
+      href: "/ambler-alliance/",
     },
     {
       figma: "34974:1345",
@@ -605,4 +605,82 @@ const cryo = {
   ],
 };
 
-export default { gradients, trust, home, about, repair, lifetime, micro, cryo };
+// ---------------------------------------------------------------------------
+// Ambler Alliance
+
+/**
+ * Ambler Alliance - Adjusted (Figma 35418:11058, 1600px 35415:1166, phone 35420:1481), the client's frame 35406:1037
+ * in the About and Repair Services components. Copy from the client's frame; the FAQ answers it leaves empty come from
+ * amblersurgical.com/ambler-alliance (2026-11-13). The savings figures are the frame's.
+ */
+const alliance = {
+  intro:
+    "Ambler Alliance helps surgical practices and ambulatory surgery centers save on the instruments and supplies they use every day. Enjoy exclusive discounts, predictable pricing, and valuable purchasing benefits, all in one program.",
+  /** Program Highlights (35418:11071): the frame's titles, on one line where they fit (the user, 2026-11-13). */
+  highlights: [
+    { figma: "35418:11077", title: "10% Off Ambler Instruments", text: "Save 10% on Ambler brand reusable surgical instruments." },
+    { figma: "35418:11082", title: "5% Off Eligible Products", text: "Enjoy additional savings on select specialty instruments and surgical products." },
+    { figma: "35418:11087", title: "Annual Price Locks*", text: "Gain greater budget predictability with locked-in discounts and pricing." },
+    { figma: "35418:11092", title: "Free Ground Shipping Over $500", text: "Enjoy complimentary ground shipping on qualifying orders." },
+  ],
+  /** Simplify Surgical Purchasing band (35418:11097). */
+  simplify: {
+    intro: [
+      "Ambler Alliance helps you control supply costs while making it easier to purchase the quality surgical instruments and products your facility needs.",
+      "With Ambler Alliance, you can:",
+    ],
+    bullets: [
+      "Reduce surgical instrument and supply costs.",
+      "Access exclusive discounts on eligible products.",
+      "Plan purchases with greater pricing predictability.",
+      "Receive free ground shipping on qualifying orders.",
+      "Work with knowledgeable surgical instrument specialists.",
+    ],
+  },
+  /** Potential Savings (35418:11125): three example spends; total rows in Medium, the last row is the savings.
+      examples: the column headings (the user asked for headings, 2026-11-13), on phones each card's heading. */
+  savings: {
+    intro: "Make the most of your surgical supply budget with exclusive Ambler Alliance discounts.",
+    examples: ["Example 1", "Example 2", "Example 3"],
+    rows: [
+      { label: "Ambler Brand Instruments", values: ["$10,000", "$30,000", "$60,000"] },
+      { label: "Other Products", values: ["$2,500", "$7,500", "$15,000"] },
+      { label: "Shipping Fees", values: ["$500", "$1,500", "$3,000"] },
+      { label: "Non-Alliance Total", values: ["$13,000", "$39,000", "$78,000"], total: true },
+      { label: "Alliance Pricing", values: ["$11,375", "$34,125", "$68,250"], total: true },
+      { label: "Potential Savings", values: ["$1,625", "$4,875", "$9,750"], savings: true },
+    ],
+  },
+  /** FAQ (35418:11163): the frame's questions. Answers from the live page; it has none on combining discounts. */
+  faq: [
+    {
+      id: "eligible",
+      q: "Who is eligible for Ambler Alliance?",
+      a: ["Ambler Alliance is available to qualifying customers. If your monthly orders average $750 or more, call Ambler Surgical and form an Alliance."],
+    },
+    {
+      id: "products",
+      q: "Which products are included?",
+      a: [
+        "All Ambler brand reusable instruments get 10% off. Distributed product lines, disposables, specialty ophthalmic instruments and cleaning / sterilization products get 5% off, for example Duckworth & Kent, Ocular Instruments, Miltex, Bovie Medical, Oculo-Plastik and PST Trays.",
+        "Volk Optical and Mastel Surgical Instruments do not apply for any additional discount nor the price lock.",
+      ],
+    },
+    {
+      id: "enroll",
+      q: "How do I enroll?",
+      a: ["Call Ambler Surgical at 1-888-407-0006 and form an Alliance, for an annual $500 enrollment fee."],
+      link: { label: "Contact Our Team", href: "/contact/" },
+    },
+    { id: "combine", q: "Can I combine Ambler Alliance with other discounts?", a: null },
+  ],
+  /** Contact card beside the FAQ (35418:11185): the frame's "Make Ambler Your Smarter Source" strip. */
+  card: {
+    title: "Make Ambler Your Smarter Source",
+    text: "Discover how Ambler Alliance can help your surgical practice or ASC save money and simplify purchasing.",
+  },
+  /** Fine print under the FAQ (35418:11190), the frame's disclaimer. */
+  note: "*Ambler Alliance is available to qualifying customers. Discounts apply to eligible products only. Volk Optical and Mastel Surgical Instruments do not apply for any additional discount nor the price lock. Program benefits, pricing, and terms are subject to change. Contact Ambler Surgical for complete details.",
+};
+
+export default { gradients, trust, home, about, repair, lifetime, micro, cryo, alliance };

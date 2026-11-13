@@ -1,0 +1,128 @@
+---
+layout: layouts/base.njk
+title: Ambler Alliance
+permalink: /ambler-alliance/
+---
+{# Ambler Alliance - Adjusted (Figma 35418:11058, 1600px 35415:1166, phone 35420:1481); the URL is the live site's.
+   The client's frame (35406:1037) in the About and Repair Services components:
+   - Hero: the About hero with the frame's handshake photo, mirrored and cropped as in Figma.
+   - Program Highlights: the Repair Services "Why Choose" cards, four in a row from xl, titles on one line where they fit.
+   - Simplify Surgical Purchasing: the About "Why Us?" band with the frame's photo.
+   - Potential Savings: the styleguide CMS table (CMS Spacings 14713:56769); phones get one card per example, like
+     the My Orders phone cards.
+   - FAQ: the Repair Services FAQ with the frame's "Make Ambler Your Smarter Source" as the contact card and its
+     disclaimer as fine print under the questions. It loads closed; the answers are the live page's, and "combine
+     with other discounts" has none yet (data-proto).
+   Data and copy: contentPages.alliance (src/_data/contentPages.js). #}
+{% import "macros/ui.njk" as ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% set al = contentPages.alliance %}
+
+{{ ui.breadcrumbs([{ label: "About Ambler Surgical", href: "/about-ambler-surgical/" }, { label: "Ambler Alliance" }]) }}
+
+{# Hero: Figma's crop of the handshake photo (70% of its width, mirrored), so the hands sit right of the text column:
+   the photo is 142.86% of the hero's width, its middle (52% down, at the hands) on the hero's middle.
+   Phones (35420:1516): unmirrored and zoomed into the photo's right part (238%), clear of the hands, under the phone
+   fade. #}
+{{ c.hero({
+  title: "Ambler Alliance", text: al.intro, figma: "35418:11062", image: "14c60877",
+  fade: contentPages.gradients.aboutFade,
+  photo: "left-[-138%] top-1/2 h-auto w-[238%] max-w-none -translate-y-1/2 md:left-[-1%] md:w-[142.86%] md:-translate-y-[52%] md:-scale-x-100"
+}) }}
+
+{# Program Highlights: the Repair Services "Why Choose" cards. Phones (35420:1521): Bold 28/36 title, cards 16px apart.
+   Titles run on one line and wrap only where the card is too narrow (artifact review 2026-11-13). #}
+<section class="bg-white" aria-labelledby="highlights-title" data-figma="35418:11071">
+  <div class="container-page flex flex-col gap-6 py-10 md:gap-8">
+    <h2 id="highlights-title" class="text-mobile-h1 font-bold text-heading md:text-h2">Program Highlights</h2>
+    <ul class="grid gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
+      {% for h in al.highlights %}
+      <li class="flex min-w-0 [&>*]:flex-1">{{ c.descriptionCard(h.title, h.text, "", h.figma) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# Simplify Surgical Purchasing: the About "Why Us?" band (nurse photo, mirrored in Figma, fading into navy behind the
+   856px text column). Phones (35420:1564): a 240px photo strip above the navy text block. #}
+<section class="relative isolate overflow-hidden bg-primary-500" aria-labelledby="simplify-title" data-figma="35418:11097">
+  <img src="{{ '5c7a3629' | img }}" alt="" loading="lazy" class="relative -z-10 block h-[240px] w-full -scale-x-100 object-cover md:absolute md:inset-y-0 md:left-0 md:h-full lg:w-[65.1%]">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 hidden lg:block" style="background-image: {{ contentPages.gradients.whyFade }}"></div>
+  <div aria-hidden="true" class="absolute inset-0 -z-10 hidden bg-primary-500/85 md:block lg:hidden"></div>
+  <div class="container-page flex pb-10 pt-8 md:py-10 lg:items-center">
+    <div class="flex max-w-[856px] flex-col gap-4 text-base text-white md:gap-7 md:text-lg lg:ml-auto">
+      <h2 id="simplify-title" class="text-h3 font-medium tracking-title text-white md:text-h2 md:font-bold md:tracking-normal">Simplify Surgical Purchasing</h2>
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-3">
+          {% for p in al.simplify.intro %}<p>{{ p }}</p>{% endfor %}
+        </div>
+        <ul class="flex flex-col gap-3">
+          {% for b in al.simplify.bullets %}{% call c.bullet() %}{{ b }}{% endcall %}{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Potential Savings: the frame's three example spends.
+   From md, the styleguide CMS table: 48px rows (24px sides, 16/24 text), white and #f5f8fa in turn, the totals in
+   Medium after an outline line, the savings row navy; amounts right-aligned in three equal columns beside Figma's
+   480px label column (38% of narrower tables).
+   Phones (35425:1522): one card per example, like the My Orders phone cards (label left, amount right, totals Bold
+   after a line), the savings in a navy strip along the bottom.
+   Column headings (artifact review 2026-11-13): the examples numbered, in the light header row of the styleguide
+   table (My Orders table: #f1f5f8, 14/20 heading colour, 60px); on phones each card's heading. #}
+{% set exampleNames = al.savings.examples %}
+<section class="bg-white" aria-labelledby="savings-title" data-figma="35418:11125">
+  <div class="container-page flex flex-col gap-4 py-10 md:gap-8">
+    <div class="flex flex-col gap-4 md:gap-3">
+      <h2 id="savings-title" class="text-mobile-h1 font-bold text-heading md:text-h2">Potential Savings</h2>
+      <p class="max-w-[756px] text-base text-body md:text-lg">{{ al.savings.intro }}</p>
+    </div>
+    {% set rows = al.savings.rows %}
+    <ul class="flex flex-col gap-4 md:hidden" data-figma="35425:1522">
+      {% for i in range(0, 3) %}
+      <li class="flex flex-col gap-2">
+        <h3 class="text-lg font-medium text-ink">{{ exampleNames[i] }}</h3>
+        <dl class="flex flex-col gap-3 border-x border-t border-outline bg-white pt-[23px] text-base text-body">
+          {% for r in rows %}
+          {% if r.savings %}
+          <div class="-mx-px mt-3 flex items-center gap-4 bg-primary-500 px-6 py-3 text-white">
+            <dt class="shrink-0 whitespace-nowrap">{{ r.label }}:</dt>
+            <dd class="min-w-0 flex-1 text-right font-bold tabular-nums">{{ r.values[i] }}</dd>
+          </div>
+          {% else %}
+          <div class="mx-[23px] flex items-start gap-4 {{ 'border-t border-outline pt-3' if r.total and not rows[loop.index0 - 1].total }}">
+            <dt class="shrink-0 whitespace-nowrap text-ink">{{ r.label }}:</dt>
+            <dd class="min-w-0 flex-1 text-right tabular-nums {{ 'font-bold text-ink' if r.total }}">{{ r.values[i] }}</dd>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </dl>
+      </li>
+      {% endfor %}
+    </ul>
+    <table class="hidden w-full table-fixed border-collapse text-left text-base text-body md:table" aria-labelledby="savings-title" data-figma="35418:11129">
+      <colgroup><col class="w-[38%] xl:w-[480px]"><col><col><col></colgroup>
+      <thead>
+        <tr class="bg-secondary-100 text-sm text-heading">
+          <td class="px-6 py-5"></td>
+          {% for name in exampleNames %}<th scope="col" class="px-6 py-5 text-right font-medium">{{ name }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        {% set tint = "bg-primary-500 text-white" if r.savings else ("bg-menu" if loop.index % 2 == 0 else "bg-white") %}
+        {% set weight = "font-medium" if (r.total or r.savings) else "font-normal" %}
+        <tr class="{{ tint }} {{ 'border-t border-outline' if r.total and not rows[loop.index0 - 1].total }}">
+          <th scope="row" class="px-6 py-3 {{ weight }}">{{ r.label }}</th>
+          {% for v in r.values %}<td class="px-6 py-3 text-right tabular-nums {{ weight }}">{{ v }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{# Frequently Asked Questions + "Make Ambler Your Smarter Source" card, the disclaimer under the questions. #}
+{{ c.faqSection(al.faq, { section: "35418:11160", list: "35418:11163", card: "35418:11185", note: "35418:11190" }, "border-y", al.card, al.note) }}

@@ -38,6 +38,9 @@ permalink: /repair-services/micro-instrument-repair/
   scrim: "bg-primary-500/60 md:hidden"
 }) }}
 
+{# Highlights (c.highlights, the user 2026-11-24): the repair pages' eye anchor under the hero. #}
+{{ c.highlights(m.highlights) }}
+
 {# Typical Repair Charges ("Content" 35098:39067, the intro moved into the hero): 36px between the title and the tables.
    The request strip follows the last table with the tables' own gap (24px, 36px from md): #eff7fd (the Free Lifetime
    Repair eligibility card) with the tables' 1px #dde7ee border, one row from md with the title and line on the left
@@ -47,30 +50,11 @@ permalink: /repair-services/micro-instrument-repair/
    the right edge, so the instruments start after the title. Phones: text, then the button full width, the cut-out
    at 60% (359x287) coming in from the top-right corner (corner 40px from the right edge, 170px above the top) and
    running under the button.
-   Tables: Medium 24/32 white header (Bold service name), Regular 18/28 navy rows 64px tall with their 1px bottom line,
-   Bold prices in a 300px column. Phones: 20/28 header, 16/24 rows, 112px price column; names may break after a "/". #}
+   Tables: c.chargeTable (content/macros.njk), shared with the other repair pages. #}
 <section class="bg-white" aria-labelledby="charges-title" data-figma="35098:39067">
   <div class="container-page flex flex-col gap-6 py-10 md:gap-9 md:py-[50px]">
     <h2 id="charges-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold lg:text-h1" data-figma="35098:39069">Typical Repair Charges</h2>
-    {% for box in m.charges %}
-    <table class="w-full table-fixed border-separate border-spacing-0 text-left" data-figma="{{ box.figma }}">
-      <colgroup><col><col class="w-28 md:w-[300px]"></colgroup>
-      <thead>
-        <tr>
-          <th colspan="2" scope="colgroup" class="rounded-t bg-primary-500 px-4 py-3 text-h4 font-normal text-white md:py-4 md:text-h3"><span class="font-bold">{{ box.name }}</span> - {{ box.work }}</th>
-        </tr>
-      </thead>
-      <tbody class="text-base text-primary-500 md:text-lg">
-        {% for row in box.rows %}
-        {% set tint = "bg-menu" if loop.index % 2 == 0 else "bg-white" %}
-        <tr>
-          <th scope="row" class="{{ tint }} {{ 'rounded-bl' if loop.last }} border-b border-l border-outline px-4 pb-[11px] pt-3 font-normal md:pb-[17px] md:pt-[18px]">{{ row[0] | escape | replace("/", "/<wbr>") | safe }}</th>
-          <td class="{{ tint }} {{ 'rounded-br' if loop.last }} border-b border-l border-r border-outline px-4 pb-[11px] pt-3 font-bold md:pb-[17px] md:pt-[18px]">{{ row[1] | money }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    {% endfor %}
+    {% for box in m.charges %}{{ c.chargeTable(box) }}{% endfor %}
     {{ c.requestStrip({
       image: "d61fe469", figma: "35194:1189",
       photo: "left-[calc(100%_-_40px)] top-[-170px] h-[287px] w-[359px] origin-top-left rotate-[29.14deg] md:left-[calc(100%_-_230px)] md:top-[-248px] md:h-[478px] md:w-[598px] lg:left-[calc(100%_-_372px)]"

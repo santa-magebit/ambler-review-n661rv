@@ -1,0 +1,128 @@
+---
+layout: layouts/base.njk
+title: Meeting Schedule
+permalink: /meeting-schedule/
+---
+{# Meeting Schedule: the copy of Figma "Upcoming meetings" (35504:25494), a content reference only (the user,
+   2026-11-24), and the meetings of the live page (amblersurgical.com/upcoming-meetings-schedule): every year from 2026
+   back to 2013, event names linked to their websites where the live page links them. Styled like the rest of the site:
+   - Hero: the shared content hero with the frame's trade show photo (ea0e3c47) and its fade (meetingFade).
+   - Section titles: the site's H2 (Medium 24/32, Bold 32/40 from md) with the styleguide count label (34747:15380).
+   - Tables: the Conditions of Sale / repair price table look: navy header row (SemiBold 16 white, 24px sides),
+     rows white and #f5f8fa in turn, 1px outline lines, 4px corners, 16/24 navy text (Booth in Medium, "–" for none).
+     Phones: each meeting as a stacked row (event in Medium, then dates, location and booth) in the same outline.
+   - Past meetings: the PLP "Search within" field (c.searchField) filtering by event or city (meetingSchedule in
+     content.js), and each year as an FAQ-style accordion row (Medium, orange when open, the chevron icons), the newest
+     open, with a line saying how many meetings and where (g.summary; the matching count while searching). #}
+{% import "macros/ui.njk" as ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% import "plp/macros.njk" as plp_ui with context %}
+{% set m = contentPages.meetings %}
+{% set h2 = "text-h3 font-medium text-heading md:text-h2 md:font-bold" %}
+{% set countLabel = "rounded border border-secondary-200 bg-white px-1 py-0.5 text-sm font-bold text-ink" %}
+
+{# The event name, linked to the event's website (new tab) where the live page links it. #}
+{% macro event(r) %}{% if r[4] %}<a href="{{ r[4] }}" target="_blank" rel="noopener" class="underline-offset-2 hover:text-primary-700 hover:underline">{{ r[1] }}<span class="sr-only"> (opens the event's website in a new tab)</span></a>{% else %}{{ r[1] }}{% endif %}{% endmacro %}
+
+{# A meeting table. year: the past year (rows filter with the search). #}
+{% macro meetingTable(rows, year="") %}
+{% set th = "bg-primary-500 px-3 py-3 text-sm font-semibold text-white md:px-6 md:py-[18px] md:text-base" %}
+{% set td = "border-t border-outline px-3 py-3 md:px-6" %}
+<div class="overflow-hidden rounded border border-outline bg-white">
+  <table class="hidden w-full table-fixed border-collapse text-left md:table">
+    <colgroup><col class="w-[190px] lg:w-[220px]"><col><col class="w-[220px] lg:w-[280px]"><col class="w-[110px] lg:w-[140px]"></colgroup>
+    <thead>
+      <tr>{% for h in ["Dates", "Event", "Location", "Booth"] %}<th scope="col" class="{{ th }} {{ 'border-l border-white/30' if not loop.first }}">{{ h }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody class="text-base text-primary-500">
+      {% for r in rows %}
+      <tr class="{{ 'bg-menu' if loop.index % 2 == 0 else 'bg-white' }}" {% if year %}x-show="match('{{ year }}', {{ loop.index0 }})"{% endif %}>
+        <td class="{{ td }}">{{ r[0] }}</td>
+        <th scope="row" class="{{ td }} border-l font-normal">{{ event(r) }}</th>
+        <td class="{{ td }} border-l">{{ r[2] }}</td>
+        <td class="{{ td }} border-l font-medium">{% if r[3] %}{{ r[3] }}{% else %}<span aria-hidden="true">&ndash;</span><span class="sr-only">No booth</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <ul class="md:hidden">
+    {% for r in rows %}
+    <li class="flex flex-col gap-1 px-4 py-3 {{ 'border-t border-outline' if not loop.first }} {{ 'bg-menu' if loop.index % 2 == 0 else 'bg-white' }}" {% if year %}x-show="match('{{ year }}', {{ loop.index0 }})"{% endif %}>
+      <p class="text-base font-medium text-primary-500">{{ event(r) }}</p>
+      <p class="text-sm text-body">{{ r[0] }} · {{ r[2] }}{% if r[3] %} · Booth <span class="font-medium text-primary-500">{{ r[3] }}</span>{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{{ ui.breadcrumbs([{ label: "About Ambler Surgical", href: "/about-ambler-surgical/" }, { label: "Meeting Schedule" }]) }}
+
+{# Hero: the photo fills the right 70.6% (the frame's 1129 of 1600) from md, its bottom part in view as in the
+   frame's crop; phones: across the hero under the phone fade. #}
+{{ c.hero({
+  title: "Meeting Schedule", text: m.intro, figma: "35504:25541", image: "ea0e3c47",
+  fade: contentPages.gradients.meetingFade,
+  photo: "inset-0 h-full w-full object-cover object-[70%_85%] md:left-auto md:w-[70.6%] md:object-[0%_88%]"
+}) }}
+
+{# Upcoming meetings: the section title with its count, 24px (32px from md) above the table.
+   No meetings scheduled (the user, 2026-11-24): the account pages' empty state (acc.emptyState: white, outline
+   border, centred) with the styleguide illustration "illustration_empty-clock" (17024:402183, 160px), a title, a line
+   and two buttons: "See Past Meetings" (to the section below) and "Contact Our Team". The count label goes. It shows
+   when the list is empty; ?empty previews it, as on My Orders and the Address Book (upcomingMeetings in content.js). #}
+{% set noMeetings %}
+<div class="flex flex-col items-center rounded border border-outline bg-white px-5 py-10 text-center md:px-6 md:py-[60px]">
+  <img src="{{ account.illustrations.emptyClock }}" alt="" width="160" height="160" class="h-40 w-40">
+  <h3 class="mt-6 text-h4 font-medium text-heading md:mt-8 md:text-h3">No Meetings Scheduled Right Now</h3>
+  <p class="mt-2 max-w-[500px] text-base text-body md:text-lg">We're planning our next conferences, trade shows and continuing-education events. Check back soon, or see where we've been.</p>
+  <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row md:mt-8">
+    <a href="#past-title" class="btn-primary">See Past Meetings</a>
+    <a href="/contact/" class="btn-secondary">Contact Our Team</a>
+  </div>
+</div>
+{% endset %}
+<section x-data="upcomingMeetings" class="bg-white" aria-labelledby="upcoming-title" data-figma="35504:25554">
+  <div class="container-page flex flex-col gap-6 py-10 md:gap-8 md:py-[50px]">
+    <h2 id="upcoming-title" class="flex items-center gap-3 {{ h2 }}">Upcoming Meetings{% if m.upcoming.length %}<span x-show="!empty" class="{{ countLabel }}" aria-label="{{ m.upcoming | length }} meetings">{{ m.upcoming | length }}</span>{% endif %}</h2>
+    {% if m.upcoming.length %}
+    <div x-show="!empty">{{ meetingTable(m.upcoming) }}</div>
+    <div x-show="empty" x-cloak>{{ noMeetings | safe }}</div>
+    {% else %}
+    {{ noMeetings | safe }}
+    {% endif %}
+  </div>
+</section>
+
+{# Past meetings: the title and search field on one row from md (search under the title on phones), then the years
+   as accordion rows on a #f5f8fa band, like the FAQ. #}
+<section x-data="meetingSchedule({{ m.search | json }})" class="bg-menu" aria-labelledby="past-title" data-figma="35504:25604">
+  <div class="container-page flex flex-col gap-4 py-10 md:gap-6 md:py-[50px]">
+    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+      <h2 id="past-title" class="scroll-mt-[120px] md:scroll-mt-[160px] xl:scroll-mt-[243px] {{ h2 }}">Past Meetings</h2>
+      {{ c.searchField("Search event or city", "Search past meetings by event or city", "q", "") }}
+    </div>
+    <div>
+      {% for g in m.past %}
+      <div class="border-b border-secondary-200" :class="shown('{{ g.year }}') ? '' : 'hidden'">
+        {% if g.rows.length %}
+        <h3>
+          <button type="button" @click="toggle('{{ g.year }}')" :aria-expanded="isOpen('{{ g.year }}')" aria-controls="year-{{ g.year }}"
+                  class="flex w-full items-center gap-3 py-4 text-left text-h4 font-medium md:text-h3" :class="isOpen('{{ g.year }}') ? 'text-accent' : 'text-ink hover:text-primary-500'">
+            <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span>{{ g.year }}</span>
+              <span class="text-base font-normal text-body" x-show="!searching">{{ g.summary }}</span>
+              <span class="text-base font-normal text-body" x-show="searching" x-cloak x-text="matchLabel('{{ g.year }}')"></span>
+            </span>
+            <span x-show="!isOpen('{{ g.year }}')" x-cloak>{% icon "dropdown" %}</span>
+            <span x-show="isOpen('{{ g.year }}')">{% icon "dropdown-up" %}</span>
+          </button>
+        </h3>
+        <div id="year-{{ g.year }}" x-show="isOpen('{{ g.year }}')" x-collapse><div class="pb-6">{{ meetingTable(g.rows, g.year) }}</div></div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <p x-show="none" x-cloak class="py-4 text-base text-body md:text-lg">No past meetings match &ldquo;<span x-text="q"></span>&rdquo;.</p>
+    </div>
+  </div>
+</section>

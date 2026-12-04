@@ -50,6 +50,7 @@ export default {
   "5266a0eb": "/img/5266a0eb.png", // mobile-header 366x310
   "55dde4bd": "/img/55dde4bd.jpg", // mobile-header 974x522
   "568ab6e3": "/img/568ab6e3.jpg", // Hero Image Oph 1125x375 (Sterilization Products hero, 35098:39470)
+  "56d61c03": "/img/56d61c03.jpg", // amblersurgical.com Diamond_Conversion.jpg 940x370 (Diamond Knife Repair "Blade Conversions" before/after, 35460:3082)
   "5701dcf9": "/img/5701dcf9.jpg", // Hero 1920x528
   "583abbc0": "/img/583abbc0.jpg", // mobile-header 366x200
   "5c7a3629": "/img/5c7a3629.jpg", // Instrument Image 1800x1005 (Ambler Alliance "Simplify Surgical Purchasing" band, 35406:1138, the 4096px Figma fill scaled down)
@@ -128,6 +129,7 @@ export default {
   "d08f4688": "/img/d08f4688.jpg", // img 108x108
   "d1f02355": "/img/d1f02355.jpg", // mobile-header 366x200
   "d61fe469": "/img/d61fe469.png", // mobile-header 496x286
+  "d6c4b784": "/img/d6c4b784.jpg", // amblersurgical.com DiamondRepair1.jpg 1920x850 (Diamond Knife Repair "What Is Rehoning?" before/after, 35460:3077)
   "d6ea96a7": "/img/d6ea96a7.jpg", // Identification roll tape 151004EEA, amblersurgical.com product photo 1400x1067
   "d76b9f33": "/img/d76b9f33.png", // mobile-header 496x286
   "db601ef3": "/img/db601ef3.png", // mobile-header 496x286
@@ -139,9 +141,48 @@ export default {
   "e3e99089": "/img/e3e99089.jpg", // bovie logo 130x44
   "eb36808d": "/img/eb36808d.png", // mobile-header 366x310
   "ec2b7392": "/img/ec2b7392.jpg", // Brand Image 175x44
+  "ea0e3c47": "/img/ea0e3c47.jpg", // image 27 4096x2732 (Meeting Schedule hero trade show booth, 35504:25542, as JPEG 2048px)
   "f188b990": "/img/f188b990.jpg", // Eye Image 2064x492 (Free Lifetime Repair hero)
   "f9ef9b10": "/img/f9ef9b10.jpg", // Hero Image Oph 2600x867 (ENT hero otoscope, 35406:1309, the 4096px Figma fill scaled down)
   "fb1d6319": "/img/fb1d6319.jpg", // Eye Image 1600x800
   "fc756c22": "/img/fc756c22.jpg", // Mini plastic instrument sterilization tray 93-230, amblersurgical.com product photo 1206x1400
   "fc765b3e": "/img/fc765b3e.png", // Rumex_LOGO_97804edd-f911-4b3a-87fb-4434e 162x38
+  "bd561b8b": "/img/bd561b8b.jpg", // 5614E Westcott tenotomy scissors, amblersurgical.com product photo 900x234 (Browse by Type > Scissors)
+  "ce577053": "/img/ce577053.jpg", // 5615E Westcott tenotomy scissors, amblersurgical.com product photo 900x190 (Browse by Type > Scissors)
+  "a4cbde5a": "/img/a4cbde5a.jpg", // 5617E Shepard-Westcott tenotomy scissors, amblersurgical.com product photo 900x207 (Browse by Type > Scissors)
+  "5d4b1531": "/img/5d4b1531.jpg", // 5623E Stevens tenotomy scissors, amblersurgical.com product photo 900x454 (Browse by Type > Scissors)
+  "87f604fb": "/img/87f604fb.jpg", // 5629E Stevens tenotomy scissors, amblersurgical.com product photo 900x466 (Browse by Type > Scissors)
+  "ac258e3e": "/img/ac258e3e.jpg", // 5635E Knapp iris/utility scissors, amblersurgical.com product photo 900x378 (Browse by Type > Scissors)
+  "db2c1a9f": "/img/db2c1a9f.jpg", // 5636E Knapp iris/utility scissors, amblersurgical.com product photo 900x353 (Browse by Type > Scissors)
+  "87a58bb3": "/img/87a58bb3.jpg", // 78-165 Iris scissors, amblersurgical.com product photo 900x356 (Browse by Type > Scissors)
+  "d0e80d37": "/img/d0e80d37.jpg", // 54-501 Olsen-Hegar needle holder/suture scissors, amblersurgical.com product photo 900x464 (Browse by Type > Scissors)
+  "f30aa98e": "/img/f30aa98e.jpg", // 77-256 Brophy gum and suture scissors, amblersurgical.com product photo 900x389 (Browse by Type > Scissors)
+  "6c17e2d3": "/img/6c17e2d3.jpg", // 5698E Littler suture/dissecting scissors, amblersurgical.com product photo 900x338 (Browse by Type > Scissors)
+  "6d23101f": "/img/6d23101f.jpg", // 78-790 Littler suture scissors, amblersurgical.com product photo 900x393 (Browse by Type > Scissors)
+  "cc5bae4c": "/img/cc5bae4c.jpg", // 78-780 Littauer suture scissors, amblersurgical.com product photo 900x418 (Browse by Type > Scissors)
+  "a9f8c143": "/img/a9f8c143.jpg", // 78-761 Lister bandage scissors, amblersurgical.com product photo 900x356 (Browse by Type > Scissors)
+  "59d6c8d5": "/img/59d6c8d5.jpg", // 78-770 Lister bandage scissors, amblersurgical.com product photo 900x333 (Browse by Type > Scissors)
+  "0b4f5cc0": "/img/0b4f5cc0.jpg", // 80-392 Universal bandage scissors, amblersurgical.com product photo 900x281 (Browse by Type > Scissors)
+  "19ccdffb": "/img/19ccdffb.jpg", // 77-641 Dissecting scissors, amblersurgical.com product photo 900x384 (Browse by Type > Scissors)
+  "c1d1bc4e": "/img/c1d1bc4e.jpg", // 78-531 Kaye fine dissecting scissors, amblersurgical.com product photo 900x436 (Browse by Type > Scissors)
+  "df623d71": "/img/df623d71.jpg", // 78-610 Knapp dissecting scissors, amblersurgical.com product photo 900x442 (Browse by Type > Scissors)
+  "73fdaa38": "/img/73fdaa38.jpg", // 78-862 Mayo dissecting scissors, amblersurgical.com product photo 900x353 (Browse by Type > Scissors)
+  "c160197e": "/img/c160197e.jpg", // 78-900 Mayo dissecting scissors, amblersurgical.com product photo 900x267 (Browse by Type > Scissors)
+  "1e998947": "/img/1e998947.jpg", // 79-231 Mayo-Stille dissecting scissors, amblersurgical.com product photo 900x346 (Browse by Type > Scissors)
+  "ae89e41a": "/img/ae89e41a.jpg", // 78-872 Mayo dissecting scissors, amblersurgical.com product photo 900x317 (Browse by Type > Scissors)
+  "37f8fda6": "/img/37f8fda6.jpg", // 78-912 Mayo dissecting scissors, amblersurgical.com product photo 900x289 (Browse by Type > Scissors)
+  "c82d95c9": "/img/c82d95c9.jpg", // 79-333 Metzenbaum dissecting scissors, amblersurgical.com product photo 900x392 (Browse by Type > Scissors)
+  "009e6722": "/img/009e6722.jpg", // 79-352 Metzenbaum dissecting scissors, amblersurgical.com product photo 900x359 (Browse by Type > Scissors)
+  "49441610": "/img/49441610.jpg", // 79-414 Metzenbaum dissecting scissors, amblersurgical.com product photo 900x292 (Browse by Type > Scissors)
+  "0cc39f8d": "/img/0cc39f8d.jpg", // 79-480 Metzenbaum dissecting scissors, amblersurgical.com product photo 900x342 (Browse by Type > Scissors)
+  "a3c3e464": "/img/a3c3e464.jpg", // 78-422 Jorgenson dissecting scissors, amblersurgical.com product photo 900x222 (Browse by Type > Scissors)
+  "79ef820e": "/img/79ef820e.jpg", // 77-846 Gradle stitch scissors, amblersurgical.com product photo 900x410 (Browse by Type > Scissors)
+  "49397ed7": "/img/49397ed7.jpg", // 77-847 Gradle stitch scissors, amblersurgical.com product photo 900x479 (Browse by Type > Scissors)
+  "db5e4afd": "/img/db5e4afd.jpg", // 5676E Vannas capsulotomy scissors, amblersurgical.com product photo 900x204 (Browse by Type > Scissors)
+  "8bd4f6c7": "/img/8bd4f6c7.jpg", // 5677E Vannas capsulotomy scissors, amblersurgical.com product photo 900x211 (Browse by Type > Scissors)
+  "f3a626bd": "/img/f3a626bd.jpg", // 5645E McPherson-Vannas iris scissors, amblersurgical.com product photo 900x211 (Browse by Type > Scissors)
+  "b5169840": "/img/b5169840.jpg", // 16-2500 Potts-Smith scissors, amblersurgical.com product photo 899x378 (Browse by Type > Scissors)
+  "e26f25d1": "/img/e26f25d1.jpg", // 79-909 Potts-Smith dissecting scissors, amblersurgical.com product photo 900x372 (Browse by Type > Scissors)
+  "cb0e27aa": "/img/cb0e27aa.jpg", // Scissors header 1500x500: the Forceps header (aac4f963) backdrop with amblersurgical.com photos of 5614E, 79-352, 1-111 and 78-872 (Browse by Type > Scissors hero)
+  "d0fc6447": "/img/d0fc6447.jpg", // scissors-specialty 645x406, amblersurgical.com/browse-by-type/scissors "Surgical Scissors for Every Specialty" photo (Scissors info band)
 };

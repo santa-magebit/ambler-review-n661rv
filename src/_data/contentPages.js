@@ -63,6 +63,8 @@ const gradients = {
   valueFade: easedFade("max(50%, 950px)", "max(88%, 1450px)", 270),
   microFade: easedFade("max(38.9%, 625px, 50% - 175px)", "max(min(94.5%, 50% + 854px), 925px)"),
   cryoFade: cryoFade("max(31.9%, 625px, 50% - 175px)", "max(min(75.1%, 50% + 402px), 925px)"),
+  // Meeting Schedule hero (35504:25543): navy to 46.7%, 10% #1c63b1 at 94.5% of the 1600px frame.
+  meetingFade: termsFade("max(46.7%, 625px)", "max(94.5%, 925px)"),
   termsFade: termsFade("max(686px, 50% + 181px)", "max(686px + 240px, min(50% + 713px, 100%))"),
   titleLine:
     "linear-gradient(90deg, rgba(245, 130, 32, 0) 0%, #f58220 16%, #f58220 30%, #ffffff 50%, #f58220 70%, #f58220 84%, rgba(245, 130, 32, 0) 100%)",
@@ -98,16 +100,16 @@ const logoSize = {
 const home = {
   /** Figma crops of the Ophthalmology category photos (34141:37913): Disposables is drawn flipped. */
   categoryImage: { instruments: "object-top", disposables: "-scale-y-100" },
-  /** Repair band cards (34141:38033). Diamond Knives and Surgical Lenses open their repair service; imgClass = Figma crop.
+  /** Repair band cards (34141:38033). Diamond Knives and Surgical Lenses open their repair service page; imgClass = Figma crop.
       The lens holder is turned to the diagonal like the other long instruments on category cards. */
   repairCards: [
     { title: "Instruments", image: images["1907881e"], href: "/repair-services/", figma: "34141:38034", imgClass: "object-top" },
     { title: "Specialty", image: images["a76c7e54"], href: "/repair-services/", figma: "34141:38035", imgClass: "!object-contain px-5" },
-    { title: "Diamond Knives", image: images["c565e376"], href: "/repair-services/#diamond-knife", figma: "34141:38036" },
+    { title: "Diamond Knives", image: images["c565e376"], href: "/repair-services/diamond-knife-repair/", figma: "34141:38036" },
     {
       title: "Surgical Lenses",
       image: images["3e4a0b96"],
-      href: "/repair-services/#surgical-diagnostic-lenses",
+      href: "/repair-services/ambler-surgical-lens-repair-service/",
       figma: "34141:38037",
       style: plp.turnStyle(plp.turn(6, -10, 26, "1.6, -1.6")),
     },
@@ -265,7 +267,7 @@ const about = {
       title: "Upcoming Meeting Schedule",
       text: "Upcoming industry conferences, trade shows and opportunities to earn educational credits",
       button: "View Schedule",
-      action: "proto",
+      href: "/meeting-schedule/",
     },
     {
       figma: "34974:1339",
@@ -280,8 +282,8 @@ const about = {
       icon: "device-imac-search",
       title: "Cross Reference System",
       text: "Ambler Surgical has developed a cross-reference system unmatched by anyone in our industry. You can quickly access over 110,000 catalog numbers from over 125 instrument companies!",
-      button: "Search Now",
-      action: "search",
+      button: "Learn More",
+      href: "/cross-reference-system/",
     },
   ],
 };
@@ -443,6 +445,13 @@ const micro = {
   // and claims, fewer fillers.
   intro:
     "Restore your delicate microsurgical instruments to original manufacturer specifications with Ambler Surgical. Our lab-based technicians align forceps, sharpen scissors, and retip needle holders with a precision that mobile vans cannot match. From rust removal and parts replacement to microscopic tip alignment, we extend instrument life for a fraction of the replacement cost. See our flat-rate pricing and fill in the repair form below.",
+  /** Highlights band under the hero (c.highlights), from the frame's copy and the Repair Services "Why Choose" cards. */
+  highlights: [
+    { icon: "report-money", title: "Flat-rate pricing", text: "Published below, per instrument" },
+    { icon: "files", title: "No RMA number", text: "Download the form and ship" },
+    { icon: "shield-check", title: "FDA registered lab", text: "Precision a mobile van can't match" },
+    { icon: "award", title: "Free Lifetime Repair", text: "On qualifying Ambler instruments" },
+  ],
   /** Typical Repair Charges (Box 1-4, 35098:39070 / 39098 / 39111 / 39134): [repair, price in USD]. */
   charges: [
     {
@@ -540,6 +549,13 @@ const cryo = {
   // fillers, pointing to the Download Repair Form button under it.
   intro:
     "Restore your cryosurgical handpieces to peak performance with Ambler Surgical. Our technicians leverage over two decades of experience to stop leaks and restore critical freezing power for all major makes and models. We provide a transparent cost range for each of the three repair levels and quote every refurbishment for your approval before completing any work. Download the repair form below to get started.",
+  /** Highlights band under the hero (c.highlights), from the frame's intro, warranty line and disclaimers. */
+  highlights: [
+    { icon: "shield-check", title: "90 day warranty", text: "Limited, on parts and labor" },
+    { icon: "checks", title: "Quoted before any work", text: "Nothing done without your approval" },
+    { icon: "tool", title: "All major makes", text: "Keeler, Frigitronics, MIRA, D.O.R.C." },
+    { icon: "award", title: "20+ years experience", text: "Stopping leaks, restoring freezing power" },
+  ],
   /** Typical Repair Charges (Level 1-3, 35098:39331 / 39336 / 39341). */
   levels: [
     {
@@ -604,6 +620,383 @@ const cryo = {
     },
   ],
 };
+
+// ---------------------------------------------------------------------------
+// General Instrument, Phaco Handpiece and Lens Repair
+
+/**
+ * General Instrument Repair: no Figma frame; built on the Micro Instrument Repair template with the live page's copy
+ * (amblersurgical.com/repair-services/general-instrument-repair, 2026-11-24). Spelling fixed: "Ronguers" → "Rongeurs",
+ * "Arthoscopic" → "Arthroscopic".
+ */
+const general = {
+  intro:
+    "Ambler Surgical provides expert restoration for general surgical instruments from all major manufacturers. Our technicians are experts in refurbishment, handling everything from simple sharpening and alignment to complete set repairs with rust removal. We help you extend the life of your assets rather than replacing them. Review our flat-rate pricing and fill in the repair form below to get started.",
+  /** Highlights band under the hero (c.highlights), from the live intro and FAQ. */
+  highlights: [
+    { icon: "report-money", title: "Flat-rate pricing", text: "Published below, per instrument" },
+    { icon: "files", title: "No RMA number", text: "Download the form and ship" },
+    { icon: "reload", title: "Rust removal", text: "Stains and surface oxidation" },
+    { icon: "shield-check", title: "Patient safety first", text: "Told at once if it can't be repaired" },
+  ],
+  /** Typical Repair Charges, the live page's four tables in the Micro Instrument tables' shape. */
+  charges: [
+    {
+      name: "Forceps",
+      work: "Realign, Adjust, Refurbish",
+      rows: [
+        ["Ring Handle", 15],
+        ["Thumb Forceps", 15],
+        ["Thumb Forceps, Replace TC Inserts", 65],
+        ["Arthroscopic/ENT", 53],
+        ["Arthroscopic/ENT, Replace Parts", 144],
+      ],
+    },
+    {
+      name: "Scissors",
+      work: "Sharpen, Adjust, Refurbish",
+      rows: [
+        ["Ring Handle", 14],
+        ["Ring Handle, Replace Parts", 25],
+        ["Ring Handle, Serrated Blade", 23],
+        ["Ring Handle, Serrated Blade, Replace Parts", 40],
+        ["TC - Ring Handle", 17],
+        ["TC - Ring Handle, Replace Parts", 32],
+        ["Arthroscopic/ENT", 48],
+      ],
+    },
+    {
+      name: "Needle Holders",
+      work: "Realign, Adjust, Refurbish",
+      rows: [
+        ["Webster/Halsey/Mayo", 23],
+        ["Webster/Halsey/Mayo, Replace TC Inserts", 65],
+      ],
+    },
+    {
+      name: "Others",
+      work: "Repair, Sharpen, Realign, Refurbish",
+      rows: [
+        ["Self-Retaining Retractors", 27],
+        ["Rongeurs", 53],
+        ["Suction Tubes", 23],
+        ["Arthroscopic/ENT Biter", 48],
+        ["Arthroscopic/ENT Punches", 48],
+        ["Orthopedic/ENT Curettes", 20],
+        ["Orthopedic/ENT Elevators", 20],
+        ["Bone/Skin Hooks", 17],
+        ["Mouth Gag", 25],
+        ["Osteotomes/Chisels", 21],
+        ["Pin Cutters", 57],
+      ],
+    },
+  ],
+  seo: {
+    title: "General Surgical Instrument Repair Services for Every Need",
+    intro: "Our repair capabilities cover the full spectrum of general and specialty instrumentation found in your trays.",
+    items: [
+      ["Forceps", "We realign and adjust both ring handle and thumb forceps to ensure precise grasping. For advanced instruments, we replace Tungsten Carbide (TC) inserts and service complex arthroscopic and ENT forceps, including parts replacement when necessary."],
+      ["Scissors", "We sharpen and adjust standard, serrated, and TC ring handle scissors to restore a clean cut. We also service specialty arthroscopic and ENT scissors, replacing parts to extend their working life."],
+      ["Needle Holders", "We refurbish Webster, Halsey, and Mayo needle holders by realigning the jaws and replacing worn TC inserts, ensuring a secure hold on needles without rotation."],
+      ["Specialty & Orthopedic", "Our technicians restore a wide variety of other items, including self-retaining retractors, rongeurs, pin cutters, and osteotomes. We also service suction tubes, curettes, elevators, bone hooks, and mouth gags, addressing alignment and sharpness."],
+    ],
+  },
+  faq: [
+    { id: "brands", q: "Do you repair brands other than Ambler?", a: ["Yes, for general instruments, our technicians are trained to restore a wide range of brands to working condition."] },
+    { id: "rust", q: "Can you really remove rust from instruments?", a: ["Yes, in many cases, what looks like permanent damage is surface oxidation. We can remove rust and stains from your delicate surgical instruments, often returning them to a like-new appearance."] },
+    { id: "send", q: "How do I send my instruments in for repair?", a: ["Simply download the General Instrument Repair Form, fill it out, and include it in the box with your sterilized instruments. Ship the package to our facility, and we will handle the rest."] },
+    { id: "cannot-repair", q: "What if an instrument cannot be repaired?", a: ["If an instrument is cracked, has a broken box lock, or is beyond safe repair, we will notify you immediately. We never perform work that would compromise patient safety."] },
+  ],
+};
+
+/**
+ * Phaco Handpiece Repair: no Figma frame; built on the Cryosurgical Handpiece Repair template with the live page's copy
+ * (amblersurgical.com/repair-services/phaco-handpiece-repair, 2026-11-24). The per-brand price tables keep the live
+ * columns (6 and 12 month warranty; null = not offered). "suite" → "suit"; "$1295.00" written like the other prices.
+ */
+const phaco = {
+  intro:
+    "At Ambler Surgical, our FDA-certified technicians possess over 25 years of specialized experience, processing more than 4,000 handpieces annually, which gives us unmatched data on the specific failure points of Alcon®, AMO®, and Bausch & Lomb/Storz® systems. Your handpiece will be returned in like-new condition. Every unit is rigorously tested before shipping. Download the repair form below to get started.",
+  /** The live page's turnaround line and three points as trust badges (Free Lifetime Repair's "Who qualifies" band). */
+  highlights: [
+    { icon: "truck-delivery", title: "2 business days", text: "Typical repair time from approval" },
+    { icon: "shield-check", title: "6 or 12 month warranty", text: "Options to suit your budget" },
+    { icon: "report-money", title: "No surprises", text: "Complete refurbishment pricing below" },
+    { icon: "checks", title: "Your written approval", text: "Before we complete any work" },
+  ],
+  /** Complete Refurbishment, one table per brand: [model, 6 month warranty, 12 month warranty]. */
+  brands: [
+    {
+      name: "Alcon®",
+      rows: [
+        ["Active Sentry®", 2100, null],
+        ["Centurion®", 1350, 1650],
+        ["Ozil®", 1350, 1650],
+        ["NeoSoniX®", 2395, null],
+        ["Turbosonics®", 995, 1295],
+        ["20,000® Legacy®", 995, 1295],
+        ["Ultrasonic®", 995, 1295],
+      ],
+    },
+    {
+      name: "AMO®",
+      rows: [
+        ["Ellips FX®", 1350, 1650],
+        ["Sovereign®", 995, 1295],
+        ["Whitestar®", 995, 1295],
+      ],
+    },
+    {
+      name: "Storz®",
+      rows: [
+        ["Stellaris® Attune™", 995, 1295],
+        ["Millennium™", 995, 1295],
+      ],
+    },
+  ],
+  trademarks: "The above referenced companies are registered trademarks of the respective owners. Ambler Surgical has no affiliation whatsoever with the companies, nor do we distribute their products.",
+  faq: [
+    { id: "refurbishment", q: "What is the difference between a repair and a refurbishment?", a: ["Unlike a standard repair that fixes only the broken part, our refurbishment is a complete preventative overhaul that replaces all wear components like crystals and O-rings. This ensures your handpiece is returned in like-new condition and prevents it from failing shortly after due to a different aging part."] },
+    { id: "send", q: "How do I send my handpiece in for repair?", a: ["You do not need an RMA number; simply download the Phaco Repair Form from our website and include it in the box with your instrument. Once we receive your shipment, we will perform an evaluation and contact you for approval before beginning any work."] },
+    { id: "oem", q: "Do you use original OEM parts?", a: ["Our technicians use parts that meet or exceed OEM specifications. We have extensive knowledge of original equipment engineering, allowing us to source and manufacture components (like strain reliefs and connectors) that match the durability and performance of the original manufacturer."] },
+  ],
+};
+
+/**
+ * Lens Repair: no Figma frame; built on the Cryosurgical Handpiece Repair template with the live page's copy
+ * (amblersurgical.com/repair-services/ambler-surgical-lens-repair-service, 2026-11-24). No prices: the price band's
+ * place holds the two brands repaired. "DAYES" → "days", "sterilized" → "sterilize".
+ */
+const lens = {
+  intro:
+    "Restore the optical clarity of your surgical and diagnostic lenses with Ambler Surgical. Our OEM technicians specialize in the evaluation and refurbishment of Ocular Instruments® and Volk Optical® products, using only new parts to return your equipment to \"like-new\" condition for a fraction of the replacement cost. Every lens undergoes final quality assurance testing to ensure safety and performance; if a unit cannot be safely repaired, we will advise you immediately and provide a transparent quote for replacement.",
+  /** Highlights band under the hero (c.highlights), from the live intro, turnaround line and steps. */
+  highlights: [
+    { icon: "truck-delivery", title: "5-7 days", text: "Typical turnaround from approval" },
+    { icon: "tool", title: "Only new parts", text: "Back to like-new condition" },
+    { icon: "shield-check", title: "Quality assurance tested", text: "Every lens, before it ships" },
+    { icon: "checks", title: "Your approval first", text: "We won't do any work without it" },
+  ],
+  /**
+   * The two brands repaired (catalog product lines, with their logos), in the live intro's order, each with the
+   * categories of its amblersurgical.com product line page ("Category" filter, 2026-11-24): [name, product count],
+   * linking to /product-lines/<line>/<category>/ like the live filter (not in the prototype: data-proto). Volk's empty
+   * "Miscellaneous" (0) is left out.
+   */
+  brands: [
+    ["ocular-instruments", [["Lenses", 478], ["Reinverters", 3], ["Trays", 8]]],
+    ["volk-optical", [["Lenses", 189], ["Reinverters", 41], ["Trays", 7]]],
+  ].map(([slug, categories]) => {
+    const line = catalog.productLines.find((b) => b.slug === slug);
+    if (!line) throw new Error(`Unknown product line "${slug}"`);
+    return { ...line, categories: categories.map(([name, count]) => ({ name, count, href: `${line.url}${name.toLowerCase()}/` })) };
+  }),
+  /** Get Started: [icon, step]; the icons from the Figma icon set (spray added for these). */
+  steps: [
+    ["download", "Download the lens repair form above."],
+    ["checkup-list", "Answer a few questions about the repair."],
+    ["spray", "Clean and/or sterilize the lens before shipment."],
+    ["truck-delivery", "Ship securely to Ambler Surgical for evaluation."],
+    ["box", "Return in original case for warranty and traceability reasons."],
+    ["report-money", "A quote will be provided within 5-7 days of receipt."],
+    ["check", "We won't do any work without your approval."],
+  ],
+  seo: {
+    title: "Surgical Lens Repair Services for Every Need",
+    intro: "Our repair capabilities address the physical and optical integrity of your lenses, ensuring they remain safe and effective for patient use.",
+    items: [
+      ["Optical Polishing", "We remove surface scratches, water stains, and pitting from the glass element. Our polishing process restores the optical path to its original clarity without altering the magnification or refractive properties."],
+      ["Mechanical Repair", "We repair or replace damaged anodized rings and housing components that can make handling difficult."],
+      ["Warranty & Traceability", "All repairs are performed by technicians familiar with OEM specifications. We request that you return lenses in their original cases to ensure proper warranty tracking and protection during transit."],
+    ],
+  },
+  distributor: "Ambler Surgical is an authorized distributor for Ocular Instruments® and Volk Optical®.",
+  faq: [
+    { id: "brands", q: "What brands of lenses do you repair?", a: ["We are an authorized distributor and repair facilitator for Volk Optical® and Ocular Instruments®. Our technicians are specifically trained to handle these premium brands."] },
+    { id: "send", q: "How do I send my lens in for repair?", a: ["Please clean and sterilize the lens before shipment. Download the Lens Repair Form, fill it out, and pack the lens securely (preferably in its original case). Ship it to our facility, and we will contact you with your evaluation quote."] },
+    { id: "scratches", q: "Can you fix deep scratches on my lens?", a: ["It depends on the depth. We can typically polish out most surface scratches and pitting. However, if a scratch is too deep, polishing it out might alter the curvature (and thus the diopter/magnification) of the lens. In those cases, we will recommend a replacement."] },
+    { id: "time", q: "How long does the repair take?", a: ["Once we receive your lens, we typically provide a quote within 5 to 7 business days. Repairs are completed shortly after your approval."] },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Meeting Schedule
+
+/**
+ * Meeting Schedule. The intro from Figma "Upcoming meetings" (35504:25494, a content reference); the meetings from the
+ * live page (amblersurgical.com/upcoming-meetings-schedule, 2026-11-24): [dates, event, location, booth or "",
+ * event website or ""]. Dates without the year (the year is the group's) and ordinals, with en dashes; "Booth #" as "#".
+ * The live page still lists its September and October 2026 meetings as upcoming.
+ */
+const meetings = {
+  intro: "Meet the Ambler team at conferences, trade shows and continuing-education events. See where we'll be next, and where we've been.",
+  upcoming: [
+    ["September 24–27", "Southern Eye Congress", "Gulf Shores, AL", "", "https://www.southerneyecongress.com/"],
+    ["October 4–5", "PASA Annual Meeting", "Lancaster, PA", "", "https://www.pasa-asf.org/Annual-Meeting"],
+    ["October 10–12", "AAO Annual Meeting", "New Orleans, LA", "#4211", "https://www.aao.org/annual-meeting"],
+  ],
+  past: [
+    {
+      year: "2026",
+      rows: [
+        ["June 12", "UAB Ophthalmology - Annual Symposium", "Birmingham, AL", "", "https://www.uab.edu/medicine/ophthalmology/news-events/events/annual-clinical-research-symposium"],
+        ["April 10–13", "ASCRS Annual Meeting", "Washington, D.C.", "#341", "https://annualmeeting.ascrs.org/"],
+        ["March 26–27", "Wills Eye Hospital Conference", "Philadelphia, PA", "", "https://www.willsconference.org/"],
+      ],
+    },
+    {
+      year: "2025",
+      rows: [
+        ["October 17–20", "AAO Annual Meeting", "Orlando, FL", "#3161", ""],
+        ["October 5–6", "PASA Annual Meeting", "Lancaster, PA", "", ""],
+        ["July 31–August 3", "Southern Eye Congress", "Gulf Shores, AL", "", ""],
+        ["June 13", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Birmingham, AL", "", ""],
+        ["March 7–8", "Wills Eye Hospital Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+    {
+      year: "2024",
+      rows: [
+        ["October 19–21", "AAO Annual Meeting", "Chicago, IL", "#2336", ""],
+        ["September 29–30", "PASA Annual Meeting", "Lancaster, PA", "", ""],
+        ["July 18–21", "Southern Eye Congress", "Gulf Shores, AL", "", ""],
+        ["March 7–9", "Wills Eye Hospital Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+    {
+      year: "2023",
+      rows: [
+        ["November 3–6", "AAO Annual Meeting", "San Francisco, CA", "#1655", ""],
+        ["October 29–30", "PASA Annual Meeting", "Camp Hill, PA", "", ""],
+        ["April 14", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Birmingham, AL", "", ""],
+        ["March 9–11", "Wills Eye Hospital Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+    {
+      year: "2022",
+      rows: [
+        ["November 7", "PASA Annual Meeting", "Hershey, PA", "", ""],
+        ["September 30–October 3", "AAO Annual Meeting", "Chicago, IL", "#1644", ""],
+        ["June 4", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Mountain Brook, AL", "", ""],
+        ["March 19–23", "AORN Surgical Conference & Expo", "New Orleans, LA", "", ""],
+        ["March 10–12", "Wills Eye Hospital Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+    {
+      year: "2021",
+      rows: [
+        ["November 13–15", "AAO Annual Meeting", "New Orleans, LA", "#2721", ""],
+        ["November 8", "PASA Annual Meeting", "Hershey, PA", "", ""],
+        ["July 9–11", "Masters in Ophthalmology", "Palm Beach, FL", "", ""],
+      ],
+    },
+    {
+      year: "2020",
+      rows: [
+        ["March 5–7", "Wills Eye Annual Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+    {
+      year: "2019",
+      rows: [
+        ["October 12–15", "AAO Annual Meeting", "San Francisco, CA", "#5607", ""],
+        ["October 3–5", "OR Excellence Meeting", "New Orleans, LA", "#619", ""],
+        ["June 28–30", "Masters in Ophthalmology", "Orlando, FL", "", ""],
+        ["May 31–June 1", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Mountain Brook, AL", "", ""],
+        ["March 7–9", "Wills Eye Annual Conference", "Philadelphia, PA", "", ""],
+        ["February 6–10", "Telling It Like It Is", "Lake Buena Vista, FL", "", ""],
+      ],
+    },
+    {
+      year: "2018",
+      rows: [
+        ["October 27–30", "AAO Annual Meeting", "Chicago, IL", "#2147-2148", ""],
+        ["October 26", "ASORN Annual Meeting", "Chicago, IL", "", ""],
+        ["October 3–5", "O.R. Excellence", "Ft. Lauderdale, FL", "", ""],
+        ["October 1", "PASA Annual Meeting", "Hershey, PA", "", ""],
+        ["September 25–27", "AmSurg Leadership Conference", "San Antonio, TX", "", ""],
+        ["June 8", "Masters in Ophthalmology", "Orlando, FL", "", ""],
+        ["May 19–20", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Birmingham, AL", "", ""],
+        ["March 8–10", "Wills Eye Annual Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+    {
+      year: "2017",
+      rows: [
+        ["October 2", "PASA Annual Meeting", "Harrisburg, PA", "", ""],
+        ["November 11–14", "AAO Annual Meeting", "New Orleans, LA", "#4813-4814", ""],
+        ["June 2–4", "Masters in Ophthalmology", "Miami, FL", "", ""],
+        ["May 19–20", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Birmingham, AL", "", ""],
+      ],
+    },
+    {
+      year: "2016",
+      rows: [
+        ["September 26", "PASA Annual Meeting", "Bedford, PA", "", ""],
+        ["June 10–11", "Masters in Ophthalmology", "Orlando, FL", "", ""],
+        ["May 13–14", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Birmingham, AL", "", ""],
+        ["May 6–10", "ASCRS & ASOA Symposium and Congress", "New Orleans, LA", "#2226", ""],
+        ["March 10–12", "Wills Eye Annual Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+    {
+      year: "2015",
+      rows: [
+        ["November 14–17", "AAO Annual Meeting", "Las Vegas, NV", "#1769-1770", ""],
+        ["November 13–14", "ASORN Annual Meeting", "Las Vegas, NV", "", ""],
+        ["October 21", "Northeast Regional Fall Meeting - New York Chapter", "Jericho, NY", "", ""],
+        ["October 4–5", "PASA Annual Meeting", "Camphill, PA", "", ""],
+        ["September 10–12", "Annual Meeting of the ASSH", "Seattle, WA", "", ""],
+        ["May 29–30", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Birmingham, AL", "", ""],
+        ["April 17–21", "ASCRS & ASOA Symposium and Congress", "San Diego, CA", "#2953", ""],
+        ["April 12", "Georgetown Anterior Segment Symposium", "Washington, DC", "", ""],
+        ["March 5–7", "Wills Eye Annual Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+    {
+      year: "2014",
+      rows: [
+        ["October 18–21", "AAO Annual Meeting", "Chicago, IL", "#2301", ""],
+        ["October 17–18", "ASORN Annual Meeting", "Chicago, IL", "", ""],
+        ["October 6", "PASA Annual Meeting", "Camphill, PA", "", ""],
+        ["October 1–3", "AmSurg Leadership Conference", "Nashville, TN", "", ""],
+        ["June 20–22", "Masters in Ophthalmology", "Orlando, FL", "", ""],
+        ["May 30–31", "UAB Ophthalmology - Annual Clinical and Research Symposium", "Birmingham, AL", "", ""],
+        ["April 12", "Georgetown Anterior Segment Symposium", "Washington, DC", "", ""],
+        ["March 16–17", "New Jersey Health Care Central Service Association", "Atlantic City, NJ", "", ""],
+      ],
+    },
+    {
+      year: "2013",
+      rows: [
+        ["November 23", "Northeast Regional Fall Meeting - New York Chapter", "Atlantic City, NJ", "", ""],
+        ["November 16–19", "AAO Annual Meeting", "New Orleans, LA", "#2500", ""],
+        ["November 15–17", "ASORN Annual Meeting", "New Orleans, LA", "", ""],
+        ["October 2", "AmSurg Leadership Conference", "Atlanta, GA", "", ""],
+        ["October 1", "PASA Annual Meeting", "Camphill, PA", "", ""],
+        ["June 28", "Masters in Ophthalmology", "Palm Beach, FL", "", ""],
+        ["March 7–9", "Wills Eye Annual Conference", "Philadelphia, PA", "", ""],
+      ],
+    },
+  ],
+};
+/**
+ * Each past year's line under its title (the user, 2026-11-24: "more storytelling" than the bare year): how many
+ * meetings and where, the cities in date order without their state ("Washington, D.C." kept whole), at most four
+ * named: "3 meetings in Philadelphia, Washington, D.C. and Birmingham", "8 meetings in Philadelphia, Birmingham,
+ * Orlando and 4 more cities".
+ */
+for (const g of meetings.past) {
+  const cities = [...new Set(g.rows.map((r) => r[2].replace(/, [A-Z]{2}$/, "")).reverse())];
+  const named = cities.length > 4 ? [...cities.slice(0, 3), `${cities.length - 3} more cities`] : cities;
+  const list = named.length > 1 ? `${named.slice(0, -1).join(", ")} and ${named[named.length - 1]}` : named[0];
+  g.summary = `${g.rows.length} meeting${g.rows.length === 1 ? "" : "s"} in ${list}`;
+}
+/** What the past meetings search looks in (meetingSchedule in content.js): event and location, lower case. */
+meetings.search = meetings.past.map((g) => ({
+  year: g.year,
+  rows: g.rows.map((r) => `${r[1]} ${r[2]}`.toLowerCase()),
+}));
 
 // ---------------------------------------------------------------------------
 // Ambler Alliance
@@ -683,4 +1076,4 @@ const alliance = {
   note: "*Ambler Alliance is available to qualifying customers. Discounts apply to eligible products only. Volk Optical and Mastel Surgical Instruments do not apply for any additional discount nor the price lock. Program benefits, pricing, and terms are subject to change. Contact Ambler Surgical for complete details.",
 };
 
-export default { gradients, trust, home, about, repair, lifetime, micro, cryo, alliance };
+export default { gradients, trust, home, about, repair, lifetime, micro, cryo, general, phaco, lens, meetings, alliance };

@@ -10,8 +10,9 @@
 <form @submit.prevent="addToCart()" novalidate class="flex min-w-0 flex-col gap-3" data-figma="34391:65531">
   <div x-show="notice" x-cloak x-ref="notice" tabindex="-1" role="status"
        class="flex items-start gap-4 rounded bg-info-light px-6 py-4 text-base text-ink outline-none" data-figma="34514:95836">
-    {% icon "info-square-rounded", "h-6 w-6 text-info" %}
-    <p x-text="notice"></p>
+    {% icon "info-square-rounded", "h-7 w-7 text-info" %}
+    <p class="min-w-0 flex-1" x-text="notice"></p>
+    <button type="button" @click="notice = ''" aria-label="Dismiss" class="-m-1 flex h-8 w-8 shrink-0 items-center justify-center rounded text-heading hover:bg-ink/5">{% icon "close-x" %}</button>
   </div>
 
   <div class="flex flex-col gap-2" data-figma="34391:65532">
@@ -25,7 +26,7 @@
             <input type="text" data-sku-input x-model="r.sku" @input="r.error = ''" @blur="check(r)" @keydown.enter.prevent="check(r)"
                    :aria-label="'SKU, row ' + (i + 1)" :aria-invalid="r.error ? 'true' : 'false'" :aria-describedby="'qo-row-' + r.id"
                    placeholder="Enter product SKU" autocomplete="off" spellcheck="false"
-                   class="input" :class="r.error && '!border-error'">
+                   class="input">
             <div :id="'qo-row-' + r.id" x-show="r.error || product(r)" class="contents md:block">
               <p x-show="r.error" class="text-xs text-error" x-text="r.error"></p>
               <p x-show="product(r)" class="hidden flex-wrap justify-between gap-x-4 text-sm text-body md:flex">
@@ -44,7 +45,7 @@
   </div>
 
   <div class="flex flex-wrap gap-3" data-figma="34403:67494">
-    <button type="submit" disabled :disabled="!filled.length" class="btn-accent flex-1 pl-[30px] md:flex-initial disabled:bg-secondary-200 disabled:text-secondary-300">{% icon "shopping-cart" %}Add to Cart</button>
-    <button type="button" @click="reset()" disabled :disabled="!dirty" class="btn-secondary disabled:border-secondary-200 disabled:bg-secondary-200">Reset</button>
+    <button type="submit" disabled :disabled="!filled.length" class="btn-accent flex-1 pl-[30px] md:flex-initial">{% icon "shopping-cart" %}Add to Cart</button>
+    <button type="button" @click="reset()" disabled :disabled="!dirty" class="btn-secondary">Reset</button>
   </div>
 </form>

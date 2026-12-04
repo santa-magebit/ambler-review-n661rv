@@ -6,6 +6,7 @@ pagination:
   data: catalog.products
   size: 1
   alias: product
+  addAllPagesToCollections: true
 permalink: "/product/{{ product.slug }}/"
 eleventyComputed:
   title: "{{ product.name | safe }}"
@@ -15,10 +16,14 @@ eleventyComputed:
 {% set related = pdpCart.related[product.slug] %}
 
 {# Type crumb: the Ophthalmology type page when one exists, else the Browse by Type page, else plain text.
-   Sterilization products sit under Sterilization Products, as their category pages are not in the prototype. #}
+   Sterilization products sit under Sterilization Products, as their category pages are not in the prototype;
+   Browse by Type products (Scissors) under their Browse by Type page. #}
 {% if product.section == "sterilization" %}
   {% set typeHref = "/sterilization-cleaning/" %}
   {% set crumbs = [{ label: "Sterilization Products", href: typeHref }, { label: product.name }] %}
+{% elif product.section == "browse-by-type" %}
+  {% set typeHref = "/browse-by-type/" + product.type + "/" %}
+  {% set crumbs = [{ label: "Browse by Type", href: "/browse-by-type/" }, { label: product.typeName, href: typeHref }, { label: product.name }] %}
 {% else %}
   {% set typeHref = "/browse-by-specialty/ophthalmology/instruments/" + product.type + "/" %}
   {% if not (plp.typePages | find("url", typeHref)) %}

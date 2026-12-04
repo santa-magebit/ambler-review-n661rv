@@ -39,7 +39,7 @@ permalink: /contact/
       <ul class="flex flex-col gap-3 text-lg text-white">
         <li><a href="{{ site.contact.phoneHref }}" class="flex items-center gap-2 font-medium hover:underline">{% icon "phone-call", "h-7 w-7 text-accent" %}{{ site.contact.phone }}</a></li>
         <li><a href="mailto:{{ site.contact.email }}" class="flex min-w-0 items-center gap-2 break-all hover:underline">{% icon "mail", "h-7 w-7 text-accent" %}{{ site.contact.email }}</a></li>
-        <li class="flex items-start gap-2">{% icon "map-pin", "h-7 w-7 text-accent" %}<span class="min-w-0">{{ site.contact.address }}</span></li>
+        <li><a href="{{ site.contact.mapsHref }}" target="_blank" rel="noreferrer" class="flex items-start gap-2 hover:underline">{% icon "map-pin", "h-7 w-7 text-accent" %}<span class="min-w-0">{{ site.contact.address }}<span class="sr-only"> (opens Google Maps in a new tab)</span></span></a></li>
       </ul>
     </div>
   </div>

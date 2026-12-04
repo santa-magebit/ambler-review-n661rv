@@ -34,6 +34,19 @@ permalink: /quick-order/
         <button type="button" @click="chooseFile()" aria-describedby="qo-csv-hint" class="btn-secondary w-full pl-[30px]" data-figma="34512:72741">{% icon "file-upload" %}Choose .csv file</button>
         <p id="qo-csv-hint" class="text-center text-sm text-body md:text-left">Your CSV file must include &quot;sku&quot; and &quot;qty&quot; columns.</p>
       </div>
+      {# Sample file (SUR-863, quote workshop 1 Dec): customers did not know the CSV format. Not in Figma yet.
+         Relative href: the file sits next to the page (passthrough in eleventy.config.js), here and in the Portal copy.
+         One row only while this section is full width (md); from lg it is the 366px side column, so it stacks again. #}
+      <div class="flex flex-col gap-4 rounded border border-outline bg-white p-4 md:flex-row md:items-center md:justify-between md:gap-6 lg:flex-col lg:items-stretch lg:gap-4" data-sample-file>
+        <div class="flex items-start gap-3">
+          {{ gfx.fileCsv("mt-0.5 h-7 w-7 text-primary-500") }}
+          <div class="flex flex-col gap-1">
+            <p class="text-base font-medium text-heading">Not sure about the format?</p>
+            <p class="text-sm text-body">Download the sample file, add your SKUs and quantities, and upload it above.</p>
+          </div>
+        </div>
+        <a href="sample-quick-order.csv" download="ambler-quick-order-sample.csv" class="btn-secondary w-full shrink-0 whitespace-nowrap pl-[30px] md:w-auto lg:w-full">{% icon "download" %}Download Sample CSV</a>
+      </div>
     </section>
   </div>
 

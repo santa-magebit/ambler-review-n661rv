@@ -1,0 +1,132 @@
+---
+layout: layouts/base.njk
+title: Diamond Knife Repair Request Form
+permalink: /requestform/
+---
+{# Diamond Knife Repair Request Form - Adjusted (Figma 35451:2569, section 35451:3057); the URL is the live site's
+   (amblersurgical.com/requestform). Copy, fields and rules are the live form's:
+   - Hero: the Micro Instrument Repair hero and photo, the live intro.
+   - Form (35451:2850): the New Address form panel (#f1f5f8, 40px padding), grouped as Contact Information, Return
+     Shipping, Items, Rehoning Pre-approval and Purchase Order #. City, State and Zip Code get labels (placeholders
+     only on the live form); pre-approval Yes/No is a radio pair instead of the live select.
+   - Items: one white card per item (Manufacturer, Model #, Serial #, Problem), up to 6 like the live form;
+     Delete on the added ones only.
+   - Purchase Order # is optional and becomes required when rehoning is pre-approved (live form logic).
+   - Sidebar: "How It Works" (the live intro as three steps) and the FAQ contact card with the live phone line.
+   The form posts nowhere: submit checks the required fields, shows a toast and resets (repairRequest, content.js).
+   Phones: one column, How It Works above the form and Have Questions? under it (the aside is `contents` below lg),
+   full-width buttons. #}
+{% import "macros/ui.njk" as ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% set selectCls = "input cursor-pointer appearance-none pr-14 invalid:text-body" %}
+{% set radioCls = "h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-full border border-secondary-200 bg-white checked:border-[7px] checked:border-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500" %}
+{% set groupTitle = "text-h4 font-medium tracking-title text-heading md:text-h3 md:tracking-normal" %}
+{% set intro = "After you submit the repair request form our team will email you the completed repair form along with a prepaid FedEx label to ship your diamond knives in for repair." %}
+
+{{ ui.breadcrumbs([{ label: "Repair Services", href: "/repair-services/" }, { label: "Diamond Knife Repair", href: "/repair-services/diamond-knife-repair/" }, { label: "Diamond Knife Repair Request Form" }]) }}
+
+{{ c.hero({
+  title: "Diamond Knife Repair Request Form", text: intro, figma: "35451:2573", image: "d61fe469",
+  bg: "bg-primary-500 md:bg-white", fade: contentPages.gradients.microFade,
+  photo: "right-[-20%] top-0 h-full w-auto max-w-none md:right-[min(-1.6%,calc(100%_-_1183px))] md:top-[3px] md:h-[446px] md:w-[558px] lg:right-[max(min(-1.6%,calc(100%_-_1372px)),calc(50%_-_991px))] lg:h-[597px] lg:w-[747px]",
+  scrim: "bg-primary-500/60 md:hidden"
+}) }}
+
+<section class="bg-white" data-figma="35451:2850">
+  <div class="container-page grid items-start gap-8 pb-10 pt-8 md:gap-10 md:pb-20 md:pt-10 lg:grid-cols-[886fr_590fr] lg:gap-[60px]">
+    <form x-data="repairRequest" @submit.prevent="submit" aria-label="Diamond knife repair request"
+          class="order-2 flex min-w-0 flex-col gap-10 rounded bg-secondary-100 p-5 sm:p-10 lg:order-none">
+
+      <fieldset class="flex flex-col gap-6">
+        <legend class="{{ groupTitle }} mb-6">Contact Information</legend>
+        {{ ui.field("Contact Name", "contact_name", "text", true, "name", "Enter contact name") }}
+        <div class="grid gap-6 sm:grid-cols-2">
+          {{ ui.field("Email", "email", "email", true, "email", "Enter email address") }}
+          {{ ui.field("Phone", "phone", "tel", false, "tel", "Enter phone number") }}
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-6">
+        <legend class="{{ groupTitle }} mb-6">Return Shipping</legend>
+        {{ ui.field("Ship to Address", "ship_to_address", "text", true, "street-address", "Enter street address") }}
+        <div class="grid gap-6 sm:grid-cols-3">
+          {{ ui.field("City", "city", "text", true, "address-level2", "Enter city") }}
+          {{ ui.field("State", "state", "text", true, "address-level1", "Enter state") }}
+          {{ ui.field("Zip Code", "zip_code", "text", true, "postal-code", "Enter zip code") }}
+        </div>
+        <div>
+          <label for="return-shipment" class="label">Return Shipment Option<span class="text-error"> *</span></label>
+          <div class="relative">
+            <select id="return-shipment" name="return_shipment_option" required class="{{ selectCls }}">
+              <option value="" selected>Please select</option>
+              <option value="fedex_ground" class="text-ink">FedEx Ground</option>
+              <option value="fedex_2nd_day" class="text-ink">FedEx 2nd Day</option>
+              <option value="fedex_priority_overnight" class="text-ink">FedEx Priority Overnight</option>
+            </select>
+            {% icon "dropdown", "pointer-events-none absolute right-5 top-1/2 h-7 w-7 -translate-y-1/2 text-body" %}
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-6">
+        <legend class="{{ groupTitle }} mb-2">Items</legend>
+        <p class="text-sm text-body">List each diamond knife you are sending in. You can add up to 6 items.</p>
+        <template x-for="(item, index) in items" :key="item.id">
+          <div class="flex flex-col gap-5 rounded bg-white p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-lg font-medium text-heading" x-text="itemTitle(index)"></h3>
+              <button type="button" x-show="index > 0" @click="remove(item.id)" class="btn-link h-auto gap-1 px-0 text-base hover:bg-transparent hover:text-ink active:bg-transparent">{% icon "trash", "h-5 w-5" %}Delete</button>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-3 sm:gap-6">
+              <label class="block"><span class="label">Manufacturer</span><input type="text" :name="itemName(index, 'manufacture')" x-model="item.manufacture" placeholder="Enter manufacturer" class="input"></label>
+              <label class="block"><span class="label">Model #</span><input type="text" :name="itemName(index, 'model')" x-model="item.model" placeholder="Enter model #" class="input"></label>
+              <label class="block"><span class="label">Serial #</span><input type="text" :name="itemName(index, 'serial')" x-model="item.serial" placeholder="Enter serial #" class="input"></label>
+            </div>
+            <label class="block">
+              <span class="label">Problem</span>
+              <textarea :name="itemName(index, 'problem')" x-model="item.problem" rows="4" placeholder="Describe the problem" class="input h-auto min-h-[120px] resize-y py-3"></textarea>
+            </label>
+          </div>
+        </template>
+        <button type="button" x-show="canAdd" @click="add" class="btn-secondary w-full sm:w-auto sm:self-start">{% icon "plus" %}Add Additional Item</button>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-6">
+        <legend class="{{ groupTitle }} mb-6">Rehoning Pre-approval<span class="text-error"> *</span></legend>
+        <p class="max-w-[756px] text-base text-ink md:text-lg">Ambler Surgical is authorized to proceed with the rehoning of the blade(s) listed below. For any knives requiring blade replacement, you will receive an estimate which will require signed approval before we proceed.</p>
+        <div class="flex gap-8" role="radiogroup" aria-label="Rehoning pre-approval">
+          <label class="flex cursor-pointer items-center gap-3 text-base text-body hover:text-ink has-[:checked]:text-ink"><input type="radio" name="return_preapproval" value="yes" required x-model="preapproval" class="{{ radioCls }}">Yes</label>
+          <label class="flex cursor-pointer items-center gap-3 text-base text-body hover:text-ink has-[:checked]:text-ink"><input type="radio" name="return_preapproval" value="no" x-model="preapproval" class="{{ radioCls }}">No</label>
+        </div>
+      </fieldset>
+
+      <div class="flex flex-col gap-2">
+        <label for="purchase-order" class="label mb-0">Purchase Order #<span class="text-error" x-show="poRequired" x-cloak> *</span></label>
+        <input id="purchase-order" name="purchase_order" type="text" class="input mt-0" :required="poRequired" :placeholder="poPlaceholder" placeholder="Enter purchase order number (optional)">
+        <p class="text-sm text-body">Required if you pre-approve rehoning.</p>
+      </div>
+
+      <button type="submit" class="btn-primary w-full sm:w-[240px]">Submit</button>
+    </form>
+
+    <aside class="contents min-w-0 flex-col gap-6 lg:flex" aria-label="About the repair request">
+      <div class="order-1 flex flex-col gap-6 rounded bg-secondary-100 p-5 sm:p-7 lg:order-none">
+        <h2 class="{{ groupTitle }}">How It Works</h2>
+        <ol class="flex flex-col gap-6">
+          {% for s in ["Submit the repair request form.", "We email you the completed repair form and a prepaid FedEx label.", "Ship your diamond knives to us for repair."] %}
+          <li class="flex items-center gap-4 text-base text-ink md:text-lg">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-500 text-lg font-medium text-white" aria-hidden="true">{{ loop.index }}</span>{{ s }}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      <div class="order-3 -mx-5 -mb-10 flex flex-col items-start gap-6 bg-primary-500 lg:order-none px-5 py-8 md:mx-0 md:mb-0 md:rounded md:p-7">
+        <div class="flex flex-col gap-4">
+          <h2 class="text-h3 font-medium text-white md:text-h2 md:font-bold">Have Questions?</h2>
+          <p class="text-base text-[#d3dce5] md:text-lg">If you have any questions about this process please call {{ site.contact.phone }}.</p>
+        </div>
+        <a href="{{ site.contact.phoneHref }}" class="btn-accent w-full whitespace-nowrap md:w-auto">{% icon "phone-call" %}Call {{ site.contact.phone }}</a>
+      </div>
+    </aside>
+  </div>
+</section>

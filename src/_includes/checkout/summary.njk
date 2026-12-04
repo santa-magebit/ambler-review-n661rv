@@ -13,8 +13,8 @@
   <button type="button" @click="panels.{{ key }} = !panels.{{ key }}" :aria-expanded="panels.{{ key }}" aria-controls="summary-{{ key }}"
           class="flex items-center justify-between gap-3 text-left text-base text-heading hover:text-primary-500">
     {{ title }}
-    <span x-show="!panels.{{ key }}">{% icon "dropdown", "h-6 w-6" %}</span>
-    <span x-show="panels.{{ key }}" x-cloak>{% icon "dropdown-up", "h-6 w-6" %}</span>
+    <span x-show="!panels.{{ key }}">{% icon "dropdown" %}</span>
+    <span x-show="panels.{{ key }}" x-cloak>{% icon "dropdown-up" %}</span>
   </button>
   <div id="summary-{{ key }}" x-show="panels.{{ key }}" x-collapse x-cloak>
     {# Phones: the line follows 16px under an open panel (Figma 34799:88917) #}
@@ -71,16 +71,16 @@
     {# Phones: terms and Place Order come after the totals (Figma "Frame 5679"); it submits #checkout-form. #}
     <div class="mt-4 flex flex-col gap-4 md:hidden">
       {% call co.checkbox("terms", "accept-terms-mobile") %}I accept <a href="/conditions-of-sale/" target="_blank" rel="noopener" class="link">Terms &amp; Conditions</a> and <a href="#" data-proto class="link">Privacy Policy</a>{% endcall %}
-      <button type="submit" form="checkout-form" disabled :disabled="!terms" class="btn-primary h-[60px] w-full">{% icon "checks", "h-7 w-7" %}Place Order</button>
+      <button type="submit" form="checkout-form" disabled :disabled="!terms" class="btn-primary h-[60px] w-full">{% icon "checks" %}Place Order</button>
     </div>
 
     <div class="mt-4 flex flex-col gap-2 md:mt-0" data-figma="34820:4266">
       <div class="flex flex-col gap-5 rounded border border-outline bg-[#f5f5f5] p-[23px] md:bg-transparent">
-        <p class="flex items-center gap-2 text-base text-ink">{% icon "truck-delivery", "h-6 w-6 text-accent" %}Delivery information</p>
+        <p class="flex items-center gap-2 text-base text-ink">{% icon "truck-delivery", "h-7 w-7 text-accent" %}Delivery information</p>
         <p class="text-base text-body">Orders placed before 12 PM EST normally ship within 1-2 business days. On occasion we might not have the item you ordered in stock.</p>
       </div>
       <div class="flex flex-col gap-5 rounded border border-outline bg-[#f5f5f5] p-[23px] md:bg-transparent">
-        <p class="flex items-center gap-2 text-base text-ink">{% icon "help-circle", "h-6 w-6 text-accent" %}Backorders &amp; Delivery Times</p>
+        <p class="flex items-center gap-2 text-base text-ink">{% icon "help-circle", "h-7 w-7 text-accent" %}Backorders &amp; Delivery Times</p>
         <p class="text-base text-body">For more information on backorders and delivery times please <a href="/contact/" class="link">contact us</a>.</p>
       </div>
     </div>

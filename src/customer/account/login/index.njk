@@ -20,7 +20,7 @@ permalink: /customer/account/login/
         <p class="text-base text-body">If you have an account, sign in with your email address.</p>
       </div>
       <form x-data="accountAuthForm('', true)" @submit.prevent="submit" novalidate class="flex flex-col gap-7">
-        <div x-show="error" x-cloak>{{ acc.alert("The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.", "error") }}</div>
+        <div x-show="error" x-cloak>{{ acc.alert("The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.", "error", "error = false") }}</div>
         <div>
           <label for="login-email" class="label">E-mail</label>
           <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="Enter your email" class="input">
@@ -47,7 +47,7 @@ permalink: /customer/account/login/
       </div>
       <ul class="flex flex-col gap-2 text-base text-ink">
         {% for b in ["Check out faster", "Store multiple shipping addresses", "View and track your orders"] %}
-        <li class="flex items-center gap-3">{% icon "check", "h-6 w-6 text-accent" %}{{ b }}</li>
+        <li class="flex items-center gap-3">{% icon "check", "h-7 w-7 text-accent" %}{{ b }}</li>
         {% endfor %}
       </ul>
       <a href="/customer/account/create/" class="btn-primary w-full">Create an Account</a>

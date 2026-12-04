@@ -31,6 +31,8 @@ export default function (config) {
 
   config.addPassthroughCopy({ "src/img": "img" });
   config.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
+  // Quick Order "Download Sample CSV" (SUR-863), linked relative to the page so it works in the Portal frame too.
+  config.addPassthroughCopy({ "src/quick-order/sample-quick-order.csv": "quick-order/sample-quick-order.csv" });
   config.addPassthroughCopy({ "src/assets/js": "assets/js" });
   config.addPassthroughCopy({
     "node_modules/alpinejs/dist/cdn.min.js": "assets/js/vendor/alpine.min.js",
@@ -58,8 +60,87 @@ export default function (config) {
 
   config.addFilter("money", (n) => Number(n).toLocaleString("en-US", { style: "currency", currency: "USD" }));
   config.addFilter("json", (v) => JSON.stringify(v));
+
+  // Styleguide "All pages": every page of the prototype (collections.all) in groups for PMs, each group a tree of
+  // its pages (a page under the page its address sits in). Pages with a designed second state get its link (states).
+  const PAGE_GROUPS = [
+    ["Home, search & quick order", (u) => ["/", "/search/", "/quick-order/", "/cross-reference-system/", "/404.html"].includes(u)],
+    ["About Ambler", (u) => /^\/(about-ambler-surgical|ambler-alliance|meeting-schedule|conditions-of-sale|contact|privacy-settings)\//.test(u), ["/about-ambler-surgical/"]],
+    ["Browse by Specialty", (u) => u.startsWith("/browse-by-specialty/")],
+    ["Browse by Type", (u) => u.startsWith("/browse-by-type/")],
+    ["Product Lines", (u) => u.startsWith("/product-lines/")],
+    ["Product pages", (u) => u.startsWith("/product/")],
+    ["Sterilization Products", (u) => u.startsWith("/sterilization-cleaning/")],
+    ["Repair Services", (u) => /^\/(repair-services|free-lifetime-repair|requestform)\//.test(u), ["/repair-services/"]],
+    ["Cart & checkout", (u) => u.startsWith("/checkout/"), ["/checkout/cart/", "/checkout/", "/checkout/onepage/success/"]],
+    ["My Account", (u) => /^\/(customer|sales|vault|giftcard)\//.test(u), ["/customer/account/login/", "/customer/account/create/", "/customer/account/"]],
+  ];
+  const PAGE_STATES = {
+    "/sales/order/history/": [{ label: "Empty state", href: "/sales/order/history/?empty" }],
+    "/customer/address/": [{ label: "Empty state", href: "/customer/address/?empty" }],
+    "/meeting-schedule/": [{ label: "Empty state", href: "/meeting-schedule/?empty" }],
+  };
+  config.addFilter("pageGroups", (all) => {
+    const pages = all
+      .filter((p) => p.url && p.url !== "/styleguide/" && !p.url.startsWith("/zz"))
+      .map((p) => {
+        const pr = p.url.startsWith("/product/") && p.data.product;
+        const title = p.url === "/404.html" ? "Page Not Found (404)" : p.url === "/" ? "Home" : pr ? (pr.sku ? `${pr.name} (${pr.sku})` : pr.name) : String(p.data.title || p.url);
+        return { url: p.url, title, states: PAGE_STATES[p.url] || [] };
+      });
+    const depth = (u) => u.split("/").filter(Boolean).length;
+    // lead: pages that open their group, in this order; the rest by title.
+    const rank = (lead, u) => (lead.includes(u) ? lead.indexOf(u) : lead.length);
+    return PAGE_GROUPS.map(([name, test, lead = []]) => {
+      const items = pages.filter((p) => test(p.url)).map((p) => ({ ...p, children: [] }));
+      if (!items.length) return null;
+      // A tree by address: each page sits under the nearest page whose address starts its own
+      // (/repair-services/lens-repair/ under /repair-services/).
+      const roots = [];
+      for (const p of items) {
+        const parent = items
+          .filter((q) => q !== p && q.url !== "/" && p.url.startsWith(q.url) && q.url.endsWith("/"))
+          .sort((x, y) => depth(y.url) - depth(x.url))[0];
+        (parent ? parent.children : roots).push(p);
+      }
+      const order = (list) => {
+        list.sort((x, y) => rank(lead, x.url) - rank(lead, y.url) || x.title.localeCompare(y.title));
+        list.forEach((p) => order(p.children));
+        return list;
+      };
+      return { name, count: items.length, pages: order(roots) };
+    }).filter(Boolean);
+  });
   config.addFilter("find", (arr, key, value) => (arr || []).find((x) => x[key] === value));
   config.addFilter("where", (arr, key, value) => (arr || []).filter((x) => (Array.isArray(x[key]) ? x[key].includes(value) : x[key] === value)));
+
+  // {{ caller() | code | safe }} (styleguide examples): rendered markup as a readable, escaped snippet.
+  // Sprite icons go back to the {% icon %} shortcode, data-figma and blank lines go, and the lines are
+  // re-indented by tag depth (macros print their markup from column 0).
+  const voidTags = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+  config.addFilter("code", (html) => {
+    let depth = 0;
+    return String(html)
+      .replace(/<svg viewBox="[^"]*" fill="none" class="shrink-0 ?([^"]*)" aria-hidden="true" ?[^>]*><use href="[^"]*icons\.svg#([^"]+)"><\/use><\/svg>/g,
+        (_, cls, name) => `{% icon "${name}"${cls && cls !== "h-7 w-7" ? `, "${cls}"` : ""} %}`)
+      .replace(/ data-figma="[^"]*"/g, "")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((l) => {
+        let open = 0, close = 0;
+        for (const [, slash, name, selfClose] of l.matchAll(/<(\/?)([a-zA-Z][\w-]*)[^>]*?(\/?)>/g)) {
+          if (slash) close++;
+          else if (!voidTags.test(name) && !selfClose) open++;
+        }
+        const leading = (l.match(/^(<\/[^>]+>\s*)+/)?.[0].match(/<\//g) || []).length;
+        const indent = Math.max(0, depth - leading);
+        depth = Math.max(0, depth + open - close);
+        return "  ".repeat(indent) + l;
+      })
+      .join("\n")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  });
 
   // Compile Tailwind after every build into the output folder.
   // `directories.output` honours --output; `dir.output` is the config default.

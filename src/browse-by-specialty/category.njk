@@ -4,6 +4,7 @@ pagination:
   data: plp.categoryPages
   size: 1
   alias: cp
+  addAllPagesToCollections: true
 permalink: "{{ cp.url }}"
 eleventyComputed:
   title: "{{ cp.name | safe }} | {{ cp.specialty.name | safe }}"

@@ -1,6 +1,6 @@
 // Builds the clickable prototype for the Magebit Portal artifact library (docs/portal.json has the id).
 //
-// A Portal artifact holds at most 300 files (64MB) per version, blocks eval and inline handlers, starts
+// A Portal artifact holds at most 1000 files (64MB) per version, blocks eval and inline handlers, starts
 // localStorage empty on every page and never submits forms. So, on top of the normal build:
 // - The generated listing pages (one per instrument type, per specialty and overall: ~300) stay on
 //   GitHub Pages; links to them open there in a new tab. Everything else is in the artifact.
@@ -21,17 +21,19 @@ const out = path.resolve(process.argv[2] || "_portal");
 const here = path.dirname(new URL(import.meta.url).pathname);
 const MARK = "/__AB__";
 const LIVE = "https://santa-magebit.github.io/ambler-review-n661rv";
-const MAX_FILES = 300;
+const MAX_FILES = 1000; // Portal limit per version (was 300 until late 2026)
 const VENDORED = 19; // Google Fonts: the Roboto stylesheet and its 18 font files, copied in by the Portal
 
 // Listing pages left on GitHub Pages; KEEP brings single ones into the artifact as samples.
 const DROP = /^\/(?:browse-by-specialty\/[^/]+\/instruments\/[^/]+|browse-by-type\/[^/]+)\/$/;
-const KEEP = ["/browse-by-type/forceps/", "/browse-by-specialty/ophthalmology/instruments/forceps/"];
+const KEEP = ["/browse-by-type/forceps/", "/browse-by-type/scissors/", "/browse-by-specialty/ophthalmology/instruments/forceps/"];
 const dropped = (p) => DROP.test(p) && !KEEP.includes(p);
 
 fs.rmSync(out, { recursive: true, force: true });
 execFileSync("npx", ["@11ty/eleventy", `--output=${out}`, "--quiet"], { env: { ...process.env, BASE_PATH: MARK }, stdio: "inherit" });
 fs.rmSync(path.join(out, "robots.txt"), { force: true });
+// Quick Order links its sample CSV relative to the page (SUR-863): it must be in the artifact.
+if (!fs.existsSync(path.join(out, "quick-order/sample-quick-order.csv"))) throw new Error("quick-order/sample-quick-order.csv missing: check the passthrough in eleventy.config.js");
 
 const files = (dir) => fs.readdirSync(dir, { recursive: true }).map((f) => path.join(dir, f)).filter((f) => fs.statSync(f).isFile());
 const sitePath = (file) => "/" + path.relative(out, path.dirname(file)).split(path.sep).filter(Boolean).map((s) => s + "/").join("");
@@ -175,7 +177,14 @@ if (problems.size) {
 }
 
 // site.js: where the site sits, the shared data, the Portal runtime, the page scripts, then Alpine.
-const js = (f) => fs.readFileSync(path.join(out, "assets/js", f), "utf8");
+// Scripted navigation carries the storage snapshot in ?ps= (portal/runtime.js), as links do.
+let navs = 0;
+const psNav = (src, f) => {
+  if (/location\.(assign|replace)\(|[^.]location\.href\s*=|window\.location\s*=[^=]/.test(src.replace(/window\.location\.href = [^;\n]+;/g, "")))
+    throw new Error(`${f}: a navigation build-portal.mjs does not wrap in window.__psUrl, update it`);
+  return src.replace(/window\.location\.href = ([^;\n]+);/g, (m, u) => (navs++, `window.location.href = window.__psUrl(${u});`));
+};
+const js = (f) => (f.startsWith("vendor/") ? (s) => s : (s) => psNav(s, f))(fs.readFileSync(path.join(out, "assets/js", f), "utf8"));
 const urlDef = `window.url = (p) => (typeof p === "string" && p.startsWith("/") ? BASE + p : p);`;
 let app = js("app.js");
 if (!app.includes(urlDef)) throw new Error("app.js: url() changed, update build-portal.mjs");
@@ -200,6 +209,7 @@ const bundle = [
   fs.readFileSync(path.join(here, "portal/vendor/alpine-csp.min.js"), "utf8"),
 ].join("\n;\n");
 if (bundle.includes(MARK)) throw new Error(`site.js: ${MARK} left over`);
+if (navs < 4) throw new Error(`site.js: only ${navs} scripted navigations wrapped in window.__psUrl (expected 4+), update build-portal.mjs`);
 fs.rmSync(path.join(out, "assets/js"), { recursive: true });
 fs.mkdirSync(path.join(out, "assets/js"));
 fs.writeFileSync(path.join(out, "assets/js/site.js"), bundle);

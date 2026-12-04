@@ -4,6 +4,7 @@ pagination:
   data: plp.brandPages
   size: 1
   alias: br
+  addAllPagesToCollections: true
 permalink: "{{ br.url }}"
 eleventyComputed:
   title: "{{ br.name | safe }}"

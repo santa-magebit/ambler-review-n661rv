@@ -19,7 +19,7 @@ permalink: /browse-by-type/
     <label class="relative mt-4 block md:hidden" data-figma="34735:4220">
       <span class="sr-only">Search instrument types</span>
       <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-primary-500">{% icon "search" %}</span>
-      <input type="search" x-model="q" placeholder="Search instrument types" class="input pl-[60px] font-medium placeholder:font-medium">
+      <input type="search" x-model="q" placeholder="Search instrument types" class="input pl-[60px]">
     </label>
     <div x-show="!needle" class="mt-4 md:mt-8">
       {{ plp_ui.cardGrid(plp.browseTypeIndex.popular, "34723:18125", 6) }}
@@ -32,30 +32,7 @@ permalink: /browse-by-type/
 <section id="all-types" class="scroll-mt-4 bg-white md:bg-secondary-100" data-figma="34723:18155">
   <div class="container-page pb-10 pt-8 md:pb-20 md:pt-10">
     <h2 class="text-h3 font-medium text-heading md:text-h2 md:font-bold">All Instrument Types</h2>
-    <nav aria-label="Jump to letter" class="mt-4 flex flex-wrap items-center gap-4 md:mt-6 md:gap-3" data-figma="34723:18158">
-      <span class="w-full text-base text-body md:w-auto">Jump to:</span>
-      <div class="-mx-5 flex w-[calc(100%+40px)] gap-2 overflow-x-auto px-5 md:contents">
-        {% for l in plp.browseTypeIndex.letters %}
-        <a href="#letter-{{ l.letter | lower }}" x-show="hasMatch('letter-{{ l.letter | lower }}')" class="flex h-12 min-w-[50px] shrink-0 items-center justify-center rounded border border-secondary-200 bg-white px-5 text-base text-ink hover:border-primary-500 hover:text-primary-500">{{ l.letter }}</a>
-        {% endfor %}
-      </div>
-    </nav>
-    <p x-show="needle && !count" x-cloak class="mt-8 text-lg text-heading">No instrument types match &ldquo;<span x-text="q.trim()"></span>&rdquo;</p>
-    <div class="mt-8 flex flex-col gap-8 md:mt-10 md:gap-10" data-figma="34723:18169">
-      {% for l in plp.browseTypeIndex.letters %}
-      <section id="letter-{{ l.letter | lower }}" x-show="hasMatch('letter-{{ l.letter | lower }}')" class="scroll-mt-4" aria-labelledby="letter-{{ l.letter | lower }}-h">
-        <div class="flex items-center gap-4 md:gap-6">
-          <h3 id="letter-{{ l.letter | lower }}-h" class="text-h3 font-medium text-heading md:text-h2 md:font-bold">{{ l.letter }}</h3>
-          <span class="h-px flex-1 bg-card"></span>
-        </div>
-        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-2 md:mt-10 md:grid-cols-3 md:gap-x-6 md:gap-y-4 lg:grid-cols-5">
-          {% for t in l.items %}
-          <li class="min-w-0 text-base" data-name="{{ t.name }}" x-show="match($el.dataset.name)"><a href="{{ t.url }}" class="font-medium text-primary-500 hover:underline md:font-normal">{{ t.name }}</a>{% if t.count %}<span class="text-body">&nbsp; ({{ t.count }})</span>{% endif %}</li>
-          {% endfor %}
-        </ul>
-      </section>
-      {% endfor %}
-    </div>
+    {{ plp_ui.azList(plp.browseTypeIndex.letters, { id: "letter", noun: "instrument types", figma: ["34723:18158", "34723:18169"] }) }}
   </div>
 </section>
 </div>

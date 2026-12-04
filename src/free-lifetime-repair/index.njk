@@ -36,10 +36,10 @@ permalink: /free-lifetime-repair/
 {# Who qualifies, right under the hero: a full-width #f1f5f8 band of styleguide trust badges (34747:15477: 52px navy
    icon, title, text), like the "why us?" band under the Home hero; three columns from xl. #}
 <section class="bg-secondary-100" aria-label="Who qualifies" data-figma="35126:1378">
-  <ul class="container-page grid gap-5 py-6 md:gap-6 md:py-8 xl:grid-cols-3">
+  <ul class="container-page grid gap-5 py-8 md:gap-6 md:py-10 xl:grid-cols-3">
     {% for e in l.eligibility %}
     <li class="flex min-w-0 items-center gap-4" data-figma="{{ e.figma }}">
-      <span class="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">{% icon e.icon, "h-7 w-7" %}</span>
+      <span class="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">{% icon e.icon %}</span>
       <span class="flex min-w-0 flex-col gap-0.5">
         <span class="text-lg font-medium text-ink">{{ e.title }}</span>
         <span class="text-base text-body">{{ e.text }}</span>
@@ -113,7 +113,7 @@ permalink: /free-lifetime-repair/
   </div>
 </section>
 
-{{ c.faqSection(l.faq, { section: "35122:1381", list: "35122:1384", card: "35122:1406" }, "") }}
+{{ c.faqSection(l.faq, { section: "35122:1381", list: "35122:1384", card: "35122:1406" }) }}
 
 {# Restrictions & Exclusions: the fine print the "*" and the restriction links jump to, straight under the FAQ band
    with no line between them (the band has no lines on this page), in the 756px reading width. #}

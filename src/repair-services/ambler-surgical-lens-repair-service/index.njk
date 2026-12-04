@@ -1,0 +1,99 @@
+---
+layout: layouts/base.njk
+title: Lens Repair
+permalink: /repair-services/ambler-surgical-lens-repair-service/
+---
+{# Lens Repair: no Figma frame; the URL is the live site's. Built on the Cryosurgical Handpiece Repair template
+   (35098:39248) with the live page's copy (amblersurgical.com/repair-services/ambler-surgical-lens-repair-service,
+   2026-11-24, data in contentPages.lens):
+   - Hero: the live "CONVENIENT. RELIABLE. COST-EFFECTIVE." as the eyebrow, the live intro and the Download Repair Form
+     button, on the Micro Instrument hero with the Surgical/Diagnostic Lens card's photo (cef4ff5f).
+   - "Brands We Repair" in the place of "Typical Repair Charges": no prices on the live page, so the Cryosurgical band
+     distributor line and the two brands' logo tiles, linking to their product lines.
+     Under it the live "Get Started" steps as numbered tiles.
+   - Highlights under the hero (c.highlights): turnaround, new parts, QA testing, approval.
+   - "SEO Text": the live "for Every Need" list (bold lead-in, orange dashes) beside Brands We Repair from lg (the
+     user, 2026-11-24: the column under the brands title looked empty).
+   - FAQ: the live questions; it loads closed. #}
+{% import "macros/ui.njk" as ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% import "plp/macros.njk" as plp_ui with context %}
+{% set ln = contentPages.lens %}
+
+{{ ui.breadcrumbs([{ label: "Repair Services", href: "/repair-services/" }, { label: "Lens Repair" }]) }}
+
+{% call c.hero({
+  title: "Lens Repair", eyebrow: "Convenient. Reliable. Cost-effective.", text: ln.intro, figma: "35098:39315", image: "cef4ff5f",
+  bg: "bg-primary-500 md:bg-white", fade: contentPages.gradients.microFade,
+  photo: "right-[-30%] top-0 h-full w-auto max-w-none object-contain md:right-[min(-1.6%,calc(100%_-_1183px))] md:top-[3px] md:h-[446px] md:w-[558px] lg:right-[max(min(-1.6%,calc(100%_-_1372px)),calc(50%_-_991px))] lg:h-[597px] lg:w-[747px]",
+  scrim: "bg-primary-500/60 md:hidden"
+}) %}
+  <a href="#" data-proto class="btn-accent w-full whitespace-nowrap pr-[30px] md:w-auto">Download Repair Form{% icon "download" %}</a>
+{% endcall %}
+
+{# Highlights (c.highlights, the user 2026-11-24): the turnaround, the new parts, the QA testing and the approval. #}
+{{ c.highlights(ln.highlights) }}
+
+{# Brands We Repair (the user, 2026-11-24: after a full-width band, a light card and a photo, "remove the image and
+   list each brand's items", "more compact", then "redesign these blocks"): the title and distributor line, then a
+   card per brand (side by side from sm; outline border, radius 4; the user: tiles looked messy). From lg the title
+   and line take the left half and the two cards the right (the user: full-width cards looked stretched): the logo in an 80px
+   header, linking to the product line, over the categories of its live product line page (the user, 2026-11-24:
+   "the same text and functions" as the live site) as rows split by outline rules: the name in Medium navy with its
+   product count right after it in the listing filters' count badge (plp listing), and an arrow, tinted #f5f8fa on hover. Each links to the category like the live filter.
+#}
+<section class="bg-white" aria-labelledby="brands-title">
+  <div class="container-page grid items-start gap-12 pt-12 md:pt-[72px] lg:grid-cols-2 lg:gap-[60px] xl:gap-[100px]">
+    {# The "for Every Need" list (plp_ui.features' type and dashes) in the left column. #}
+    <div class="flex min-w-0 flex-col gap-4">
+      <h2 class="text-h3 font-medium text-heading md:text-h2 md:font-bold">{{ ln.seo.title }}</h2>
+      <p class="text-base text-body md:text-lg">{{ ln.seo.intro }}</p>
+      <ul class="flex flex-col gap-4 pt-2 md:gap-5">
+        {% for i in ln.seo.items %}
+        <li class="flex gap-3 text-base text-body md:text-lg"><span class="mt-[11px] h-0.5 w-2 shrink-0 rounded-sm bg-accent md:mt-[13px]"></span><span><strong class="font-medium text-heading">{{ i[0] }}</strong> &ndash; {{ i[1] }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="flex min-w-0 flex-col gap-6 md:gap-8">
+      <div class="flex flex-col gap-4">
+        <h2 id="brands-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold">Brands We Repair</h2>
+        <p class="text-base text-body md:text-lg">{{ ln.distributor }}</p>
+      </div>
+    <ul class="grid gap-4 sm:grid-cols-2 md:gap-6">
+      {% for b in ln.brands %}
+      <li class="min-w-0 overflow-hidden rounded border border-outline bg-white">
+        <a href="{{ b.url }}" class="flex h-24 items-center border-b border-outline px-5 md:px-6" aria-label="{{ b.name }}"><img src="{{ b.logo }}" alt="{{ b.name }}" loading="lazy" class="max-h-12 max-w-[180px] object-contain" style="width: {{ plp.logoWidths[b.slug] or 160 }}px"></a>
+        <ul class="divide-y divide-outline" aria-label="{{ b.name }} categories">
+          {% for cat in b.categories %}
+          <li><a href="{{ cat.href }}" data-proto class="group flex items-center gap-4 px-5 py-4 text-primary-500 transition-colors hover:bg-menu md:px-6">
+            <span class="flex flex-1 items-center gap-2 text-base font-medium md:text-lg">{{ cat.name }}<span class="rounded border border-secondary-200 bg-white px-1 py-0.5 text-sm font-bold text-ink" aria-label="{{ cat.count }} products">{{ cat.count }}</span></span>
+            {% icon "arrow-narrow-right", "h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" %}
+          </a></li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white" aria-labelledby="steps-title">
+  <div class="container-page pb-12 pt-14 md:pb-[72px] md:pt-[88px]">
+    <div class="flex flex-col gap-4 md:gap-6">
+      <h2 id="steps-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold">Get Started</h2>
+      <ol class="grid gap-2 sm:grid-cols-2 md:gap-4 lg:grid-cols-4 xl:grid-cols-7">
+        {% for s in ln.steps %}
+        <li class="flex min-w-0 items-center gap-4 rounded bg-secondary-100 px-4 py-3 text-base text-ink xl:flex-col xl:items-start xl:gap-3 xl:p-5">
+          <span class="relative shrink-0">
+            <span class="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-primary-500 text-white">{% icon s[0] %}</span>
+            <span class="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-secondary-100 bg-accent text-xs font-bold text-white" aria-hidden="true">{{ loop.index }}</span>
+          </span>{{ s[1] }}
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{{ c.faqSection(ln.faq, { section: "", list: "", card: "34799:68654" }) }}

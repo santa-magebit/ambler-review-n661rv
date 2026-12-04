@@ -29,18 +29,6 @@ permalink: /conditions-of-sale/
 {% set sectionOffset = "scroll-mt-[57px] md:scroll-mt-[69px]" %}
 {% set itemOffset = "scroll-mt-[81px] md:scroll-mt-[93px]" %}
 
-{# Search field: the PLP's "Search within" field (plp/macros.njk, 34723:17182) instead of the frame's input with the
-   orange button: 320px from md, the navy search icon inside on the left, filtering as you type.
-   model: the Alpine property it edits; submit: Alpine expression on Enter. #}
-{% macro searchField(placeholder, label, model, submit) %}
-<form role="search" @submit.prevent="{{ submit }}" class="w-full md:w-[320px]">
-  <label class="relative block">
-    <span class="sr-only">{{ label }}</span>
-    <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-primary-500">{% icon "search" %}</span>
-    <input type="search" enterkeyhint="search" autocomplete="off" x-model.debounce.150ms="{{ model }}" @keydown.escape="{{ model }} = ''" placeholder="{{ placeholder }}" class="input pl-[60px] font-medium placeholder:font-medium">
-  </label>
-</form>
-{% endmacro %}
 
 {# Table in the repair price tables' look (Micro Instrument Repair): navy header (SemiBold, white), rows white and
    #f5f8fa in turn with the 1px outline lines, 4px corners, "Not Returnable" in Bold. Spacing from the styleguide's
@@ -114,7 +102,7 @@ permalink: /conditions-of-sale/
 </ol>
 {% elif b.table and b.table.filter %}
 <div x-data="tableFilter({{ b.table.rows | json }})" class="my-4 flex flex-col gap-4" data-figma="35098:39840">
-  <div class="flex justify-end" data-figma="35098:39836">{{ searchField("Search product lines", "Search the product lines in the table", "q", "") }}</div>
+  <div class="flex justify-end" data-figma="35098:39836">{{ c.searchField("Search product lines", "Search the product lines in the table", "q", "") }}</div>
   {{ table(b.table) }}
 </div>
 {% elif b.table %}
@@ -164,7 +152,7 @@ permalink: /conditions-of-sale/
    miss), the result line beside it (under it on phones); 40px under the bar like the sections' padding (32px on
    phones). #}
 <div x-data="termsSearch" class="container-page flex flex-col gap-3 pt-8 md:flex-row md:items-center md:gap-6 md:pt-10" data-figma="35098:39790">
-  {{ searchField("I am looking for…", "Search the terms and conditions", "q", "go()") }}
+  {{ c.searchField("I am looking for…", "Search the terms and conditions", "q", "go()") }}
   <p aria-live="polite" class="text-base text-body md:text-lg">
     <span x-show="needle" x-cloak>
       <span x-text="hits ? (hits === 1 ? '1 subsection mentions' : hits + ' subsections mention') + ' “' + q.trim() + '”.' : 'No subsection mentions “' + q.trim() + '”.'"></span>
@@ -221,7 +209,7 @@ permalink: /conditions-of-sale/
 <div class="container-page pointer-events-none sticky bottom-5 z-20 -mt-4 flex justify-end md:bottom-8 md:-mt-6" data-figma="35098:39814">
   <a href="#top" x-show="shown" x-cloak x-transition.opacity aria-label="Back to Top"
      class="btn-secondary pointer-events-auto w-[52px] px-0 shadow-200 md:w-auto md:px-6">
-    <span class="hidden md:inline">Back to Top</span>{% icon "dropdown-up", "h-6 w-6" %}
+    <span class="hidden md:inline">Back to Top</span>{% icon "dropdown-up" %}
   </a>
 </div>
 </div>

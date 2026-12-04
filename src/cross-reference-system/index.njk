@@ -1,0 +1,79 @@
+---
+layout: layouts/base.njk
+title: Cross-Reference System
+permalink: /cross-reference-system/
+---
+{#- Cross-Reference System. No Figma frame: amblersurgical.com/cross-reference-system (2026-12-03) built with the
+    redesign's blocks (data: src/_data/crossReference.js):
+    - Hero: the content hero (phones: the PLP heroes' navy tint, as the photo is light). "Search Now" focuses the
+      header search, where catalog numbers are cross-referenced (the About page's "Cross Reference System" card,
+      34974:1345).
+    - Featured Distributed Product Lines and Distributed Product Lines: the Product Lines tiles (34911:8953), so the
+      links read as clickable next to the plain company names below. Phones: the first 10 distributed lines and
+      "Show all 39 product lines" (popularProducts' "Show all Products"), not 20 rows of tiles before the companies.
+    - Companies: the Browse by Type A to Z list (plp azList, 34723:18155) with a search field, tinted at every width
+      (Browse by Type's phone frame draws its list white; here white would run into the product lines above).
+    - Note above the names: an info box saying they are a reference, not links, and pointing to the search, with the
+      live page's trademark note (which the live page has under the list, tied to a "*" after every name). The
+      names are grey body text, not navy, so they don't read as links. "Can't find" box: the FAQ's navy box (34777:59083), flush with the
+      footer on phones like the FAQ's. -#}
+{% import "macros/ui.njk" as ui with context %}
+{% import "plp/macros.njk" as plp_ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% set x = crossReference %}
+
+{{ ui.breadcrumbs([{ label: "Cross-Reference System" }]) }}
+
+{% call c.hero({ eyebrow: "Cross-Reference System", title: x.title, text: x.intro, image: "2578dcdb", photo: "inset-0 h-full w-full object-cover object-right", scrim: "bg-primary-500/60 md:hidden" }) %}
+  {{ c.arrowButton("Search Now", "/search/", 'x-data="catalogSearch" @click.prevent="open()"') }}
+{% endcall %}
+
+{# Featured Distributed Product Lines + Distributed Product Lines #}
+<section class="bg-white" aria-labelledby="xref-lines-title" x-data="{ all: false }">
+  <div class="container-page py-10">
+    <h2 id="xref-lines-title" class="text-mobile-h1 font-medium text-heading md:text-h1 md:font-bold">Featured Distributed Product Lines</h2>
+    <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-8 md:gap-5 lg:grid-cols-6">
+      {% for b in x.featured %}<li class="min-w-0">{{ plp_ui.logoTile(b) }}</li>{% endfor %}
+    </ul>
+    <h2 class="mt-10 text-h3 font-medium text-heading md:mt-14 md:text-h2 md:font-bold">Distributed Product Lines</h2>
+    <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-8 md:gap-5 lg:grid-cols-6">
+      {% for b in x.distributed %}<li class="min-w-0{{ ' max-md:hidden' if loop.index > 10 }}"{% if loop.index > 10 %} :class="all && 'max-md:!block'"{% endif %}>{{ plp_ui.logoTile(b) }}</li>{% endfor %}
+    </ul>
+    <button type="button" x-show="!all" @click="all = true" class="btn-secondary mt-4 w-full md:hidden">Show all {{ x.distributed.length }} product lines</button>
+  </div>
+</section>
+
+{# Competitor catalog numbers in the database: search by name, "Jump to" letters, A to Z #}
+<section id="companies" class="scroll-mt-4 bg-secondary-100" aria-labelledby="xref-companies-title" x-data="plpTypeIndex">
+  <div class="container-page pt-8 md:pb-20 md:pt-10">
+    <h2 id="xref-companies-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold">Companies in Our Cross-Reference Database</h2>
+    {# Why the names below aren't links and where their catalog numbers are looked up (the header search), with the
+       list's one search: the company filter. Ambler's boxed note (the cart regulatory notice 34314:11255: white,
+       #dde7ee outline, heading 18/28 Medium, body grey), marked in Ambler's orange like the header's icons and the
+       info band's dashes: a 4px orange left edge with square corners. The "Search within" field (c.searchField)
+       on the right from 768px, under the text on phones. #}
+    <div id="xref-note" class="mt-4 md:mt-8 flex flex-col gap-5 rounded rounded-l-none border border-l-4 border-outline border-l-accent bg-white p-5 md:flex-row md:items-center md:justify-between md:gap-10 md:p-6">
+      <div class="min-w-0">
+        {# The trademark small print behind "Trademark notice": a toggletip (tap or click, Escape or a click
+           outside closes it), as a hover tooltip can't be opened on a phone. The panel is the Quick Select menu's. #}
+        <div class="relative flex min-w-0 flex-col gap-1" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
+          <h3 class="text-lg font-medium text-heading">{{ x.note.title }}</h3>
+          <p class="text-base text-body">{{ x.note.text }} <button type="button" @click="open = !open" :aria-expanded="open" aria-controls="xref-disclaimer" class="whitespace-nowrap text-sm text-primary-500 underline hover:no-underline">Trademark notice</button></p>
+          <p id="xref-disclaimer" x-show="open" x-cloak x-transition.opacity class="absolute left-0 top-full z-30 mt-2 w-full max-w-[420px] rounded border border-outline bg-white p-4 text-sm text-body shadow-[0_8px_24px_0_rgba(13,48,84,0.12)]">{{ x.disclaimer }}</p>
+        </div>
+      </div>
+      <div class="shrink-0 md:w-[320px]">{{ c.searchField("Search companies", "Search companies", "q", "") }}</div>
+    </div>
+    {{ plp_ui.azList(x.competitors, { id: "companies", noun: "companies", bg: "bg-secondary-100" }) }}
+    {# The FAQ's "Can't find your answer?" box (34777:59083), for numbers the search doesn't find. #}
+    {# From 768px the box is one row, so the title and its line read as one heading block: 8px apart, not the
+       FAQ card's 16 (a narrow column where the text stacks with the button below it). #}
+    <div class="-mx-5 mt-10 flex flex-col gap-6 bg-primary-500 px-5 py-8 md:mx-0 md:flex-row md:items-center md:justify-between md:rounded md:p-7">
+      <div class="flex flex-col gap-4 md:gap-2">
+        <h3 class="text-h3 font-medium text-white md:text-h2 md:font-bold">Can&rsquo;t find a catalog number?</h3>
+        <p class="text-base text-[#d3dce5] md:text-lg">Our instrument specialists respond within one business day.</p>
+      </div>
+      <a href="/contact/" class="btn-accent shrink-0 pl-8 pr-[30px] md:self-center">Contact Our Team{% icon "arrow-narrow-right" %}</a>
+    </div>
+  </div>
+</section>

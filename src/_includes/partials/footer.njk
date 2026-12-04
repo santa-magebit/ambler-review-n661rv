@@ -10,7 +10,6 @@
   on navy, so it is about 8% taller (56px vs the header's 52px). Phones use the frame's 239x64 logo box in a
   120px row; the logo keeps its own proportions inside it (Figma squashes it to 239x60).
 #}
-{% set mapsHref = "https://www.google.com/maps/search/?api=1&query=" + (site.contact.address | replace("|", "") | urlencode) %}
 <footer class="mt-auto" data-figma="34141:38086">
   {# Mobile #}
   <div class="bg-white min-[769px]:hidden" data-figma="34739:21934">
@@ -20,7 +19,7 @@
     <div class="flex flex-col gap-2 border-t border-[#dedede] px-4 py-6">
       <a href="{{ site.contact.phoneHref }}" class="btn-accent w-full">{% icon "phone-call" %}{{ site.contact.phone }}</a>
       <a href="mailto:{{ site.contact.email }}" class="btn h-14 w-full border border-[#dedede] bg-white text-primary-500 hover:bg-[#f5f5f5]">{% icon "mail" %}{{ site.contact.email }}</a>
-      <a href="{{ mapsHref }}" target="_blank" rel="noreferrer" class="btn h-14 w-full border border-[#dedede] bg-white text-primary-500 hover:bg-[#f5f5f5]">{% icon "map-pin" %}Directions to Ambler</a>
+      <a href="{{ site.contact.mapsHref }}" target="_blank" rel="noreferrer" class="btn h-14 w-full border border-[#dedede] bg-white text-primary-500 hover:bg-[#f5f5f5]">{% icon "map-pin" %}Directions to Ambler</a>
     </div>
     <ul class="border-t border-[#dedede] text-lg text-primary-500">
       {% for l in site.footerQuickLinks %}
@@ -34,7 +33,7 @@
         {# Figma's mobile row: Facebook, LinkedIn, Instagram (no X). #}
         {% for key in ["brand-facebook", "brand-linkedin", "brand-instagram"] %}{% set s = site.social | find("icon", key) %}
         <li>
-          <a href="{{ s.href }}" target="_blank" rel="noreferrer" aria-label="{{ s.label }}" class="flex h-[52px] w-[52px] items-center justify-center rounded border border-accent bg-white text-accent hover:bg-accent hover:text-white">{% icon s.icon, "h-6 w-6" %}</a>
+          <a href="{{ s.href }}" target="_blank" rel="noreferrer" aria-label="{{ s.label }}" class="flex h-[52px] w-[52px] items-center justify-center rounded border border-accent bg-white text-accent hover:bg-accent hover:text-white">{% icon s.icon %}</a>
         </li>
         {% endfor %}
       </ul>
@@ -61,7 +60,7 @@
         <ul class="mt-6 flex flex-col gap-2 whitespace-nowrap text-lg text-primary-500">
           <li><a href="{{ site.contact.phoneHref }}" class="flex items-center gap-2 font-medium hover:underline">{% icon "phone-call", "h-7 w-7 text-accent" %}{{ site.contact.phone }}</a></li>
           <li><a href="mailto:{{ site.contact.email }}" class="flex items-center gap-2 hover:underline">{% icon "mail", "h-7 w-7 text-accent" %}{{ site.contact.email }}</a></li>
-          <li class="flex items-center gap-2">{% icon "map-pin", "h-7 w-7 text-accent" %}{{ site.contact.address }}</li>
+          <li><a href="{{ site.contact.mapsHref }}" target="_blank" rel="noreferrer" class="flex items-center gap-2 hover:underline">{% icon "map-pin", "h-7 w-7 text-accent" %}{{ site.contact.address }}<span class="sr-only"> (opens Google Maps in a new tab)</span></a></li>
         </ul>
       </div>
       <div class="col-start-2 row-start-1 flex items-center justify-end gap-6 xl:col-start-auto xl:row-start-auto xl:flex-col xl:items-end xl:justify-start xl:gap-11">

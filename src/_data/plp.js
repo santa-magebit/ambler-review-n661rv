@@ -217,6 +217,8 @@ const typeName = (slug) => allTypes.find((t) => t.slug === slug)?.name ?? slug;
 const eponyms = [
   "Bishop-Harmon", "Calladine-Inamura", "Fine-Thornton", "Koch-Cionni", "Braunstein", "Castroviejo", "Lieberman",
   "Westcott", "Pierse", "Barrett", "Sinskey", "Mackool", "Shepard", "Cionni", "Vannas", "Camellin", "Derf",
+  // Browse by Type > Scissors
+  "Metzenbaum", "Mayo", "Jorgenson", "Gradle", "Littler", "Littauer", "Potts-Smith", "Stevens",
 ];
 const title = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -628,6 +630,104 @@ const forcepsType = {
   },
 };
 
+/**
+ * Browse by Type > Scissors: the Forceps layout (34887:118658) with amblersurgical.com/browse-by-type/scissors
+ * (2026-12-03). Sub-types: the live page's six tiles and two more from its "Select a Category" list, so the cards
+ * fill two rows; the list has all nine. Names: the live six tiles, then the rest of its list. Band, SEO text and FAQ:
+ * the live page's copy, its one paragraph each split in two like Forceps. Photos: the live product photos.
+ */
+const scissorsType = {
+  heroText: intros.pages.scissors,
+  turnPhotos: true,
+  heroImage: "cb0e27aa",
+  subtypes: [
+    {
+      name: "Tenotomy",
+      image: "bd561b8b",
+      hover: [
+        "Fine blades with blunt or sharp tips for delicate ophthalmic and muscle surgery.",
+        "Westcott, Shepard-Westcott and Stevens patterns, straight or curved left and right.",
+      ],
+    },
+    {
+      name: "Iris",
+      image: "ac258e3e",
+      hover: ["Small, sharp blades for fine detail work.", "Knapp, McPherson-Vannas and standard iris scissors, straight or curved."],
+    },
+    {
+      name: "Suture",
+      image: "6c17e2d3",
+      hover: ["Sturdier blades designed to cut thread or wire.", "Littler, Littauer, Brophy and Olsen-Hegar needle holder/suture scissors."],
+    },
+    {
+      name: "Bandage",
+      image: "a9f8c143",
+      hover: ["Angled blades with a probe point tip that slides under dressings.", "Lister and universal bandage scissors, 5 1/2\" to 8\"."],
+    },
+    {
+      name: "Dissecting",
+      image: "19ccdffb",
+      hover: ["Separate and cut tissue with control, from fine planes to heavy tissue.", "Metzenbaum, Mayo, Kaye, Knapp and Jorgenson dissecting scissors."],
+    },
+    {
+      name: "Straight Mayo",
+      image: "1e998947",
+      hover: ["Sturdy straight blades for heavy tissue.", "Mayo and Mayo-Stille, with Superior-Cut or tungsten carbide blades."],
+    },
+    {
+      name: "Curved Mayo",
+      image: "ae89e41a",
+      hover: ["Curved blades give better visibility in deep surgical sites.", "Mayo dissecting scissors from 5 1/2\" to 9\"."],
+    },
+    {
+      name: "Metzenbaum Dissecting",
+      image: "0cc39f8d",
+      hover: ["Long handles and short blades for separating fine tissue.", "Standard and delicate patterns, 4 1/2\" to 9\"."],
+    },
+  ],
+  /** The live "Select a Category" list: the cards plus one. */
+  subtypeMenu: ["Tenotomy", "Iris", "Suture", "Bandage", "Dissecting", "Straight Mayo", "Metzenbaum Dissecting", "Mayo Dissecting", "Curved Mayo"],
+  /** Browse by Name in the live order; the first six are cards. */
+  nameOrder: ["Metzenbaum", "Mayo", "Jorgenson", "Gradle", "Vannas", "Littler", "Littauer", "Potts-Smith", "Stevens"],
+  nameCards: 6,
+  band: {
+    figma: "34888:121815",
+    image: "d0fc6447",
+    title: "Surgical Scissors for Every Specialty",
+    accent: "From General Surgery to Ophthalmology.",
+    paragraphs: [
+      "Ambler Surgical provides high-quality scissors tailored for every medical specialty. Our extensive catalog includes nearly 2,000 instruments, ranging from sturdy Mayo scissors for general surgery to delicate tenotomy scissors for ophthalmology.",
+      "We also offer other essential tools like Metzenbaum dissecting scissors for separating fine tissue and specialized stitch removal scissors, ensuring you have the exact instruments required for your specific procedures.",
+    ],
+  },
+  seo: {
+    figma: "34887:119159",
+    title: "Surgical Scissors Crafted for Precision",
+    paragraphs: [
+      "At Ambler Surgical, every pair of scissors offers surgeons superior control. Our selection includes both premium stainless steel surgical scissors and lightweight titanium options, designed to maintain their sharp edges through repeated sterilization cycles.",
+      "This quality is evident in every instrument, from curved surgical scissors that provide better visibility in deep surgical sites to small surgical scissors for microsurgical accuracy often required in plastic surgery. Browse our complete collection to find the specific types of surgical scissors that meet the needs of your operating room.",
+    ],
+  },
+  faq: [
+    {
+      q: "How many types of surgical scissors are there?",
+      a: ["There are many distinct types of surgical scissors, categorized by tip style (sharp/blunt), curvature (curved surgical scissors vs. straight), and specific specialty. Common patterns include Mayo for heavy tissue, Metzenbaum for delicate dissection, and Iris scissors for fine detail. Ambler Surgical stocks around 2000 variations of scissors to cover specialties ranging from ophthalmology to general surgery."],
+    },
+    {
+      q: "How to sterilize surgical scissors?",
+      a: ["Most stainless steel surgical scissors are sterilized using an autoclave (steam sterilization) after being thoroughly cleaned and lubricated. It is critical to keep the scissors in the open position during sterilization to ensure steam reaches all surfaces, particularly the hinge. Always follow the manufacturer's specific instructions and your facility's protocols for temperature and cycle duration."],
+    },
+    {
+      q: "How to sharpen surgical scissors?",
+      a: ["Surgical scissors should only be sharpened by a professional instrument repair service to ensure blade geometry and alignment remain precise. Attempting to sharpen them manually can damage the cutting edge, void warranties, and compromise patient safety. Ambler Surgical recommends sending dull instruments to a qualified repair technician who specializes in medical-grade stainless steel."],
+    },
+    {
+      q: "What is the difference between surgical scissors and suture scissors?",
+      a: ["Technically, “surgical scissors” covers any type of scissors used in the medical field, but in practice, the term usually refers to delicate tissue-cutting instruments like Metzenbaum or Mayo. Suture scissors are distinct tools with sturdier blades designed to cut thread or wire."],
+    },
+  ],
+};
+
 /** Product Lines page (34907:8363). */
 const productLinesPage = {
   eyebrow: "Explore and Browse Instruments",
@@ -658,6 +758,12 @@ const logoWidths = {
   "ambler-surgical": 165, "duckworth-and-kent": 67, "ocular-instruments": 151, surgistar: 134, "volk-optical": 141,
   "aspen-surgical": 174, "ellman-international": 117, epsilon: 135, "mastel-precision": 147, geuder: 141, rumex: 162,
   "oculo-plastik": 175, "bovie-medical": 130,
+  // The brands' own logos (2026-12-03, docs/brand-logos.md): 40px tall, at most 175px wide.
+  "advanced-medical-designs": 160, "beaver-visitec": 102, "branson-ultrasonic": 175, "buxton-biomedical": 121, elmed: 123,
+  "eye-shield-technology": 175, "gulden-ophthalmics": 175, "hurricane-medical": 120, "impex-surgical": 147, iridex: 175,
+  lacrivera: 106, "marina-medical": 174, "micro-scientific": 175, microvision: 172, "odyssey-medical": 175,
+  "ophtec-usa": 143, "polarware-trays": 175, "stephens-instruments": 154, sterimedix: 175, "the-alger-company": 117,
+  "wexler-surgical": 81,
 };
 
 /** Logos: the catalog's exports, plus the Bovie logo drawn on the Product Lines frame. */
@@ -821,28 +927,43 @@ const typePages = specialties.flatMap((s) =>
   }),
 );
 
+/** Browse by Type pages drawn (Forceps) or built from the live page in the same layout (Scissors). */
+const typeDesigns = { forceps: forcepsType, scissors: scissorsType };
+/** Browse by Type listings: the listing products plus the products only a Browse by Type page lists. */
+const typeListing = [...listingProducts, ...products.filter((p) => p.section === "browse-by-type")];
+const typeCount = (slug) => typeListing.filter((p) => p.type === slug).length;
+
 const browseTypes = allTypes.map((t) => {
-  const isForceps = t.slug === "forceps";
-  const { own, list } = productsFor((p) => p.type === t.slug);
-  const names = [...new Set(own.flatMap((p) => facets[p.slug].name || []))].sort().map((n) => ({
-    name: n,
-    key: `name:${n}`,
-    count: own.filter((p) => (facets[p.slug].name || []).includes(n)).length,
-  }));
+  const design = typeDesigns[t.slug];
+  const own = typeListing.filter((p) => p.type === t.slug);
+  const list = own.length ? own : listingProducts;
+  const order = design?.nameOrder || [];
+  const rank = (n) => (order.includes(n) ? order.indexOf(n) : order.length);
+  const names = [...new Set(own.flatMap((p) => facets[p.slug].name || []))]
+    .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
+    .map((n) => ({
+      name: n,
+      key: `name:${n}`,
+      count: own.filter((p) => (facets[p.slug].name || []).includes(n)).length,
+    }));
   return {
     name: t.name,
     slug: t.slug,
     url: `/browse-by-type/${t.slug}/`,
     ownCount: own.length,
     breadcrumbs: [{ label: "Browse by Type", href: "/browse-by-type/" }, { label: t.name }],
-    hero: isForceps
-      ? { title: t.name, text: forcepsType.heroText, image: "aac4f963" }
+    hero: design
+      ? { title: t.name, text: design.heroText, image: design.heroImage || "aac4f963" }
       : { title: t.name, text: intros.typeIntro(t), image: "be970610", flip: true, wide: true },
-    subtypes: isForceps ? forcepsType.subtypes.map((x) => ({ ...x, image: images[x.image] })) : [],
+    // Scissors uses straight product photos: turned to the cards' 45° like the Forceps "Grasping" card.
+    subtypes: design ? design.subtypes.map((x) => ({ ...x, image: images[x.image], ...(design.turnPhotos ? { fit: "contain", ...turnFor(null, x.image) } : {}) })) : [],
+    subtypeMenu: design ? design.subtypeMenu || design.subtypes.map((x) => x.name) : [],
     names,
+    nameCards: design?.nameCards ? names.slice(0, design.nameCards) : names,
     listing: listing(list, { title: t.name }),
-    band: isForceps ? forcepsType.band : null,
-    seo: isForceps ? forcepsType.seo : null,
+    band: design ? design.band : null,
+    seo: design ? design.seo : null,
+    faq: design?.faq || null,
   };
 });
 
@@ -900,11 +1021,11 @@ const productLinePage = {
 const browseTypeIndex = {
   popular: popularTypeSlugs.map((slug) => {
     const t = allTypes.find((x) => x.slug === slug);
-    return typeCard(t, `/browse-by-type/${slug}/`, ownCount((p) => p.type === slug));
+    return typeCard(t, `/browse-by-type/${slug}/`, typeCount(slug));
   }),
   letters: Object.entries(
     allTypes.reduce((acc, t) => {
-      (acc[t.name[0].toUpperCase()] ||= []).push({ name: t.name, url: `/browse-by-type/${t.slug}/`, count: ownCount((p) => p.type === t.slug) });
+      (acc[t.name[0].toUpperCase()] ||= []).push({ name: t.name, url: `/browse-by-type/${t.slug}/`, count: typeCount(t.slug) });
       return acc;
     }, {}),
   ).map(([letter, items]) => ({ letter, items })),

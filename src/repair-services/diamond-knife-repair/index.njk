@@ -1,0 +1,108 @@
+---
+layout: layouts/base.njk
+title: Diamond Knife Repair
+permalink: /repair-services/diamond-knife-repair/
+---
+{# Diamond Knife Repair - Adjusted (Figma 35460:2808, section 35460:3119); the URL and copy are the live site's
+   (amblersurgical.com/repair-services/diamond-knife-repair). Laid out on the Cryosurgical Handpiece Repair template
+   (35098:39248, the user, 2026-11-24), keeping this page's content:
+   - Hero: the live "SMART. SIMPLE. AFFORDABLE." as the eyebrow and the live intro without its last sentence; the live
+     "REPAIR FORM | CLICK HERE" image is the orange "Fill Out Repair Form" button to the online form (/requestform/),
+     as the Cryosurgical hero's one form button (no request strip under the prices). The Micro Instrument hero with
+     the Diamond Knife card's photo (c565e376).
+   - Honest Pricing. No Surprises.: the Cryosurgical price band (c.priceBand) with the two live rehoning prices and,
+     as the third column, blade replacement (quoted, the live pricing note). "Our Promise" right under it as a pull
+     quote. The turnaround, pricing, inspection and approval as highlights under the hero (c.highlights).
+   - Why Choose Ambler?: the live popups (Why Choose Ambler, Rapid Turnaround, Honest Pricing, A Note About Blade
+     Replacement) as the Cryosurgical "for Every Need" list (bold lead-in, orange dashes).
+   - What Is Rehoning? / Blade Conversions: the live popups beside their before/after photos ("contract" fixed to
+     "contact").
+   - The trademark note as fine print under the FAQ questions.
+   - FAQ: the shared FAQ section with the live questions; it loads closed.
+   The live UCLA testimonial is left out (no testimonials on the prototype). #}
+{% import "macros/ui.njk" as ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% import "plp/macros.njk" as plp_ui with context %}
+{% set formHref = "/requestform/" %}
+{% set h2 = "text-h3 font-medium text-heading md:text-h2 md:font-bold" %}
+
+{{ ui.breadcrumbs([{ label: "Repair Services", href: "/repair-services/" }, { label: "Diamond Knife Repair" }]) }}
+
+{% call c.hero({
+  title: "Diamond Knife Repair", eyebrow: "Smart. Simple. Affordable.", figma: "35460:2812", image: "c565e376",
+  text: "Restore the pristine cutting edge of your diamond knives with Ambler Surgical. We service virtually any style of natural diamond blade from manufacturers like Accutome*, ASICO*, and Storz*, offering professional rehoning and, if needed, blade replacement. With a very quick turnaround, we ensure your precision tools are returned sharper than new.",
+  footnote: { href: "#trademarks", label: "About the trademarks" },
+  bg: "bg-primary-500 md:bg-white", fade: contentPages.gradients.microFade,
+  photo: "right-[-25%] top-0 h-full w-auto max-w-none object-contain md:right-[min(-1.6%,calc(100%_-_1183px))] md:top-[3px] md:h-[446px] md:w-[558px] lg:right-[max(min(-1.6%,calc(100%_-_1372px)),calc(50%_-_991px))] lg:h-[597px] lg:w-[747px]",
+  scrim: "bg-primary-500/60 md:hidden"
+}) %}
+{{ c.arrowButton("Fill Out Repair Form", formHref, "", "w-full md:w-auto") }}
+{% endcall %}
+
+{# Highlights (c.highlights, the user 2026-11-24): the page's eye anchor, from the live turnaround, pricing,
+   inspection and blade replacement copy. #}
+{{ c.highlights([
+  { icon: "truck-delivery", title: "2-3 business days", text: "Typical turnaround from approval" },
+  { icon: "report-money", title: "Two published prices", text: "Honest pricing, no surprises" },
+  { icon: "zoom-in", title: "300X inspection", text: "Every blade, after every repair" },
+  { icon: "checks", title: "Your signed approval", text: "Before any blade replacement" }
+]) }}
+
+{# Honest Pricing (35460:3022): the Cryosurgical "Charges" section with its band (the turnaround is a highlight now),
+   Our Promise under it as a pull quote, not a box: an orange 4px bar, the title in Medium 24/32 and the promise in
+   the page's body size, its last line in Bold navy. #}
+<section class="bg-white" aria-labelledby="pricing-title" data-figma="35460:3022">
+  <div class="container-page flex flex-col gap-6 py-10 md:gap-9 md:py-[50px]">
+    <h2 id="pricing-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold lg:text-h1">Honest Pricing. No Surprises.</h2>
+    {{ c.priceBand([
+      { name: "Diamond Blades up to 1.0mm wide", price: 525 | money, text: "Rehoning: removing miniscule amounts of diamond material to restore the smooth edge of the blade. Every blade is inspected under 300X magnification before it is returned." },
+      { name: "Diamond Blades larger than 1.0mm", price: 675 | money, text: "Rehoning to your exact specifications, with the same 300X inspection. These are the only two repair/rehoning charges." },
+      { name: "Blade Replacement", price: "Quoted as needed", text: "Pricing quoted is for rehoning. Blade replacement, while rare, will be quoted as needed and will only be completed with your signed approval." }
+    ]) }}
+    <div class="flex max-w-[908px] flex-col gap-2 border-l-4 border-accent py-1 pl-5 md:pl-8">
+      <h3 class="text-h4 font-medium text-heading md:text-h3">Our Promise</h3>
+      <p class="text-base text-ink md:text-lg">We guarantee your diamond blade will be rehoned to your exact specifications and that you will be completely satisfied with the quality and craftsmanship of your repair. <strong class="font-bold text-heading">If not, we'll make it right.</strong></p>
+    </div>
+  </div>
+</section>
+
+{# Why Choose Ambler? (35460:3045): the Cryosurgical "for Every Need" list. #}
+{{ plp_ui.features({
+  figma: "35460:3045",
+  title: "Why Choose Ambler?",
+  intro: "Our technicians repair diamond blades exclusively and have been doing so for a combined 60+ years. They have experience repairing and creating every type and style of blade available in the ophthalmic market. Every diamond knife we receive undergoes a comprehensive examination process. Following the repair, the blade is inspected under 300X magnification to ensure that it is returned to you in flawless condition.",
+  items: [
+    ["Rapid Turnaround", "We recognize how important it is to have your diamond blades expertly inspected, repaired, cleaned, and returned quickly. Our typical turnaround time for diamond knife repair is just 2-3 business days from your approval."],
+    ["Honest Pricing", "Part of our commitment to our customers is providing honest, published pricing for our instruments and our repair services. If you send a diamond knife to Ambler Surgical, there are only two possible repair/rehoning charges."],
+    ["Blade Replacement", "We will never ask you to pay for a blade replacement when a simple rehoning can bring your diamond blade back to like-new condition. In the event your blade is damaged beyond repair, you will be notified within 24 hours of the receipt of your knife. We will quote you a price and we will not complete the replacement unless we have your approval."]
+  ]
+}) }}
+
+{# What Is Rehoning? / Blade Conversions (35460:3072): text beside the live before/after photos, the second row
+   mirrored from lg. Phones: the title and text, then the photo. #}
+<section class="bg-white" data-figma="35460:3072">
+  <div class="container-page flex flex-col gap-10 py-10 md:gap-[60px]">
+    {% for f in [
+      { id: "rehoning", title: "What Is Rehoning?", image: "d6c4b784", alt: "A chipped diamond blade before rehoning and the smooth edge after", text: "Contrary to popular belief, ophthalmic diamond blades do not get dull, they chip as a result of contact with anything other than eye tissue. This causes them to drag when making an incision. Rehoning as it relates to diamond blades is basically removing miniscule amounts of diamond material to restore the smooth edge of the blade. Cleaning and rehoning your diamond knives are essential to maintaining their performance. Trust Ambler Surgical to renew your delicate diamond knives to precision cutting shape." },
+      { id: "conversions", title: "Blade Conversions", image: "56d61c03", alt: "A diamond blade before and after its conversion to a smaller size", text: "As incisions continue to get smaller, you may wish to convert your existing diamond blades to accommodate these micro incision surgeries. Blade conversions can often be done for less than half the cost of a new diamond knife. Send us larger blades and we can configure to virtually any smaller size you require." }
+    ] %}
+    <div class="grid items-center gap-6 lg:grid-cols-2 lg:gap-[60px]" aria-labelledby="{{ f.id }}-title">
+      <div class="flex min-w-0 flex-col gap-3 md:gap-4">
+        <h2 id="{{ f.id }}-title" class="{{ h2 }}">{{ f.title }}</h2>
+        <p class="max-w-[756px] text-base text-ink md:text-lg">{{ f.text }}</p>
+      </div>
+      <img src="{{ f.image | img }}" alt="{{ f.alt }}" loading="lazy" class="w-full rounded {{ 'lg:order-first' if loop.last }}">
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% set faq = [
+  { id: "needs-repair", q: "How do I know if my diamond knife needs repair?", a: ["If you notice tissue drag during an incision or if the blade requires more force than usual to penetrate, it likely needs rehoning. Visibly, you may see small chips under a microscope, or the blade may be loose in the handle (wobbly), which requires immediate handle repair."] },
+  { id: "rehoning-retipping", q: "What is the difference between rehoning and retipping?", a: ["Rehoning sharpens the existing diamond material you already have. Retipping involves discarding a broken diamond and mounting a completely new stone into your handle. We always attempt to rehone first to save you money."] },
+  { id: "warranty", q: "Is there a warranty on diamond repairs?", a: ["Yes, we guarantee that your blade will be rehoned to your exact specifications and free of defects. If you are not completely satisfied with the sharpness or craftsmanship, we will make it right at no additional cost."] },
+  { id: "submit", q: "How do I submit my diamond knife for repair?", a: [('The process is simple: just fill out the <a href="' + formHref + '" class="link font-medium">Diamond Knife Repair Form</a>, and our team will email you the completed repair form along with a prepaid FedEx label to ship your diamond knives in for repair. If you have any questions about this process, please call ' + site.contact.phone + '. Once shipped to our lab, we will provide a firm evaluation quote within 24 hours of receipt.') | safe] }
+] %}
+<div id="trademarks">
+{{ c.faqSection(faq, { section: "35460:3083", list: "", card: "" }, null, "*The above referenced companies are registered trademarks of the respective owners. Ambler Surgical has no affiliation whatsoever with the companies, nor do we distribute their products.") }}
+</div>

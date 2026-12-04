@@ -69,7 +69,7 @@ permalink: /ambler-alliance/
    Medium after an outline line, the savings row navy; amounts right-aligned in three equal columns beside Figma's
    480px label column (38% of narrower tables).
    Phones (35425:1522): one card per example, like the My Orders phone cards (label left, amount right, totals Bold
-   after a line), the savings in a navy strip along the bottom.
+   after a line), the savings in a navy strip along the bottom; 4px corners, the strip rounding the bottom ones.
    Column headings (artifact review 2026-11-13): the examples numbered, in the light header row of the styleguide
    table (My Orders table: #f1f5f8, 14/20 heading colour, 60px); on phones each card's heading. #}
 {% set exampleNames = al.savings.examples %}
@@ -84,10 +84,10 @@ permalink: /ambler-alliance/
       {% for i in range(0, 3) %}
       <li class="flex flex-col gap-2">
         <h3 class="text-lg font-medium text-ink">{{ exampleNames[i] }}</h3>
-        <dl class="flex flex-col gap-3 border-x border-t border-outline bg-white pt-[23px] text-base text-body">
+        <dl class="flex flex-col gap-3 rounded border-x border-t border-outline bg-white pt-[23px] text-base text-body">
           {% for r in rows %}
           {% if r.savings %}
-          <div class="-mx-px mt-3 flex items-center gap-4 bg-primary-500 px-6 py-3 text-white">
+          <div class="-mx-px mt-3 flex items-center gap-4 rounded-b bg-primary-500 px-6 py-3 text-white">
             <dt class="shrink-0 whitespace-nowrap">{{ r.label }}:</dt>
             <dd class="min-w-0 flex-1 text-right font-bold tabular-nums">{{ r.values[i] }}</dd>
           </div>
@@ -102,10 +102,10 @@ permalink: /ambler-alliance/
       </li>
       {% endfor %}
     </ul>
-    <table class="hidden w-full table-fixed border-collapse text-left text-base text-body md:table" aria-labelledby="savings-title" data-figma="35418:11129">
+    <table class="hidden w-full table-fixed border-separate border-spacing-0 text-left text-base text-body md:table" aria-labelledby="savings-title" data-figma="35418:11129">
       <colgroup><col class="w-[38%] xl:w-[480px]"><col><col><col></colgroup>
       <thead>
-        <tr class="bg-secondary-100 text-sm text-heading">
+        <tr class="bg-secondary-100 text-sm text-heading [&>*:first-child]:rounded-l [&>*:last-child]:rounded-r">
           <td class="px-6 py-5"></td>
           {% for name in exampleNames %}<th scope="col" class="px-6 py-5 text-right font-medium">{{ name }}</th>{% endfor %}
         </tr>
@@ -114,7 +114,7 @@ permalink: /ambler-alliance/
         {% for r in rows %}
         {% set tint = "bg-primary-500 text-white" if r.savings else ("bg-menu" if loop.index % 2 == 0 else "bg-white") %}
         {% set weight = "font-medium" if (r.total or r.savings) else "font-normal" %}
-        <tr class="{{ tint }} {{ 'border-t border-outline' if r.total and not rows[loop.index0 - 1].total }}">
+        <tr class="{{ tint }} [&>*:first-child]:rounded-l [&>*:last-child]:rounded-r {{ '[&>*]:border-t [&>*]:border-outline' if r.total and not rows[loop.index0 - 1].total }}">
           <th scope="row" class="px-6 py-3 {{ weight }}">{{ r.label }}</th>
           {% for v in r.values %}<td class="px-6 py-3 text-right tabular-nums {{ weight }}">{{ v }}</td>{% endfor %}
         </tr>
@@ -125,4 +125,4 @@ permalink: /ambler-alliance/
 </section>
 
 {# Frequently Asked Questions + "Make Ambler Your Smarter Source" card, the disclaimer under the questions. #}
-{{ c.faqSection(al.faq, { section: "35418:11160", list: "35418:11163", card: "35418:11185", note: "35418:11190" }, "border-y", al.card, al.note) }}
+{{ c.faqSection(al.faq, { section: "35418:11160", list: "35418:11163", card: "35418:11185", note: "35418:11190" }, al.card, al.note) }}

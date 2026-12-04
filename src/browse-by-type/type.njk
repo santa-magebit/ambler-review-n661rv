@@ -4,13 +4,15 @@ pagination:
   data: plp.browseTypes
   size: 1
   alias: bt
+  addAllPagesToCollections: true
 permalink: "{{ bt.url }}"
 eleventyComputed:
   title: "{{ bt.name | safe }}"
 ---
 {#- Browse by Type > <Type>: Figma "PLP - Type Page - Forceps - 1920px" (34887:118658), phones 34887:119242
     (40px section padding like the web frame). The product listing below "Browse by Name" is the shared
-    listing from the Product Type Page (34723:17181). -#}
+    listing from the Product Type Page (34723:17181). Scissors uses the same layout with the live page's content
+    (plp.js scissorsType); other types get the hero, Browse by Name and the listing. -#}
 {% import "macros/ui.njk" as ui with context %}
 {% import "plp/macros.njk" as plp_ui with context %}
 
@@ -18,17 +20,19 @@ eleventyComputed:
 {{ plp_ui.hero(bt.hero, "34888:121768") }}
 
 {% if bt.subtypes.length %}
-{# Browse by Type (sub-types are not part of the prototype) #}
-<section class="bg-white" data-figma="34887:119131">
+{# Browse by Type (sub-types are not part of the prototype). Phones: the first 4 cards, the rest behind "Show all N types"
+   (popularProducts' "Show all Products"), so 8 full-width cards don't push the products 1,600px down. #}
+<section class="bg-white" data-figma="34887:119131" x-data="{ all: false }">
   <div class="container-page pb-5 pt-10">
     {% set subItems = [] %}
-    {% for s in bt.subtypes %}{% set subItems = (subItems.push({ label: s.name, href: "#" }), subItems) %}{% endfor %}
+    {% for s in bt.subtypeMenu %}{% set subItems = (subItems.push({ label: s, href: "#" }), subItems) %}{% endfor %}
     {% call plp_ui.titleRow("Browse by Type") %}{{ plp_ui.quickSelect(subItems, "All Types", "34887:119134", true) }}{% endcall %}
     <ul class="mt-4 grid gap-2 sm:grid-cols-2 md:mt-8 md:gap-5 lg:grid-cols-4" data-figma="34887:119137">
       {% for s in bt.subtypes %}
-      <li class="min-w-0">{{ plp_ui.categoryCard({ name: s.name, href: "#", image: s.image, fit: s.fit or "cover", mobileFit: "contain", style: s.style, mobileTransform: s.mobileTransform, hover: s.hover, proto: true }, "34887:119138") }}</li>
+      <li class="min-w-0{{ ' max-md:hidden' if loop.index > 4 }}"{% if loop.index > 4 %} :class="all && 'max-md:!block'"{% endif %}>{{ plp_ui.categoryCard({ name: s.name, href: "#", image: s.image, fit: s.fit or "cover", mobileFit: "contain", style: s.style, mobileTransform: s.mobileTransform, hover: s.hover, proto: true }, "34887:119138") }}</li>
       {% endfor %}
     </ul>
+    {% if bt.subtypes.length > 4 %}<button type="button" x-show="!all" @click="all = true" class="btn-secondary mt-4 w-full md:hidden">Show all {{ bt.subtypes.length }} types</button>{% endif %}
   </div>
 </section>
 {% endif %}
@@ -40,13 +44,14 @@ eleventyComputed:
     {% set nameItems = [] %}
     {% for n in bt.names %}{% set nameItems = (nameItems.push({ label: n.name, href: "?name=" + (n.name | urlencode), filter: n.key }), nameItems) %}{% endfor %}
     {% call plp_ui.titleRow("Browse by Name", "md") %}{{ plp_ui.quickSelect(nameItems, "All Names", "34887:119145") }}{% endcall %}
-    {# Phones: 2 columns of 169x50 cards, name Medium 16/24, count 14/20 grey (34887:119242). #}
+    {# Phones: 2 columns of 169x50 cards, name Medium 16/24, count 14/20 grey (34887:119242). A name too long for the
+       card wraps (the count goes under it) rather than being cut off: the name is what the card filters by. #}
     <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-2 md:mt-8 md:gap-5 lg:grid-cols-4" data-figma="34887:119148">
-      {% for n in bt.names %}
+      {% for n in bt.nameCards %}
       <li class="min-w-0">
-        <a href="?name={{ n.name | urlencode }}" @click.prevent="$dispatch('plp-filter', '{{ n.key }}')" class="card-hover group flex h-[50px] items-center justify-between gap-3 rounded border border-primary-500 bg-[#f5f7fa] px-3 text-primary-500 hover:bg-primary-500 hover:text-white md:h-[58px] md:px-5" data-figma="34887:120029">
-          <span class="flex min-w-0 items-baseline gap-1 md:gap-2"><span class="truncate text-base font-medium md:text-h3">{{ n.name }}</span><span class="text-sm text-body group-hover:text-white md:text-base md:text-inherit md:opacity-80">({{ n.count }})</span></span>
-          {% icon "arrow-narrow-right", "h-6 w-6" %}
+        <a href="?name={{ n.name | urlencode }}" @click.prevent="$dispatch('plp-filter', '{{ n.key }}')" class="card-hover group flex h-full min-h-[50px] items-center justify-between gap-3 rounded border border-primary-500 bg-[#f5f7fa] px-3 text-primary-500 hover:bg-primary-500 hover:text-white md:h-[58px] md:px-5" data-figma="34887:120029">
+          <span class="flex min-w-0 flex-wrap items-baseline gap-x-1 py-1 md:flex-nowrap md:gap-2 md:py-0"><span class="min-w-0 break-words text-base font-medium md:truncate md:text-h3">{{ n.name }}</span><span class="text-sm text-body group-hover:text-white md:text-base md:text-inherit md:opacity-80">({{ n.count }})</span></span>
+          {% icon "arrow-narrow-right" %}
         </a>
       </li>
       {% endfor %}
@@ -58,7 +63,7 @@ eleventyComputed:
 {{ plp_ui.listing(bt.listing, "34723:17181", false, "pb-8 pt-10") }}
 {% if bt.band %}{{ plp_ui.infoBand(bt.band, "py-10") }}{% endif %}
 {% if bt.seo %}
-<section class="border-outline bg-white md:bg-[#f5f7fa] {{ 'md:border-t' if not bt.band }}" data-figma="{{ bt.seo.figma }}">
+<section class="bg-white md:bg-[#f5f7fa]" data-figma="{{ bt.seo.figma }}">
   <div class="container-page py-10 md:pb-5">
     <h2 class="text-h3 font-medium text-heading md:text-h2 md:font-bold">{{ bt.seo.title }}</h2>
     <div class="mt-4 flex max-w-[856px] flex-col gap-4 md:mt-6">{% for p in bt.seo.paragraphs %}<p class="text-base text-body md:text-lg">{{ p }}</p>{% endfor %}</div>
@@ -67,5 +72,4 @@ eleventyComputed:
 {% endif %}
 {# From md the SEO text and the FAQ are one tinted block: its top line is on the SEO section, none between them
    (on phones the SEO text is white, so the FAQ keeps its own). No top line right under the navy info band. #}
-{% if bt.seo %}{% set faqBorder = "border-y md:border-t-0" %}{% else %}{% set faqBorder = "border-b" if bt.band else "border-y" %}{% endif %}
-{{ plp_ui.faq(plp.faq.general, "34887:118753", "wide", "#f5f7fa", "pt-10 md:pt-5" if bt.seo else "pt-10", faqBorder) }}
+{{ plp_ui.faq(bt.faq or plp.faq.general, "34887:118753", "wide", "#f5f7fa", "pt-10 md:pt-5" if bt.seo else "pt-10") }}

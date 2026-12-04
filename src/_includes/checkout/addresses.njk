@@ -45,7 +45,7 @@
     {# Native select under a wrapping label box: Figma shows the full address over two lines
        (phones: one 52px line, cut off, 34799:88917). #}
     <div class="relative">
-      <div aria-hidden="true" class="flex h-[52px] items-center justify-between gap-3 rounded border border-secondary-200 bg-white py-3 pl-5 pr-5 text-lg text-body md:h-auto md:min-h-[80px] md:items-start">
+      <div aria-hidden="true" class="flex h-[52px] items-center justify-between gap-3 rounded border border-secondary-200 bg-white py-3 pl-5 pr-5 text-lg font-medium text-body md:h-auto md:min-h-[80px] md:items-start">
         <span class="min-w-0 truncate md:overflow-visible md:whitespace-normal" x-text="oneLine(billingAddress)"></span>
         {% icon "dropdown", "h-7 w-7 text-primary-500" %}
       </div>

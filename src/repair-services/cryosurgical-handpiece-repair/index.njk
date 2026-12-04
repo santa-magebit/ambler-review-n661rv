@@ -11,9 +11,11 @@ permalink: /repair-services/cryosurgical-handpiece-repair/
      form (with the download icon rather than Figma's arrow). No Request a Repair strip under the prices.
    - "Typical Repair Charges": the frame's three levels as one band whose column headers darken with the level.
      The warranty line is the band's last row.
+   - Highlights under the hero (c.highlights): the warranty, the quote-first promise, the brands and the experience.
    - No Free Lifetime Repair band: cryosurgical handpieces are excluded from the programme.
    - "SEO Text": the PLP features list (bold lead-in, orange dashes).
-   - "Disclaimers": a note box where the frame has them, the brands line as its title.
+   - "Disclaimers": the pricing line and trademark notice as fine print under the price band; the brands line is a
+     highlight.
    - FAQ: the shared FAQ section; it loads closed (Figma's orange question is a hover example) and the answers
      are the live page's. #}
 {% import "macros/ui.njk" as ui with context %}
@@ -41,51 +43,22 @@ permalink: /repair-services/cryosurgical-handpiece-repair/
   <a href="#" data-proto class="btn-accent w-full whitespace-nowrap pr-[30px] md:w-auto" data-figma="35098:39318">Download Repair Form{% icon "download" %}</a>
 {% endcall %}
 
+{# Highlights (c.highlights, the user 2026-11-24): the warranty line and the brands moved here from the price band's
+   note row and the Disclaimers box, as the page's eye anchor. #}
+{{ c.highlights(cr.highlights) }}
+
 {# Typical Repair Charges ("Charges" 35098:39328, the intro moved into the hero): 36px between the title and the
    levels, as above the micro price tables. #}
 <section class="bg-white" aria-labelledby="charges-title" data-figma="35098:39328">
   <div class="container-page flex flex-col gap-6 py-10 md:gap-9 md:py-[50px]">
     <h2 id="charges-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold lg:text-h1" data-figma="35098:39329">Typical Repair Charges</h2>
-    {# The levels in one band, each heading its column with a strip that darkens with the level (#dee7ed with navy
-       text, #4e6284 and #004776 with white text): the level as a Medium line, the price range in Bold 24/32 (phones
-       20/28), the text in body grey on white below, 32px sides (phones 20px). Outline border around the band and
-       outline rules between the texts, none between the strips; side by side from xl, stacked below. The warranty note (35098:39346, the line only,
-       as in Figma) is the band's last row, across all three levels as it applies to all of them: #f5f8fa under an
-       outline rule, centred Medium navy 14/20 (16/24 from md) with the orange info icon. Both picked from options on
-       2026-10-28. #}
-    <div class="overflow-hidden rounded border border-outline">
-      <ol class="grid xl:grid-cols-3" data-figma="35098:39330">
-        {% for lv in cr.levels %}
-        {% set strip = ["bg-secondary-200 text-primary-500", "bg-secondary-400 text-white", "bg-primary-500 text-white"][loop.index0] %}
-        <li class="flex min-w-0 flex-col" data-figma="{{ lv.figma }}">
-          <h3 class="flex flex-col gap-1 px-5 py-4 md:px-8 md:py-5 {{ strip }}">
-            <span class="text-base font-medium md:text-lg">{{ lv.name }}</span>
-            <span class="text-h4 font-bold md:text-h3">{{ lv.price }}</span>
-          </h3>
-          <p class="flex-1 bg-white px-5 py-6 text-base text-body md:px-8 md:text-lg {{ 'xl:border-l xl:border-outline' if not loop.first }}">{{ lv.text }}</p>
-        </li>
-        {% endfor %}
-      </ol>
-      <p class="flex items-center justify-center gap-2 border-t border-outline bg-menu px-5 py-3 text-center text-sm font-medium text-heading md:text-base" data-figma="35098:39346">{% icon "info-square-rounded", "h-5 w-5 text-accent" %}<span>{{ cr.warranty }}</span></p>
-    </div>
+    {# The levels band (c.priceBand); the warranty (35098:39346) is a highlight now. The Disclaimers' pricing line and
+       trademark notice (35098:39350) as fine print under it. #}
+    {{ c.priceBand(cr.levels, "35098:39330") }}
+    {{ c.finePrint(cr.pricingNote + " " + cr.trademarks) }}
   </div>
 </section>
 
-{{ plp_ui.features(cr.seo) }}
-
-{# Disclaimers (35098:39350) under the features as a note box in the warranty row's look: #f5f8fa with the outline
-   border, the orange info icon beside the brands line (Bold navy), the pricing line and the trademark notice under
-   it in the page's body size (16/24, 18/28 from md), in the 756px reading width. Picked from options on 2026-10-28. #}
-<section class="bg-white pb-8 pt-6 md:pb-10" aria-label="Brands we repair" data-figma="35098:39350">
-  <div class="container-page">
-    <div class="flex items-start gap-3 rounded border border-outline bg-menu px-5 py-5 md:px-8">
-      {% icon "info-square-rounded", "mt-0.5 h-5 w-5 text-accent md:mt-1" %}
-      <div class="flex min-w-0 max-w-[756px] flex-col gap-1">
-        <p class="text-base font-bold text-heading md:text-lg">{{ cr.brands }}</p>
-        <p class="text-base text-body md:text-lg">{{ cr.pricingNote }} {{ cr.trademarks }}</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="pb-8 md:pb-10">{{ plp_ui.features(cr.seo) }}</div>
 
 {{ c.faqSection(cr.faq, { section: "35098:39352", list: "35098:39355", card: "34799:68654" }) }}

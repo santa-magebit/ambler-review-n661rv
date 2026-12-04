@@ -13,7 +13,7 @@
     <label class="relative -mt-px flex h-[65px] cursor-pointer items-center gap-3 border bg-white px-5 first:mt-0 first:rounded-t last:rounded-b"
            :class="shipping === '{{ m.id }}' ? 'z-10 border-primary-500' : 'border-secondary-200 hover:bg-secondary-100'">
       <input type="radio" name="shipping_method" value="{{ m.id }}" x-model="shipping" class="{{ co.radioClass() }}">
-      <span class="flex-1 text-base" :class="shipping === '{{ m.id }}' ? 'text-ink' : 'text-body'">{{ m.label }} <strong class="font-bold text-ink">{{ m.priceLabel }}</strong></span>
+      <span class="flex-1 text-base font-medium" :class="shipping === '{{ m.id }}' ? 'text-ink' : 'text-body'">{{ m.label }} <strong class="font-bold text-ink">{{ m.priceLabel }}</strong></span>
       {% if loop.first %}{# "Best Price" status, drawn on Ground in the signed-in frames (34799:89862) #}
       <span x-show="$store.auth.loggedIn" class="rounded bg-success px-2.5 py-1 text-xs font-medium text-white">Best Price</span>{% endif %}
     </label>
@@ -31,7 +31,7 @@
       <label class="flex h-16 cursor-pointer items-center justify-between gap-1 px-[19px] md:gap-3 md:px-5">
         <span class="flex items-center gap-3">
           <input type="radio" name="payment_method" value="card" x-model="payment" class="{{ co.radioClass() }}">
-          <span class="text-base" :class="payment === 'card' ? 'text-ink' : 'text-body'">Credit/Debit card</span>
+          <span class="text-base font-medium" :class="payment === 'card' ? 'text-ink' : 'text-body'">Credit/Debit card</span>
         </span>
         {{ co.cardBadges() }}
       </label>
@@ -77,7 +77,7 @@
       <label class="flex h-16 cursor-pointer items-center justify-between gap-1 px-[19px] md:gap-3 md:px-5">
         <span class="flex items-center gap-3">
           <input type="radio" name="payment_method" value="paypal" x-model="payment" class="{{ co.radioClass() }}">
-          <span class="text-base" :class="payment === 'paypal' ? 'text-ink' : 'text-body'">PayPal</span>
+          <span class="text-base font-medium" :class="payment === 'paypal' ? 'text-ink' : 'text-body'">PayPal</span>
         </span>
         {{ co.paypalBadge() }}
       </label>
@@ -94,7 +94,7 @@
       <label class="flex h-16 cursor-pointer items-center justify-between gap-1 px-[19px] md:gap-3 md:px-5">
         <span class="flex items-center gap-3">
           <input type="radio" name="payment_method" value="po" x-model="payment" class="{{ co.radioClass() }}">
-          <span class="text-base" :class="payment === 'po' ? 'text-ink' : 'text-body'">Purchase Order</span>
+          <span class="text-base font-medium" :class="payment === 'po' ? 'text-ink' : 'text-body'">Purchase Order</span>
         </span>
         {{ co.poBadge() }}
       </label>
@@ -114,5 +114,5 @@
    Conditions of Sale page in a new tab, so the checkout keeps what was entered. #}
 <div class="hidden flex-col gap-6 md:flex" data-figma="34799:87941">
   {% call co.checkbox("terms", "accept-terms") %}I accept <a href="/conditions-of-sale/" target="_blank" rel="noopener" class="link">Terms &amp; Conditions</a> and <a href="#" data-proto class="link">Privacy Policy</a>{% endcall %}
-  <button type="submit" disabled :disabled="!terms" class="btn-primary h-[60px] w-full">{% icon "checks", "h-7 w-7" %}Place Order</button>
+  <button type="submit" disabled :disabled="!terms" class="btn-primary h-[60px] w-full">{% icon "checks" %}Place Order</button>
 </div>

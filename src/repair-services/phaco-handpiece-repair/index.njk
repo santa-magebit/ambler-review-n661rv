@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+title: Phaco Handpiece Repair
+permalink: /repair-services/phaco-handpiece-repair/
+---
+{# Phaco Handpiece Repair: no Figma frame. Built on the Cryosurgical Handpiece Repair template (35098:39248) with the
+   live page's copy and prices (amblersurgical.com/repair-services/phaco-handpiece-repair, 2026-11-24, data in
+   contentPages.phaco):
+   - Hero: the live "EXPERIENCED. DEPENDABLE. FAST." as the eyebrow, the live intro and the Download Repair Form button
+     (the page's one download of the form), on the Micro Instrument hero with the Phaco Handpiece card's photo
+     (d76b9f33): Figma has no wide phaco photo for the Cryosurgical one.
+   - Highlights: the live turnaround line and three points as a band of trust badges under the hero.
+   - "Complete Refurbishment" in the place of "Typical Repair Charges": the per-brand warranty tables (Alcon, AMO,
+     Storz; 6 and 12 month warranty columns, a dash where a warranty isn't offered) in the Micro Instrument table
+     style, the live trademark notice as fine print under them.
+   - No "for Every Need" list: the live page has none.
+   - FAQ: the live questions; it loads closed. #}
+{% import "macros/ui.njk" as ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% set ph = contentPages.phaco %}
+
+{{ ui.breadcrumbs([{ label: "Repair Services", href: "/repair-services/" }, { label: "Phaco Handpiece" }]) }}
+
+{% call c.hero({
+  title: "Phaco Handpiece Repair", eyebrow: "Experienced. Dependable. Fast.", text: ph.intro, figma: "35098:39315", image: "d76b9f33",
+  footnote: { href: "#trademarks", label: "About the trademarks" },
+  bg: "bg-primary-500 md:bg-white", fade: contentPages.gradients.microFade,
+  photo: "right-[-25%] top-1/2 w-[100%] max-w-none -translate-y-1/2 object-contain md:right-[min(-1.6%,calc(100%_-_1183px))] md:top-[3px] md:h-[446px] md:w-[558px] md:translate-y-0 lg:right-[max(min(-1.6%,calc(100%_-_1372px)),calc(50%_-_991px))] lg:h-[597px] lg:w-[747px]",
+  scrim: "bg-primary-500/60 md:hidden"
+}) %}
+  <a href="#" data-proto class="btn-accent w-full whitespace-nowrap pr-[30px] md:w-auto">Download Repair Form{% icon "download" %}</a>
+{% endcall %}
+
+{# Highlights right under the hero (c.highlights): the live turnaround line and three points. #}
+{{ c.highlights(ph.highlights) }}
+
+{# Complete Refurbishment: the Cryosurgical "Charges" section with the per-brand tables, stacked with the Micro
+   Instrument tables' gap; the trademark notice as fine print under them (14/20, as under the Ambler Alliance FAQ)
+   instead of a note box, so the tables stay the section's one boxed element. #}
+<section class="bg-white" aria-labelledby="charges-title">
+  <div class="container-page flex flex-col gap-6 py-10 md:gap-9 md:py-[50px]">
+    <h2 id="charges-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold lg:text-h1">Complete Refurbishment</h2>
+    {% for b in ph.brands %}{{ c.chargeTable({ name: b.name, rows: b.rows, columns: ["6 month warranty", "12 month warranty"] }) }}{% endfor %}
+    {{ c.finePrint("*" + ph.trademarks, "trademarks") }}
+  </div>
+</section>
+
+{{ c.faqSection(ph.faq, { section: "", list: "", card: "34799:68654" }) }}

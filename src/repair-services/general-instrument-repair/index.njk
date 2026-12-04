@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+title: General Instrument Repair
+permalink: /repair-services/general-instrument-repair/
+---
+{# General Instrument Repair: no Figma frame. Built on the Micro Instrument Repair template (35098:38988) with the live
+   page's copy and prices (amblersurgical.com/repair-services/general-instrument-repair, 2026-11-24, data in
+   contentPages.general):
+   - Hero: the Micro Instrument hero with the General Surgical Instrument card's photo (31a47e5d), the live intro.
+   - "Typical Repair Charges": the live page's four price tables (c.chargeTable) and the Request a Repair strip, the
+     page's one download of the repair form.
+   - No Free Lifetime Repair band: the programme covers Ambler brand ophthalmic instruments only.
+   - "SEO Text": the live "for Every Need" list (bold lead-in, orange dashes).
+   - FAQ: the live questions; it loads closed. #}
+{% import "macros/ui.njk" as ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% import "plp/macros.njk" as plp_ui with context %}
+{% set g = contentPages.general %}
+
+{{ ui.breadcrumbs([{ label: "Repair Services", href: "/repair-services/" }, { label: "General Instrument" }]) }}
+
+{# Hero: the Micro Instrument hero; the long, flat instrument photo is contained in the same box, so it keeps its
+   shape and sits on the white beside the text from md. Phones: navy behind the photo under a 60% navy tint. #}
+{{ c.hero({
+  title: "General Surgical Instrument Repair", text: g.intro, figma: "35098:39055", image: "31a47e5d",
+  bg: "bg-primary-500 md:bg-white", fade: contentPages.gradients.microFade,
+  photo: "right-[-30%] top-1/2 w-[110%] max-w-none -translate-y-1/2 object-contain md:right-[min(-1.6%,calc(100%_-_1183px))] md:top-[3px] md:h-[446px] md:w-[558px] md:translate-y-0 lg:right-[max(min(-1.6%,calc(100%_-_1372px)),calc(50%_-_991px))] lg:h-[597px] lg:w-[747px]",
+  scrim: "bg-primary-500/60 md:hidden"
+}) }}
+
+{# Highlights (c.highlights): the repair pages' eye anchor under the hero. #}
+{{ c.highlights(g.highlights) }}
+
+{# Typical Repair Charges: the Micro Instrument section, tables and request strip. #}
+<section class="bg-white" aria-labelledby="charges-title">
+  <div class="container-page flex flex-col gap-6 py-10 md:gap-9 md:py-[50px]">
+    <h2 id="charges-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold lg:text-h1">Typical Repair Charges</h2>
+    {% for box in g.charges %}{{ c.chargeTable(box) }}{% endfor %}
+    {{ c.requestStrip({
+      image: "31a47e5d",
+      photo: "left-[calc(100%_-_150px)] top-[-40px] h-[122px] w-[359px] origin-top-left rotate-[29.14deg] md:left-[calc(100%_-_330px)] md:top-[-120px] md:h-[204px] md:w-[598px] lg:left-[calc(100%_-_420px)]"
+    }) }}
+  </div>
+</section>
+
+<div class="pb-8 md:pb-10">{{ plp_ui.features(g.seo) }}</div>
+
+{{ c.faqSection(g.faq, { section: "", list: "", card: "34799:68654" }) }}

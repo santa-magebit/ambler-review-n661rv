@@ -10,8 +10,8 @@
           class="flex h-[60px] w-full items-center justify-between gap-3 border-y border-outline bg-[#f5f5f5] pl-5 pr-[30px] text-base text-ink">
     <span class="flex items-center gap-1">
       <span>Order Summary (<span x-text="count"></span>)</span>
-      <span x-show="!summaryOpen">{% icon "dropdown", "h-7 w-7" %}</span>
-      <span x-show="summaryOpen" x-cloak>{% icon "dropdown-up", "h-7 w-7" %}</span>
+      <span x-show="!summaryOpen">{% icon "dropdown" %}</span>
+      <span x-show="summaryOpen" x-cloak>{% icon "dropdown-up" %}</span>
     </span>
     <span class="font-bold" x-text="price(grandTotal)"></span>
   </button>

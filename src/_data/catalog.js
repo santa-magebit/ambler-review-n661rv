@@ -176,20 +176,21 @@ const instrumentTypes = Array.from(
 ).sort((a, b) => a.name.localeCompare(b.name));
 
 // ---------------------------------------------------------------------------
-// Product lines (brands). Logos exported from the Figma Landing Page.
+// Product lines (brands). Logos: true = exported from the Figma Landing Page (PNG); "png"/"svg" = the brand's own
+// logo from its website (2026-12-03, sources in docs/brand-logos.md).
 
-const logo = (slug) => `/img/brands/${slug}.png`;
+const logo = (slug, ext = "png") => `/img/brands/${slug}.${ext}`;
 const productLines = [
   ["Ambler Surgical", true], ["Duckworth & Kent", true], ["Ocular Instruments", true], ["Surgistar", true],
   ["Volk Optical", true], ["Aspen Surgical", true], ["Ellman International", true], ["Epsilon", true],
   ["Mastel Precision", true], ["Geuder", true], ["Rumex", true], ["Oculo-Plastik", true],
-  ["Bovie Medical"], ["Branson Ultrasonic"], ["Eye Shield Technology"], ["Fiegert Endotech"], ["gSource"],
-  ["Gulden Ophthalmics"], ["Hurricane Medical"], ["Lacrivera"], ["Medin Trays"], ["Micro Scientific"],
-  ["Odyssey Medical"], ["Padgett-Miltex"], ["Peregrine Surgical"], ["Polarware Trays"], ["PST Trays"],
-  ["SteriMedix"], ["SteriPack Trays"], ["The Alger Company"], ["The Lebanon Corp"],
+  ["Bovie Medical"], ["Branson Ultrasonic", "svg"], ["Eye Shield Technology", "png"], ["Fiegert Endotech"], ["gSource"],
+  ["Gulden Ophthalmics", "png"], ["Hurricane Medical", "png"], ["Lacrivera", "png"], ["Medin Trays"], ["Micro Scientific", "svg"],
+  ["Odyssey Medical", "png"], ["Padgett-Miltex"], ["Peregrine Surgical"], ["Polarware Trays", "png"], ["PST Trays"],
+  ["SteriMedix", "png"], ["SteriPack Trays"], ["The Alger Company", "png"], ["The Lebanon Corp"],
 ].map(([name, hasLogo]) => {
   const slug = slugify(name);
-  return { name, slug, url: `/product-lines/${slug}/`, logo: hasLogo ? logo(slug) : null };
+  return { name, slug, url: `/product-lines/${slug}/`, logo: hasLogo ? logo(slug, hasLogo === true ? "png" : hasLogo) : null };
 });
 
 // Sterilization and repair lists come from the live amblersurgical.com menu.
@@ -206,7 +207,11 @@ const sterilization = [
 // href: the service's own page; the others link to their card on /repair-services/#<slug>.
 const repairPages = {
   "cryosurgical-handpiece": "/repair-services/cryosurgical-handpiece-repair/",
+  "diamond-knife": "/repair-services/diamond-knife-repair/",
+  "general-instrument": "/repair-services/general-instrument-repair/",
   "micro-instrument": "/repair-services/micro-instrument-repair/",
+  "phaco-handpiece": "/repair-services/phaco-handpiece-repair/",
+  "surgical-diagnostic-lenses": "/repair-services/ambler-surgical-lens-repair-service/",
 };
 const repairServices = [
   "Cryosurgical Handpiece", "Diamond Knife", "General Instrument", "Micro Instrument", "Phaco Handpiece", "Surgical/Diagnostic Lenses",
@@ -220,6 +225,8 @@ const repairServices = [
 
 /** Sterilization products: outside the Ophthalmology listings; their pages sit under Sterilization Products. */
 const sterile = { listed: false, specialties: [], section: "sterilization" };
+/** Browse by Type products: listed on their type's Browse by Type page only; their pages sit under Browse by Type. */
+const byType = { listed: false, specialties: [], section: "browse-by-type" };
 
 const rows = [
   // Ambler Surgical, from PLP "Product Type Page" and the product card in the styleguide.
@@ -252,6 +259,45 @@ const rows = [
   ["1-110", "D&K Vannas scissors", '3 3/4", straight blades, sharp tips, flat handle, titanium', 458, "930848f8", "scissors", "duckworth-and-kent"],
   ["1-111", "D&K Vannas scissors", '3 3/4", curved blades, sharp tips, flat handle, titanium', 458, "698c2272", "scissors", "duckworth-and-kent"],
   ["1-111B", "D&K Vannas scissors", '3 3/4", curved blades, blunt tips, flat handle, titanium', 458, "7dfa7272", "scissors", "duckworth-and-kent"],
+  // Browse by Type > Scissors, from amblersurgical.com/browse-by-type/scissors and its type and name pages (2026-12-03):
+  // name and description as the live listing splits its title, price, "Popular" label and photo. Only on that page
+  // (and search and their own product pages), not in the Ophthalmology listings.
+  ["5614E", "Westcott tenotomy scissors", '4 5/8", medium, curved 15.0mm blades, blunt tips, flat 3-hole handle', 456, "bd561b8b", "scissors", "ambler-surgical", byType],
+  ["5615E", "Westcott tenotomy scissors", '4 1/2", curved left 19.0mm blades, blunt tips, flat handle', 366, "ce577053", "scissors", "ambler-surgical", byType],
+  ["5617E", "Shepard-Westcott tenotomy scissors", '4 5/8", curved right 21.0mm blades, upper blade serrated, blunt tips, flat handle', 337, "a4cbde5a", "scissors", "ambler-surgical", byType],
+  ["5623E", "Stevens tenotomy scissors", '3 3/4", heavy model, curved 19.0mm blades, blunt tips, ribbon handle', 128, "5d4b1531", "scissors", "ambler-surgical", byType],
+  ["5629E", "Stevens tenotomy scissors", '3 3/4", light model, curved 19.0mm blades, blunt tips, ribbon handle', 122, "87f604fb", "scissors", "ambler-surgical", byType],
+  ["5635E", "Knapp iris/utility scissors", '4", straight 30.0mm blades, sharp tips, ring handle', 109, "ac258e3e", "scissors", "ambler-surgical", byType],
+  ["5636E", "Knapp iris/utility scissors", '4", curved 30.0mm blades, sharp tips, ring handle', 126, "db2c1a9f", "scissors", "ambler-surgical", byType],
+  ["78-165", "Iris scissors", '4 1/8", straight blades, sharp tips, ring handle', 75, "87a58bb3", "scissors", "ambler-surgical", byType],
+  ["54-501", "Olsen-Hegar needle holder/suture scissors", '4 3/4", delicate, straight, serrated TC jaws, gold ring handle', 200, "d0e80d37", "scissors", "ambler-surgical", byType],
+  ["77-256", "Brophy gum and suture scissors", '5 1/2", curved blades, sharp tips, ring handle', 184, "f30aa98e", "scissors", "ambler-surgical", byType],
+  ["5698E", "Littler suture/dissecting scissors", '4 3/4", slightly curved 27.0mm blades with suture holes, blunt tips, ring handle', 196, "6c17e2d3", "scissors", "ambler-surgical", byType],
+  ["78-790", "Littler suture scissors", '4 5/8", curved Superior-Cut blades, micro serrated lower blade, blunt tips with suture hole, black ring handle', 207, "6d23101f", "scissors", "ambler-surgical", byType],
+  ["78-780", "Littauer suture scissors", '5 1/2", straight blades, notched bottom blade, ring handle', 107, "cc5bae4c", "scissors", "ambler-surgical", byType],
+  ["78-761", "Lister bandage scissors", '5 1/2", angled Superior-Cut blades, probe point tip, black ring handle', 132, "a9f8c143", "scissors", "ambler-surgical", byType],
+  ["78-770", "Lister bandage scissors", '8", angled blades, probe point tip, ring handle', 103, "59d6c8d5", "scissors", "ambler-surgical", byType],
+  ["80-392", "Universal bandage scissors", '7", heavy-duty angled blades, blunt tips, black plastic handle', 25, "0b4f5cc0", "scissors", "ambler-surgical", byType],
+  ["77-641", "Dissecting scissors", '4 3/4", curved Superior-Cut blades, micro serrated lower blade, blunt tips, frosted ring handle', 169, "19ccdffb", "scissors", "ambler-surgical", byType],
+  ["78-531", "Kaye fine dissecting scissors", '4 1/2", curved beveled blades, micro serrated lower blade, blunt tips, ribbon handle', 132, "c1d1bc4e", "scissors", "ambler-surgical", byType],
+  ["78-610", "Knapp dissecting scissors", '4 3/4", straight blades, sharp tips, ring handle', 118, "df623d71", "scissors", "ambler-surgical", byType],
+  ["78-862", "Mayo dissecting scissors", '6 3/4", straight Superior-Cut beveled blades, blunt tips, black ring handle', 166, "73fdaa38", "scissors", "ambler-surgical", byType],
+  ["78-900", "Mayo dissecting scissors", '9", straight beveled blades, blunt tips, ring handle', 133, "c160197e", "scissors", "ambler-surgical", byType],
+  ["79-231", "Mayo-Stille dissecting scissors", '6 3/4", straight TC rounded blades, micro serrated lower blade, blunt tips, gold ring handle', 345, "1e998947", "scissors", "ambler-surgical", byType],
+  ["78-872", "Mayo dissecting scissors", '6 3/4", curved Superior-Cut beveled blades, blunt tips, black ring handle', 181, "ae89e41a", "scissors", "ambler-surgical", byType],
+  ["78-912", "Mayo dissecting scissors", '9", curved Superior-Cut beveled blades, blunt tips, black ring handle', 324, "37f8fda6", "scissors", "ambler-surgical", byType],
+  ["79-333", "Metzenbaum dissecting scissors", '4 1/2", curved Superior-Cut blades, blunt tips, black ring handle', 205, "c82d95c9", "scissors", "ambler-surgical", byType],
+  ["79-352", "Metzenbaum dissecting scissors", '5 3/4", curved Superior-Cut blades, blunt tips, black ring handle', 192, "009e6722", "scissors", "ambler-surgical", byType],
+  ["79-414", "Metzenbaum dissecting scissors", '7", curved Superior-Cut blades, blunt tips, black ring handle', 209, "49441610", "scissors", "ambler-surgical", byType],
+  ["79-480", "Metzenbaum dissecting scissors", '8", delicate, curved blades, blunt tips, ring handle', 132, "0cc39f8d", "scissors", "ambler-surgical", byType],
+  ["78-422", "Jorgenson dissecting scissors", '14", strongly curved beveled TC blades, blunt tips, ring handle', 869, "a3c3e464", "scissors", "ambler-surgical", byType],
+  ["77-846", "Gradle stitch scissors", '4 3/8", slightly curved 13.0mm blades, sharp tips, ring handle', 141, "79ef820e", "scissors", "ambler-surgical", byType],
+  ["77-847", "Gradle stitch scissors", '4", slightly curved 13.0mm blades, sharp tips, ribbon handle', 122, "49397ed7", "scissors", "ambler-surgical", byType],
+  ["5676E", "Vannas capsulotomy scissors", '3 3/8", straight 6.0mm blades, sharp tips, flat handle', 295, "db5e4afd", "scissors", "ambler-surgical", byType],
+  ["5677E", "Vannas capsulotomy scissors", '3 3/8", curved 6.0mm blades, sharp tips, flat handle', 305, "8bd4f6c7", "scissors", "ambler-surgical", byType],
+  ["5645E", "McPherson-Vannas iris scissors", '3 3/8", delicate, curved 11.0mm blades, sharp tips, flat handle', 409, "f3a626bd", "scissors", "ambler-surgical", byType],
+  ["16-2500", "Potts-Smith scissors", '7 1/2", delicate, angled 25º Superior-Cut blades, sharp tips, black ring handle', 182, "b5169840", "scissors", "ambler-surgical", byType],
+  ["79-909", "Potts-Smith dissecting scissors", '5 1/2", curved blades, blunt tips, ring handle', 198, "e26f25d1", "scissors", "ambler-surgical", byType],
   // Cart and mini cart lines.
   ["14205", "Orange polycarbonate eye shields", "Universal, non-sterile, packaged 100 per box", 218, "3971ee67", "eye-shields", "ambler-surgical", { badge: null }],
   ["BCD-10", "Bipolar cord, 12'", "Straight connector, packaged individually sterile, disposable, box of 10", 120, "41a72661", "bipolar-cords", "ambler-surgical", { badge: null }],
@@ -276,8 +322,9 @@ const rows = [
  * Products amblersurgical.com shows without the "Popular" label (the Duckworth & Kent line page, sorted by
  * popularity, 2026-10-28). Every Ambler Surgical item on its own line page is labelled, so the Ambler rows stay
  * Popular. A product without the label keeps the card's label slot empty, as on the live site.
+ * The Scissors rows follow the live scissors listings.
  */
-const notPopular = new Set(["2-100E", "9-692", "1-110", "1-111", "1-111B"]);
+const notPopular = new Set(["2-100E", "9-692", "1-110", "1-111", "1-111B", "78-790", "78-780", "78-422", "16-2500", "79-909"]);
 
 const products = rows.map(([sku, name, description, price, image, type, brand = "ambler-surgical", extra = {}]) => {
   const slug = slugify(sku ? `${name} ${sku}` : name);

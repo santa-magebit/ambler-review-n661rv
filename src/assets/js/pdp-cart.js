@@ -98,11 +98,6 @@ document.addEventListener("alpine:init", () => {
     toggle(name) {
       this.panel = this.panel === name ? null : name;
     },
-    /** "14205 Orange polycarbonate eye shields, universal, non-sterile, packaged 100 per box" */
-    lineText(p) {
-      const desc = p.variant ? "" : ", " + p.description.charAt(0).toLowerCase() + p.description.slice(1);
-      return (p.sku ? p.sku + " " : "") + p.name + desc;
-    },
   }));
 
   /**

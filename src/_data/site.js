@@ -8,6 +8,8 @@ export default {
     phoneHref: "tel:18884070006",
     email: "sales@amblersurgical.com",
     address: "436 Creamery Way, Suite 300 | Exton, PA 19341",
+    // Google Maps search for the address (footer, Customer Support, "Directions to Ambler"); opens in a new tab.
+    mapsHref: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("436 Creamery Way, Suite 300, Exton, PA 19341"),
   },
   mainNav: [
     { label: "Browse by Specialty", href: "/browse-by-specialty/", menu: "specialties" },
@@ -18,6 +20,8 @@ export default {
   ],
   footerQuickLinks: [
     { label: "About Ambler Surgical", href: "/about-ambler-surgical/" },
+    // Not in the Figma footer: the only link to the Meeting Schedule page (35504:25494) for now.
+    { label: "Meeting Schedule", href: "/meeting-schedule/" },
     { label: "Customer Support", href: "/contact/" },
     { label: "My Account", href: "/customer/account/" },
     // In the client's footer (Conditions of Sale frame 35098:40086) and the live site's.

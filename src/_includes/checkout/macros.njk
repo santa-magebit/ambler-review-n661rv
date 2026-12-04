@@ -40,7 +40,7 @@
 
 {# 52px "info" square with a help-circle icon, right of the e-mail, phone and CVV inputs (not designed). #}
 {% macro helpButton(label) %}
-<button type="button" data-proto aria-label="{{ label }}" class="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-r text-primary-500 hover:text-ink">{% icon "help-circle", "h-6 w-6" %}</button>
+<button type="button" data-proto aria-label="{{ label }}" class="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-r text-primary-500 hover:text-ink">{% icon "help-circle" %}</button>
 {% endmacro %}
 
 {# Native select styled as the 52px "Large input" with the dropdown icon. #}
@@ -83,7 +83,7 @@
     <label for="{{ ns }}-search" class="mb-2 block text-sm text-ink">Your Address</label>
     <div class="relative">
       <input id="{{ ns }}-search" name="{{ ns }}[search]" autocomplete="off" placeholder="Enter your address" class="input pr-14 text-base">
-      {% icon "search", "pointer-events-none absolute right-3.5 top-3.5 h-6 w-6 text-primary-500" %}
+      {% icon "search", "pointer-events-none absolute right-3.5 top-3.5 h-7 w-7 text-primary-500" %}
     </div>
     <button type="button" @click="{{ manual }} = true" class="link mt-2 text-base">Enter address manually</button>
   </div>

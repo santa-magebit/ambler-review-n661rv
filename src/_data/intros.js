@@ -510,6 +510,7 @@ const pages = {
     "Find surgical instruments by what they do, from knives, forceps and scissors to retractors, rongeurs and suction tubes. Start from a popular type, jump to a letter, or cross-reference any catalog number.",
   // Figma's line first (34887:118658).
   forceps: `Grasping, clamping and tissue-manipulation instruments across every specialty. ${types.forceps[0]}`,
+  scissors: `Cutting and dissecting instruments across every specialty. ${types.scissors[0]}`,
   contact:
     "Questions about an instrument, a cross-reference, an order or a repair? Call, email or send us a message and an Ambler Surgical instrument specialist will help you find exactly what you need.",
 };

@@ -14,7 +14,7 @@
     <h2 class="flex h-[60px] items-center px-6 text-h4 font-medium text-heading md:h-16 md:text-h3">Summary</h2>
 
     <button type="button" data-proto class="{{ row }}" data-figma="14714:103204">
-      Estimate shipping and Tax {% icon "dropdown", "h-6 w-6" %}
+      Estimate shipping and Tax {% icon "dropdown" %}
     </button>
 
     <dl class="flex flex-col gap-2 border-t border-outline px-6 py-5 text-base text-body" data-figma="14714:103208">
@@ -25,8 +25,8 @@
 
     <button type="button" @click="toggle('gift')" :aria-expanded="panel === 'gift'" aria-controls="cart-gift" class="{{ row }}" data-figma="14714:103219">
       Use Gift Card
-      <span x-show="panel !== 'gift'">{% icon "dropdown", "h-6 w-6" %}</span>
-      <span x-show="panel === 'gift'" x-cloak>{% icon "dropdown-up", "h-6 w-6" %}</span>
+      <span x-show="panel !== 'gift'">{% icon "dropdown" %}</span>
+      <span x-show="panel === 'gift'" x-cloak>{% icon "dropdown-up" %}</span>
     </button>
     <form id="cart-gift" x-show="panel === 'gift'" x-collapse x-cloak @submit.prevent class="flex flex-col gap-4 px-6 pb-6">
       {{ ui.field("Gift Card Code", "giftcard_code", placeholder="Enter gift card code") }}
@@ -35,8 +35,8 @@
 
     <button type="button" @click="toggle('discount')" :aria-expanded="panel === 'discount'" aria-controls="cart-discount" class="{{ row }}" data-figma="34266:81982">
       Apply Discount Code
-      <span x-show="panel !== 'discount'">{% icon "dropdown", "h-6 w-6" %}</span>
-      <span x-show="panel === 'discount'" x-cloak>{% icon "dropdown-up", "h-6 w-6" %}</span>
+      <span x-show="panel !== 'discount'">{% icon "dropdown" %}</span>
+      <span x-show="panel === 'discount'" x-cloak>{% icon "dropdown-up" %}</span>
     </button>
     <form id="cart-discount" x-show="panel === 'discount'" x-collapse x-cloak @submit.prevent class="flex flex-col gap-4 px-6 pb-6">
       {{ ui.field("Discount Code", "coupon_code", placeholder="Enter discount code") }}

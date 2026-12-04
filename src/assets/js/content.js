@@ -21,7 +21,25 @@ document.addEventListener("alpine:init", () => {
     target: null,
     timer: null,
     frame: 0,
+    // Is the tab row (x-ref="tabs") scrolled to its start / end? For edge fades (:style="edgeMask", plp azList).
+    atStart: true,
+    atEnd: true,
     init() {
+      // The bar itself: this.$el is the clicked tab when update() runs after go() (Jump to letters, plp azList).
+      this.bar = this.$el;
+      const row = this.$refs.tabs;
+      if (row) {
+        const edges = () => {
+          const max = row.scrollWidth - row.clientWidth;
+          this.atStart = row.scrollLeft <= 1;
+          this.atEnd = max <= 1 || row.scrollLeft >= max - 1;
+        };
+        row.addEventListener("scroll", edges, { passive: true });
+        new ResizeObserver(edges).observe(row);
+        // Tabs hidden or shown by a search (x-show) change the row's width without resizing it.
+        new MutationObserver(edges).observe(row, { subtree: true, attributes: true, attributeFilter: ["style"] });
+        edges();
+      }
       this.ids = [...this.$el.querySelectorAll("[data-section]")].map((a) => a.dataset.section);
       // The bar pins under the sticky site header via top: var(--header-h) (set in app.js).
       this.active = this.ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : this.ids[0];
@@ -33,11 +51,16 @@ document.addEventListener("alpine:init", () => {
       this.$watch("active", () => this.reveal());
       this.update();
     },
-    /** The last section whose top has passed the bar's bottom edge is active. */
+    /** The last section whose top has passed the bar's bottom edge is active.
+        data-spy-line="N" (styleguide sidebar): measure N px below the sticky site header instead,
+        as a tall side menu's bottom edge is far down the page. */
     update() {
       this.frame = 0;
       if (this.target) return;
-      const line = this.$el.getBoundingClientRect().bottom + 24;
+      const spyLine = this.bar.dataset.spyLine;
+      const line = spyLine != null
+        ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 0) + Number(spyLine)
+        : this.bar.getBoundingClientRect().bottom + 24;
       let current = this.ids.find((id) => document.getElementById(id)?.offsetParent) || this.ids[0];
       for (const id of this.ids) {
         const el = document.getElementById(id);
@@ -60,12 +83,49 @@ document.addEventListener("alpine:init", () => {
         this.update();
       }, 900);
     },
+    /**
+     * Scroll the tab row to `to` in a slow, soft glide (650ms ease-in-out cubic) instead of the browser's quick smooth
+     * scroll. A new target mid-glide carries on from where the row is, so scrolling past several sections reads as
+     * one movement. Reduced motion: jumps.
+     */
+    glide(list, to) {
+      cancelAnimationFrame(this.glideFrame);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        list.scrollLeft = to;
+        return;
+      }
+      const from = list.scrollLeft;
+      if (Math.abs(to - from) < 1) return;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / 650);
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        list.scrollLeft = from + (to - from) * ease;
+        if (t < 1) this.glideFrame = requestAnimationFrame(step);
+      };
+      this.glideFrame = requestAnimationFrame(step);
+    },
+    /** A 64px fade at each edge of the tab row that has more tabs beyond it, so the row reads as scrollable. */
+    get edgeMask() {
+      if (this.atStart && this.atEnd) return "";
+      const left = this.atStart ? "#000 0" : "transparent 0, #000 64px";
+      const right = this.atEnd ? "#000 100%" : "#000 calc(100% - 64px), transparent 100%";
+      const mask = `linear-gradient(90deg, ${left}, ${right})`;
+      return `-webkit-mask-image: ${mask}; mask-image: ${mask}`;
+    },
     /** Phones: keep the active tab visible in the horizontally scrolling tab row (20px page margin, mobile 34971:56818). */
     reveal() {
       const list = this.$refs.tabs;
       const tab = list && list.querySelector(`[data-section="${this.active}"]`);
       if (!tab || list.scrollWidth <= list.clientWidth) return;
       const left = tab.offsetLeft - list.offsetLeft;
+      // data-reveal="start" (plp azList letters): every new active tab glides (glide()) to the row's start, just past
+      // the 64px edge fade so it stays sharp; near the end the row can't scroll further, so the last tabs stay put.
+      if (this.bar.dataset.reveal === "start") {
+        const max = list.scrollWidth - list.clientWidth;
+        this.glide(list, Math.min(max, Math.max(0, left - 64)));
+        return;
+      }
       if (left < list.scrollLeft || left + tab.offsetWidth > list.scrollLeft + list.clientWidth) {
         list.scrollTo({ left: Math.max(0, left - 20), behavior: "smooth" });
       }
@@ -127,7 +187,10 @@ document.addEventListener("alpine:init", () => {
         window.location.href = this.$el.href;
         return;
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // The header is sticky, so its search is usually on screen already: focus it where the reader is, and only
+      // scroll up when it isn't showing.
+      const { top, bottom } = input.getBoundingClientRect();
+      if (top < 0 || bottom > window.innerHeight) window.scrollTo({ top: 0, behavior: "smooth" });
       input.focus({ preventScroll: true });
     },
   }));
@@ -265,12 +328,100 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 
+  /** Meeting Schedule upcoming meetings: ?empty shows the empty state in place of the table (prototype preview, as on
+   *  My Orders and the Address Book). */
+  Alpine.data("upcomingMeetings", () => ({
+    empty: new URLSearchParams(window.location.search).has("empty"),
+  }));
+
+  /**
+   * Meeting Schedule past meetings: one year open at a time (the newest to start), and the "Search event or city"
+   * field, which keeps the meetings whose event or location contains the words, opens every year with a match, hides
+   * the others and recounts each year. groups: [{ year, rows: [search text] }].
+   */
+  Alpine.data("meetingSchedule", (groups) => ({
+    q: "",
+    open: groups.length ? groups[0].year : null,
+    groups,
+    get needle() {
+      return this.q.trim().toLowerCase();
+    },
+    group(year) {
+      return this.groups.find((g) => g.year === year);
+    },
+    match(year, i) {
+      return !this.needle || this.group(year).rows[i].includes(this.needle);
+    },
+    count(year) {
+      const g = this.group(year);
+      if (!this.needle) return g.rows.length;
+      return g.rows.filter((r) => r.includes(this.needle)).length;
+    },
+    get searching() {
+      return !!this.needle;
+    },
+    matchLabel(year) {
+      const n = this.count(year);
+      return `${n} matching meeting${n === 1 ? "" : "s"}`;
+    },
+    shown(year) {
+      return this.count(year) > 0;
+    },
+    isOpen(year) {
+      return this.needle ? this.count(year) > 0 : this.open === year;
+    },
+    toggle(year) {
+      this.open = this.open === year ? null : year;
+    },
+    get none() {
+      return !!this.needle && this.groups.every((g) => this.count(g.year) === 0);
+    },
+  }));
+
   /** Contact form: native validation, then a toast and a reset (the form posts nowhere). */
   Alpine.data("contactForm", () => ({
     submit() {
       const name = (this.$el.elements.namedItem("name").value || "").trim().split(/\s+/)[0];
       toast({ message: `Thank you${name ? ", " + name : ""}. Our instrument specialists respond within one business day.` });
       this.$el.reset();
+    },
+  }));
+
+  /** Diamond Knife Repair Request Form (/requestform/): the live form's rules. Up to 6 items, Delete on the added
+   *  ones; Purchase Order # becomes required when rehoning is pre-approved. Native validation, then a toast and a
+   *  reset (the form posts nowhere). */
+  Alpine.data("repairRequest", () => ({
+    max: 6,
+    next: 2,
+    items: [{ id: 1, manufacture: "", model: "", serial: "", problem: "" }],
+    preapproval: "",
+    get canAdd() {
+      return this.items.length < this.max;
+    },
+    get poRequired() {
+      return this.preapproval === "yes";
+    },
+    get poPlaceholder() {
+      return this.poRequired ? "Enter purchase order number (required)" : "Enter purchase order number (optional)";
+    },
+    itemTitle(index) {
+      return "Item " + (index + 1);
+    },
+    itemName(index, field) {
+      return "items[" + (index + 1) + "][" + field + "]";
+    },
+    add() {
+      if (!this.canAdd) return;
+      this.items.push({ id: this.next++, manufacture: "", model: "", serial: "", problem: "" });
+    },
+    remove(id) {
+      this.items = this.items.filter((i) => i.id !== id);
+    },
+    submit() {
+      toast({ message: "Thank you. Our team will email you the completed repair form along with a prepaid FedEx label." });
+      this.$el.reset();
+      this.items = [{ id: this.next++, manufacture: "", model: "", serial: "", problem: "" }];
+      this.preapproval = "";
     },
   }));
 });

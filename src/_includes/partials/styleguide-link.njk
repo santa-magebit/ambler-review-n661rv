@@ -1,0 +1,8 @@
+{# Prototype helper, not part of the design: a floating link to the developer styleguide on every page
+   (left out on the styleguide itself). A slim vertical tab on the left edge, centred, so it sits in the page's
+   side gutter and never covers the footer text, toasts (bottom right) or Conditions of Sale's back-to-top
+   button. Below the header, drawers and modals (z-40 and up). Pages' other states (?empty) are linked from the
+   styleguide's "Empty states" section, not from the pages (the user, 2026-11-24). #}
+{% if page.url != "/styleguide/" %}
+<a href="/styleguide/" class="fixed left-0 top-1/2 z-30 flex -translate-y-1/2 items-center gap-1.5 rounded-r bg-ink px-1 py-3 text-xs font-medium text-white shadow-300 transition-colors [writing-mode:vertical-rl] hover:bg-primary-500 md:px-1.5 md:py-4 md:text-sm">{% icon "layout-dashboard", "h-4 w-4 rotate-90 md:h-5 md:w-5" %}Styleguide</a>
+{% endif %}

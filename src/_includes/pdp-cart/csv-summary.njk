@@ -15,7 +15,7 @@
          class="relative flex min-h-full flex-col bg-white md:mx-auto md:mb-4 md:mt-20 md:block md:min-h-0 md:w-[800px] md:rounded" data-figma="34547:112478">
       <div class="flex border-b border-outline">
         <h2 id="qo-csv-title" class="flex flex-1 items-center px-5 pb-[11px] pt-3 text-h3 font-medium tracking-title text-heading md:px-10 md:py-7 md:text-[28px] md:leading-10">CSV Upload Summary</h2>
-        <button type="button" @click="csvOpen = false" aria-label="Close" class="flex w-14 shrink-0 items-center justify-center border-l border-outline text-primary-500 hover:bg-secondary-100 md:w-24">{% icon "close-x", "h-6 w-6" %}</button>
+        <button type="button" @click="csvOpen = false" aria-label="Close" class="flex w-14 shrink-0 items-center justify-center border-l border-outline text-primary-500 hover:bg-secondary-100 md:w-24">{% icon "close-x" %}</button>
       </div>
       <div class="flex flex-col gap-4 p-5 md:gap-7 md:px-10 md:py-7" data-figma="34547:112484">
         <p class="text-base text-body">We found <strong class="font-bold text-ink">{{ qo.csvValid.length }} valid</strong> items and <strong class="font-bold text-ink">{{ qo.csvErrors.length }} errors</strong> in your file. The errors below will be skipped if you continue.</p>
@@ -55,7 +55,7 @@
         </div>
       </div>
       <div class="sticky bottom-0 mt-auto flex flex-col-reverse gap-3 bg-white p-5 shadow-bar md:static md:mt-0 md:flex-row md:flex-wrap md:justify-center md:bg-transparent md:px-10 md:pb-10 md:pt-0 md:shadow-none" data-figma="34547:112487">
-        <button type="button" @click="csvOpen = false" class="btn-link px-8">Cancel</button>
+        <button type="button" @click="csvOpen = false" class="btn-link">Cancel</button>
         <button type="button" @click="addValid()" class="btn-primary">Add {{ qo.csvValid.length }} Valid Items</button>
       </div>
     </div>

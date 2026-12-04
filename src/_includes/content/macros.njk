@@ -58,10 +58,11 @@
 
 {# "why us?" band (34141:38022): #f1f5f8, four items with 52px round navy icons.
    Phones (USPs Container, mobile 34141:38087 and 34897:7756): #f5f8fa, one column 20px apart, 60px icons with
-   32px glyphs, primary title 4px above #3a526d text. pad = phone top/bottom padding (Landing 28px, Repair 40px). #}
-{% macro trustBand(figma, pad="py-7") %}
+   32px glyphs, primary title 4px above #3a526d text. 32px top/bottom on phones, 40px from md, like every trust badge band
+   (the user, 2026-11-24: one padding everywhere; Figma had 28px on Landing and 40px on Repair Services phones). #}
+{% macro trustBand(figma) %}
 <section class="bg-menu md:bg-secondary-100" aria-label="Why Ambler Surgical" data-figma="{{ figma }}">
-  <ul class="container-page grid gap-5 {{ pad }} sm:grid-cols-2 md:gap-6 md:py-10 xl:grid-cols-4">
+  <ul class="container-page grid gap-5 py-8 sm:grid-cols-2 md:gap-6 md:py-10 xl:grid-cols-4">
     {% for t in contentPages.trust %}
     <li class="flex min-w-0 items-center gap-4">
       <span class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-primary-500 text-white md:h-[52px] md:w-[52px]">{% icon t.icon, "h-8 w-8 md:h-7 md:w-7" %}</span>
@@ -100,7 +101,7 @@
 <a href="{{ card.href or ('#' + card.id if card.id else '#') }}" {% if card.id %}id="{{ card.id }}"{% endif %} {% if not card.href %}data-proto{% endif %} {% if card.figma %}data-figma="{{ card.figma }}"{% endif %}
    class="card-hover group flex min-w-0 scroll-mt-6 flex-col overflow-hidden rounded border bg-white target:ring-2 target:ring-accent target:ring-offset-2 {{ v.box }}">
   <span class="flex shrink-0 items-center text-primary-500 transition-colors duration-300 ease-out group-hover:bg-primary-500 group-hover:text-white {{ v.head }}">
-    <span class="truncate">{{ card.title }}</span>{% icon "arrow-narrow-right", "h-6 w-6" %}
+    <span class="truncate">{{ card.title }}</span>{% icon "arrow-narrow-right" %}
   </span>
   <span class="relative block overflow-hidden bg-white {{ v.media }}">
     <img src="{{ card.image }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover {{ card.imgClass }}" {% if card.style %}style="{{ card.style }}"{% endif %}>
@@ -117,7 +118,7 @@
 {% macro descriptionHead(title, arrow=false, variant="") %}
 {% set phone = { home: "min-h-[47px] justify-between gap-1 bg-menu px-[11px] py-[11px] text-base font-bold", "home-lead": "min-h-[47px] justify-between gap-1 bg-menu px-[15px] py-[11px] text-base font-bold" }[variant] %}
 <span class="flex shrink-0 items-center text-primary-500 transition-colors duration-300 ease-out group-hover:bg-primary-500 group-hover:text-white {{ (phone + ' md:min-h-14 md:justify-start md:gap-3 md:bg-secondary-100 md:px-5 md:py-3 md:text-h3 md:font-medium md:tracking-title') if phone else 'min-h-14 gap-3 bg-secondary-100 px-5 py-3 text-h3 font-medium tracking-title' }}">
-  {{ title }}{% if arrow %}{% icon "arrow-narrow-right", "h-6 w-6" %}{% endif %}
+  {{ title }}{% if arrow %}{% icon "arrow-narrow-right" %}{% endif %}
 </span>
 {% endmacro %}
 
@@ -168,9 +169,7 @@
 {% endmacro %}
 
 {# Frequently Asked Questions + contact card (Repair Services 34799:68629, Free Lifetime Repair 35122:1381).
-   A full-width #f5f8fa band with an outline-colour line along its bottom edge and, after a white section, its top
-   edge (border "border-y"), so it stands apart from white sections and the footer; after a navy band the top line
-   is left out (border "border-b").
+   A full-width #f5f8fa band, no outline lines along its edges (the user, 2026-11-24: not in the design).
    Phones (mobile 34897:7756): Medium 24/32 title 16px above the list; the navy card runs edge to edge under the
    section, 32px padding, full-width button.
    faq: [{ id, q, a: [paragraphs] | null (answer not written: data-proto), link?: { label, href } }]
@@ -178,8 +177,8 @@
    card: { title, text } for the contact card (default "Can't find your answer?").
    note: fine print under the questions, 32px below them (24px on phones), 14/20 in the questions' width
    (Ambler Alliance 35418:11190); on phones it stays above the navy card. #}
-{% macro faqSection(faq, figma, border="border-y", card=null, note="") %}
-<section class="border-outline bg-menu {{ border }}" data-figma="{{ figma.section }}">
+{% macro faqSection(faq, figma, card=null, note="") %}
+<section class="bg-menu" data-figma="{{ figma.section }}">
   <div class="container-page flex flex-col gap-4 py-10 md:gap-8">
     <h2 class="text-h3 font-medium text-heading md:text-h2 md:font-bold">Frequently Asked Questions</h2>
     <div class="grid items-start gap-10 lg:grid-cols-[886fr_590fr] lg:gap-[60px]">
@@ -191,8 +190,8 @@
             <button type="button" @click="toggle('{{ f.id }}')" :aria-expanded="open === '{{ f.id }}'" aria-controls="faq-{{ f.id }}"
                     class="flex w-full items-center gap-3 text-left text-lg font-medium" :class="open === '{{ f.id }}' ? 'text-accent' : 'text-ink hover:text-primary-500'">
               <span class="flex-1">{{ f.q }}</span>
-              <span x-show="open !== '{{ f.id }}'">{% icon "dropdown", "h-6 w-6" %}</span>
-              <span x-show="open === '{{ f.id }}'" x-cloak>{% icon "dropdown-up", "h-6 w-6" %}</span>
+              <span x-show="open !== '{{ f.id }}'">{% icon "dropdown" %}</span>
+              <span x-show="open === '{{ f.id }}'" x-cloak>{% icon "dropdown-up" %}</span>
             </button>
           </h3>
           <div id="faq-{{ f.id }}" x-show="open === '{{ f.id }}'" x-collapse x-cloak>
@@ -205,7 +204,7 @@
           {# Answer not written in Figma yet. #}
           <h3>
             <button type="button" data-proto aria-expanded="false" class="flex w-full items-center gap-3 text-left text-lg font-medium text-ink hover:text-primary-500">
-              <span class="flex-1">{{ f.q }}</span>{% icon "dropdown", "h-6 w-6" %}
+              <span class="flex-1">{{ f.q }}</span>{% icon "dropdown" %}
             </button>
           </h3>
           {% endif %}
@@ -230,7 +229,8 @@
    one row from md with the title and line on the left and the orange download button on the right, a photo of the
    page's instruments running under the button (the strip crops it).
    r: { image (hash8), photo (classes placing the photo), figma?, title? (default "Request a Repair"),
-        text? (default "No RMA number needed.") } #}
+        text? (default "No RMA number needed."), button? { label, href } (a link instead of the download, e.g. the
+        Diamond Knife Repair page's online form) } #}
 {% macro requestStrip(r) %}
 <section id="request-repair" aria-labelledby="request-title" class="relative isolate overflow-hidden rounded border border-outline bg-[#eff7fd]" {% if r.figma %}data-figma="{{ r.figma }}"{% endif %}>
   <img src="{{ r.image | img }}" alt="" loading="lazy" class="absolute -z-10 max-w-none {{ r.photo }}">
@@ -239,7 +239,11 @@
       <h2 id="request-title" class="text-h3 font-medium text-heading md:text-h2 md:font-bold">{{ r.title or "Request a Repair" }}</h2>
       <p class="text-base text-body md:text-lg">{{ r.text or "No RMA number needed." }}</p>
     </div>
+    {% if r.button %}
+    <a href="{{ r.button.href }}" class="btn-accent w-full shrink-0 whitespace-nowrap pr-[30px] md:w-auto">{{ r.button.label }}{% icon "arrow-narrow-right" %}</a>
+    {% else %}
     <a href="#" data-proto class="btn-accent w-full shrink-0 whitespace-nowrap pr-[30px] md:w-auto">Download Repair Form{% icon "download" %}</a>
+    {% endif %}
   </div>
 </section>
 {% endmacro %}
@@ -247,4 +251,102 @@
 {# Orange button with the arrow (Landing Page hero 34141:37899 "btn": 12/30/12/32 padding). cls: extra classes, e.g. full width on phones. #}
 {% macro arrowButton(label, href, attrs="", cls="") %}
 <a href="{{ href }}" class="btn-accent whitespace-nowrap pr-[30px] {{ cls }}" {{ attrs | safe }}>{{ label }}{% icon "arrow-narrow-right" %}</a>
+{% endmacro %}
+
+{# Repair price table (Micro Instrument "Box 1-4" 35098:39070): navy header, rows alternating white and #f5f8fa with
+   the outline border, Bold prices. Medium 24/32 white header (Bold name), Regular 18/28 navy rows 64px tall; phones
+   20/28 header, 16/24 rows; names may break after a "/".
+   box: { name, work? ("Name - work" header), figma?, rows: [[label, price, price?...]] (null = not offered, a dash),
+          columns? (labels of the price columns, e.g. Phaco's "6 month warranty"; one 300px column without) } #}
+{% macro chargeTable(box) %}
+<table class="w-full table-fixed border-separate border-spacing-0 text-left" {% if box.figma %}data-figma="{{ box.figma }}"{% endif %}>
+  <colgroup><col>{% if box.columns %}{% for c in box.columns %}<col class="w-[84px] sm:w-[160px] md:w-[240px]">{% endfor %}{% else %}<col class="w-28 md:w-[300px]">{% endif %}</colgroup>
+  <thead>
+    <tr>
+      {% if box.columns %}
+      <th scope="col" class="rounded-tl bg-primary-500 px-4 py-3 text-h4 font-bold text-white md:py-4 md:text-h3">{{ box.name }}</th>
+      {% for c in box.columns %}<th scope="col" class="{{ 'rounded-tr' if loop.last }} bg-primary-500 px-2 py-3 text-sm sm:px-4 font-medium text-white md:py-4 md:text-lg">{{ c }}</th>{% endfor %}
+      {% else %}
+      <th colspan="2" scope="colgroup" class="rounded-t bg-primary-500 px-4 py-3 text-h4 font-normal text-white md:py-4 md:text-h3"><span class="font-bold">{{ box.name }}</span>{% if box.work %} - {{ box.work }}{% endif %}</th>
+      {% endif %}
+    </tr>
+  </thead>
+  <tbody class="text-base text-primary-500 md:text-lg">
+    {% for row in box.rows %}
+    {% set tint = "bg-menu" if loop.index % 2 == 0 else "bg-white" %}
+    {% set lastRow = loop.last %}
+    <tr>
+      <th scope="row" class="{{ tint }} {{ 'rounded-bl' if lastRow }} border-b border-l border-outline px-4 pb-[11px] pt-3 font-normal md:pb-[17px] md:pt-[18px]">{{ row[0] | escape | replace("/", "/<wbr>") | safe }}</th>
+      {% for v in row.slice(1) %}
+      <td class="{{ tint }} {{ 'rounded-br' if lastRow and loop.last }} {{ 'border-r' if loop.last }} {{ 'px-2 text-sm sm:px-4 sm:text-base md:text-lg' if box.columns else 'px-4' }} border-b border-l border-outline pb-[11px] pt-3 font-bold md:pb-[17px] md:pt-[18px]">{% if v == null %}<span aria-hidden="true">&ndash;</span><span class="sr-only">Not offered</span>{% else %}{{ v | money }}{% endif %}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{# Repair price band (Cryosurgical Handpiece "Charges" 35098:39330): the levels in one outlined band, each heading its
+   column with a strip that darkens with the level (#dee7ed with navy text, then #4e6284 and #004776 with white text):
+   the level as a Medium line, the price in Bold 24/32 (phones 20/28), the text in body grey on white below, 32px sides
+   (phones 20px); outline rules between the texts, none between the strips. Side by side from xl (2 levels: from lg),
+   stacked below. Notes that applied to every level (warranty, turnaround) are highlights now (c.highlights).
+   levels: [{ name, price, text, figma? }], figma: the band's node. #}
+{% macro priceBand(levels, figma="") %}
+{% set strips = ["bg-secondary-200 text-primary-500", "bg-secondary-400 text-white", "bg-primary-500 text-white"] if levels | length > 2 else ["bg-secondary-200 text-primary-500", "bg-primary-500 text-white"] %}
+{% set cols = { "2": "lg:grid-cols-2", "3": "xl:grid-cols-3" }[levels | length] %}
+{% set rule = { "2": "lg:border-l lg:border-outline", "3": "xl:border-l xl:border-outline" }[levels | length] %}
+<div class="overflow-hidden rounded border border-outline">
+  <ol class="grid {{ cols }}" {% if figma %}data-figma="{{ figma }}"{% endif %}>
+    {% for lv in levels %}
+    <li class="flex min-w-0 flex-col" {% if lv.figma %}data-figma="{{ lv.figma }}"{% endif %}>
+      <h3 class="flex flex-col gap-1 px-5 py-4 md:px-8 md:py-5 {{ strips[loop.index0] }}">
+        <span class="text-base font-medium md:text-lg">{{ lv.name }}</span>
+        <span class="text-h4 font-bold md:text-h3">{{ lv.price }}</span>
+      </h3>
+      <p class="flex-1 bg-white px-5 py-6 text-base text-body md:px-8 md:text-lg {{ rule if not loop.first }}">{{ lv.text }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endmacro %}
+
+
+{# Repair page highlights, right under the hero: Free Lifetime Repair's "Who qualifies" band (35126:1378), a full-width
+   #f1f5f8 band of styleguide trust badges (34747:15477: 52px navy icon, Medium title, text). The page's eye anchor
+   (the user, 2026-11-24: the repair pages were too many similar boxes). One column on phones, two from md, four
+   from xl. items: [{ icon, title, text }]. #}
+{% macro highlights(items, label="Why repair with Ambler") %}
+<section class="bg-secondary-100" aria-label="{{ label }}">
+  <ul class="container-page grid gap-5 py-8 md:grid-cols-2 md:gap-6 md:py-10 xl:grid-cols-4">
+    {% for h in items %}
+    <li class="flex min-w-0 items-center gap-4">
+      <span class="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">{% icon h.icon %}</span>
+      <span class="flex min-w-0 flex-col gap-0.5">
+        <span class="text-lg font-medium text-ink">{{ h.title }}</span>
+        <span class="text-base text-body">{{ h.text }}</span>
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endmacro %}
+
+{# Fine print under a price list (14/20 body grey in the 756px reading width, as under the Ambler Alliance FAQ):
+   trademark notices and pricing notes, instead of a note box. #}
+{% macro finePrint(text, id="") %}
+<p {% if id %}id="{{ id }}"{% endif %} class="-mt-2 max-w-[756px] text-sm text-body md:-mt-5">{{ text }}</p>
+{% endmacro %}
+
+{# Search field: the PLP's "Search within" field (plp/macros.njk, 34723:17182) where a frame draws an input with the
+   orange button (Conditions of Sale, Meeting Schedule): 320px from md, the navy search icon inside on the left, filtering as you type.
+   model: the Alpine property it edits; submit: Alpine expression on Enter. #}
+{% macro searchField(placeholder, label, model, submit) %}
+<form role="search" @submit.prevent="{{ submit }}" class="w-full md:w-[320px]">
+  <label class="relative block">
+    <span class="sr-only">{{ label }}</span>
+    <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-primary-500">{% icon "search" %}</span>
+    <input type="search" enterkeyhint="search" autocomplete="off" x-model.debounce.150ms="{{ model }}" @keydown.escape="{{ model }} = ''" placeholder="{{ placeholder }}" class="input pl-[60px]">
+  </label>
+</form>
 {% endmacro %}

@@ -1,0 +1,630 @@
+---
+layout: layouts/base.njk
+title: Styleguide
+permalink: /styleguide/
+---
+{#
+  Developer styleguide: the Figma "Styleguide" section (14714:56317) as it is built in this prototype.
+  Every example is the prototype's own markup (shared classes in app.css, macros in _includes); where the
+  build differs from the Figma styleguide, or a Figma element isn't built yet, a callout says so.
+  Tokens and Figma variable names: src/_data/styleguide.js.
+#}
+{% import "macros/ui.njk" as ui with context %}
+{% import "content/macros.njk" as c with context %}
+{% import "account/macros.njk" as acc with context %}
+{% import "checkout/macros.njk" as co with context %}
+{% import "plp/macros.njk" as plp_ui with context %}
+{% import "styleguide/macros.njk" as sg with context %}
+
+{# One page and the pages under it: a child row starts with an elbow (the ↳ of a tree, drawn in secondary-300). #}
+{% macro pageTree(list, nested=false) %}
+<ul class="flex flex-col gap-1.5 {{ 'mt-1.5 pl-2' if nested }}">
+  {% for p in list %}
+  <li>
+    <div class="flex flex-wrap items-baseline gap-x-2">
+      {% if nested %}<span aria-hidden="true" class="h-3 w-3 shrink-0 -translate-y-0.5 rounded-bl border-b-2 border-l-2 border-secondary-300"></span>{% endif %}
+      <a href="{{ p.url }}" class="{{ 'font-medium' if not nested }} text-primary-500 underline-offset-2 hover:underline">{{ p.title }}</a>
+      {% for st in p.states %}<a href="{{ st.href }}" class="rounded border border-secondary-200 px-1.5 text-xs font-medium text-primary-500 hover:border-primary-500">{{ st.label }}</a>{% endfor %}
+    </div>
+    {% if p.children.length %}<div class="{{ 'pl-5' if nested }}">{{ pageTree(p.children, true) }}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+{% set sgd = styleguide %}
+
+{{ ui.breadcrumbs([{ label: "Styleguide" }]) }}
+
+<section class="bg-primary-500" data-figma="14714:56321">
+  <div class="container-page flex flex-col gap-4 py-8 md:py-10">
+    <h1 class="text-mobile-h1 font-medium tracking-title text-white md:text-h1 md:font-bold md:tracking-normal">Styleguide</h1>
+    <p class="max-w-[886px] text-base text-white md:text-lg">The tokens and components of the Figma styleguide, as they are built in this prototype. Each example is live markup from the prototype, written with Alpine.js and Tailwind CSS 3.4 so it can move into the Hyvä theme. Open “Show code” under an example to copy it.</p>
+    <p><a href="{{ sgd.figmaFile }}14714-56317" target="_blank" rel="noopener" class="link-inverse text-base md:text-lg">View the Styleguide in Figma<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</section>
+
+<div class="container-page grid gap-8 py-8 md:py-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
+  {# Section navigation: a scrolling row on phones and tablets, a sticky list from lg.
+     The section on screen is marked (aboutSubnav scroll-spy, measured 80px under the sticky header):
+     from lg the hover look stays on (orange 3px bar, orange text), a navy chip below lg. #}
+  <nav x-data="aboutSubnav" data-spy-line="80" aria-label="Styleguide sections" class="min-w-0 lg:sticky lg:top-[176px] lg:self-start xl:top-[243px]">
+    <ul x-ref="tabs" class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:-mx-8 md:px-8 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0">
+      {% for n in sgd.nav %}
+      <li class="shrink-0"><a href="#{{ n.id }}" data-section="{{ n.id }}" @click="go('{{ n.id }}')"
+         :aria-current="active === '{{ n.id }}' ? 'location' : null"
+         :class="active === '{{ n.id }}' ? 'border-primary-500 bg-primary-500 !text-white lg:border-accent lg:bg-transparent lg:!text-accent' : 'border-secondary-200 hover:border-primary-500 hover:text-ink lg:border-transparent lg:hover:border-accent lg:hover:text-accent'"
+         class="block whitespace-nowrap rounded border px-4 py-2 text-base text-primary-500 transition-colors lg:rounded-none lg:border-0 lg:border-l-[3px] lg:py-1.5 lg:pl-4">{{ n.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <div class="flex min-w-0 flex-col gap-12 md:gap-16">
+
+    {# ---------------------------------------------------------------- All pages #}
+    {% call sg.section("pages", "All pages", "", "Every page of the prototype, grouped like the site’s menus, for PMs and developers. Pages that sit under another page are indented below it. Pages with a designed second state link it next to the title. Long groups scroll inside their card.") %}
+    {% set groups = collections.all | pageGroups %}
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {% for g in groups %}
+      <div class="flex min-w-0 flex-col gap-3 rounded border border-outline bg-white p-5">
+        <h3 class="flex items-center gap-2 text-lg font-medium text-heading">{{ g.name }}<span class="rounded border border-secondary-200 bg-white px-1 py-0.5 text-sm font-bold text-ink">{{ g.count }}</span></h3>
+        {# Long groups scroll inside the card past 384px. #}
+        <div class="{{ 'max-h-96 overflow-y-auto pr-2' if g.count > 14 }} text-base">{{ pageTree(g.pages) }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Colors #}
+    {% call sg.section("colors", "Colors", "14714:56323", "Use the Tailwind name with any colour utility (" + sg.tok("bg-primary-500") + ", " + sg.tok("text-body") + ", " + sg.tok("border-outline") + "). A value in square brackets has no token yet and is written as an arbitrary value in the prototype.") %}
+    {% for g in sgd.colors %}
+    <div>
+      {{ sg.label(g.title, g.figma) }}
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-6">
+        {% for col in g.items %}{{ sg.swatch(col) }}{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Typography #}
+    {% call sg.section("typography", "Typography", "14714:56533", "Roboto from Google Fonts (400, 500, 600, 700, 800 and italic 400). Figma’s text sizes are one step bigger in name than Tailwind’s: Figma " + sg.tok("text/lg") + " (16/24) is Tailwind " + sg.tok("text-base") + ". The page body is " + sg.tok("text-lg text-body") + " (18/28) on every page.") %}
+
+    <div>
+      {{ sg.label("Web headings", "14714:56535") }}
+      <p class="mt-2 text-base text-body">{{ sg.tok("h1") }}–{{ sg.tok("h4") }} get the heading colour from the base styles; the size and weight are always set on the element.</p>
+      <ul class="mt-4 divide-y divide-outline rounded border border-outline bg-white">
+        {% for h in sgd.headings.web %}
+        <li class="grid gap-2 px-5 py-4 md:grid-cols-[minmax(0,1fr)_200px_260px] md:items-center md:gap-6">
+          <span class="{{ h.cls }} truncate text-heading">{{ h.tag }} Ophthalmic Instruments</span>
+          <span class="text-sm text-body">{{ h.figma }}<br>{{ h.spec }}</span>
+          <code class="font-mono text-xs text-primary-500">{{ h.cls }}</code>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      {{ sg.label("Web titles", "14714:56556") }}
+      <p class="mt-2 text-base text-body">Titles are the Medium cut with −2% letter spacing ({{ sg.tok("tracking-title") }}): card titles, title bands, prices in search.</p>
+      <ul class="mt-4 divide-y divide-outline rounded border border-outline bg-white">
+        {% for h in sgd.headings.titles %}
+        <li class="grid gap-2 px-5 py-4 md:grid-cols-[minmax(0,1fr)_200px_260px] md:items-center md:gap-6">
+          <span class="{{ h.cls }} truncate text-heading">Title {{ h.tag }}</span>
+          <span class="text-sm text-body">{{ h.figma }}<br>{{ h.spec }}</span>
+          <code class="font-mono text-xs text-primary-500">{{ h.cls }}</code>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      {{ sg.label("Mobile headings", "14714:56580") }}
+      <p class="mt-2 text-base text-body">On phones every heading is Medium with −2% letter spacing. Write the mobile class first and the web one with {{ sg.tok("md:") }}, as the page titles do:</p>
+      <pre class="mt-3 overflow-x-auto rounded bg-secondary-900 p-4 text-xs leading-5 text-secondary-100"><code>&lt;h1 class=&quot;text-mobile-h1 font-medium tracking-title text-heading md:text-h1 md:font-bold md:tracking-normal&quot;&gt;…&lt;/h1&gt;
+&lt;h2 class=&quot;text-h3 font-medium tracking-title md:text-h2 md:font-bold md:tracking-normal&quot;&gt;…&lt;/h2&gt;</code></pre>
+      <ul class="mt-4 divide-y divide-outline rounded border border-outline bg-white">
+        {% for h in sgd.headings.mobile %}
+        <li class="grid gap-2 px-5 py-4 md:grid-cols-[minmax(0,1fr)_200px_260px] md:items-center md:gap-6">
+          <span class="{{ h.cls }} truncate text-heading">{{ h.tag }} Ophthalmic Instruments</span>
+          <span class="text-sm text-body">{{ h.figma }}<br>{{ h.spec }}</span>
+          <code class="font-mono text-xs text-primary-500">{{ h.cls }}</code>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      {{ sg.label("Text", "14714:56625") }}
+      <ul class="mt-4 divide-y divide-outline rounded border border-outline bg-white">
+        {% for t in sgd.text %}
+        <li class="grid gap-3 px-5 py-5 md:grid-cols-[200px_minmax(0,1fr)] md:gap-6">
+          <span class="flex flex-col gap-1">
+            <span class="text-sm font-bold text-heading">Figma text/{{ t.size }} · {{ t.px }}</span>
+            <code class="font-mono text-xs text-primary-500">{{ t.tw }}</code>
+            <span class="text-xs text-body">{{ t.use }}</span>
+          </span>
+          <span class="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            {% for s in t.styles %}
+            <span class="flex min-w-0 flex-col">
+              <span class="{{ t.tw }} {{ s[1] }} truncate text-ink">Castroviejo Needle Holder</span>
+              <code class="font-mono text-xs text-body">{{ s[0] }} · {{ t.tw }} {{ s[1] }}</code>
+            </span>
+            {% endfor %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      {{ sg.label("Hero title") }}
+      <p class="mt-2 text-base text-body">The landing page hero uses 56/64 ({{ sg.tok("text-hero") }}), drawn in the Landing Page frame, not in the styleguide.</p>
+    </div>
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Layout #}
+    {% call sg.section("layout", "Layout & spacing", "", "Desktop frames are 1920px wide with 192px margins, so content is 1536px. Phones are drawn at 390px with 20px margins.") %}
+    <div>
+      {{ sg.label("Breakpoints and container") }}
+      <ul class="mt-4 grid gap-3 md:grid-cols-2">
+        {% for b in sgd.breakpoints %}
+        <li class="rounded border border-outline bg-white p-5">
+          <span class="flex flex-wrap items-baseline justify-between gap-2"><span class="text-lg font-medium text-ink">{{ b.name }}</span><code class="font-mono text-sm text-primary-500">{{ b.range }}</code></span>
+          <span class="mt-1 block text-base text-body">{{ b.note }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      {{ sg.label("Section rhythm") }}
+      <ul class="mt-4 flex flex-col gap-2 text-base text-body">
+        <li>Sections: {{ sg.tok("py-8 md:py-10") }} (32px on phones, 40px on web). Bands of the same colour that follow each other share the padding.</li>
+        <li>Grids: {{ sg.tok("gap-2 md:gap-6") }} for card grids, {{ sg.tok("gap-5") }} for logo tiles.</li>
+        <li>Long text pages (Conditions of Sale) follow the Figma “CMS Spacings” frame ({{ sg.tok("14713:56769") }}): H2 36 above / 16 below, H3 24/12, paragraphs 16 below, lists indented 20px with 8px between items.</li>
+      </ul>
+    </div>
+
+    <div>
+      {{ sg.label("Spacing scale (Figma spacing&borders)") }}
+      <ul class="mt-4 flex flex-wrap items-end gap-4">
+        {% for s in sgd.spacing %}
+        <li class="flex flex-col items-center gap-2">
+          <span class="block bg-accent" style="width: {{ s or 1 }}px; height: {{ s or 1 }}px"></span>
+          <span class="font-mono text-xs text-body">{{ s }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="mt-3 text-base text-body">Tailwind’s 4px scale covers most values ({{ sg.tok("gap-3") }} = 12, {{ sg.tok("px-5") }} = 20, {{ sg.tok("py-10") }} = 40); 14, 18, 30 and 60 are written as {{ sg.tok("px-[30px]") }}.</p>
+    </div>
+
+    <div>
+      {{ sg.label("Reading widths") }}
+      <p class="mt-2 text-base text-body">Paragraphs never run the full 1536px, even where a frame draws them that wide.</p>
+      <ul class="mt-4 flex flex-col gap-3">
+        {% for r in sgd.readingWidths %}
+        <li class="min-w-0">
+          <span class="block h-2 max-w-full rounded-sm bg-primary-200" style="width: {{ r.w }}"></span>
+          <span class="mt-1 block text-sm text-body"><code class="font-mono text-primary-500">{{ r.cls }}</code> · {{ r.use }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Shadows #}
+    {% call sg.section("shadows", "Shadows & radius", "14714:57293") %}
+    <ul class="grid grid-cols-2 gap-6 sm:grid-cols-3 xl:grid-cols-6">
+      {% for s in sgd.shadows %}
+      <li class="flex min-w-0 flex-col gap-3">
+        <span class="block h-24 rounded bg-white {{ s.cls }}"></span>
+        <span class="text-sm font-bold text-heading">{{ s.name }}</span>
+        <code class="-mt-2 break-words font-mono text-xs text-primary-500">{{ s.cls }}</code>
+        <span class="-mt-2 text-xs text-body">{{ s.spec }} · {{ s.use }}</span>
+        {% if s.note %}<span class="-mt-2 text-xs text-[#8a6a00]">{{ s.note }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <div>
+      {{ sg.label("Corner radius") }}
+      <p class="mt-2 text-base text-body">4px everywhere ({{ sg.tok("rounded") }}): buttons, inputs, cards, dropdowns and popups. The header search field is the exception, a pill ({{ sg.tok("rounded-l-[30px]") }} / {{ sg.tok("rounded-r-[30px]") }}). Badges and tabs that sit in a corner round only the inner corners.</p>
+    </div>
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Buttons #}
+    {% call sg.section("buttons", "Buttons", "14714:56678", "52px tall, Medium 18/28, 8px between icon and label. Sides are 32px (" + sg.tok("px-8") + "), but the side with the icon gets 30px: " + sg.tok("pl-[30px]") + " for an icon on the left, " + sg.tok("pr-[30px]") + " for one on the right. Icon-only buttons are 52px squares (" + sg.tok("w-[52px] px-0") + "). Full width on phones where the screens draw it (" + sg.tok("w-full md:w-auto") + ").") %}
+
+    {% call sg.example("Primary · .btn-primary, orange option .btn-accent", "14714:56682", "bg-white", true, "<p class=\"text-sm text-body\">The same button in two colours: navy " + sg.tok(".btn-primary") + " for most actions, orange " + sg.tok(".btn-accent") + " for the main call to action on content pages and Quick Order. Sizes and padding are the same; the orange arrow button is " + sg.tok("c.arrowButton(label, href)") + ".</p>") %}
+    <div class="flex flex-col gap-6">
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><button type="button" class="btn-primary pl-[30px]">{% icon "shopping-cart" %}Add to Cart</button>{{ sg.caption("Icon left · pl-[30px]") }}</div>
+      <div><button type="button" class="btn-primary pr-[30px]">Add to Cart{% icon "shopping-cart" %}</button>{{ sg.caption("Icon right · pr-[30px]") }}</div>
+      <div><button type="button" class="btn-primary">Add to Cart</button>{{ sg.caption("Text only · 32px sides") }}</div>
+      <div><button type="button" aria-label="Add to Cart" class="btn-primary w-[52px] px-0">{% icon "shopping-cart" %}</button>{{ sg.caption("Icon only") }}</div>
+    </div>
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><button type="button" class="btn-accent pl-[30px]">{% icon "shopping-cart" %}Add to Cart</button>{{ sg.caption("Orange · icon left") }}</div>
+      <div>{{ c.arrowButton("Browse Surgical Instruments", "/browse-by-specialty/") }}{{ sg.caption("Orange · icon right · c.arrowButton()") }}</div>
+    </div>
+    </div>
+    {% endcall %}
+    {% call sg.example("Primary states", "", "bg-white", false) %}
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><span class="btn bg-primary-500 text-white">Add to Cart</span>{{ sg.caption("Normal · primary-500") }}</div>
+      <div><span class="btn bg-primary-700 text-white">Add to Cart</span>{{ sg.caption("Hover · primary-700") }}</div>
+      <div><span class="btn bg-primary-900 text-white">Add to Cart</span>{{ sg.caption("Pressed · primary-900") }}</div>
+      <div><button type="button" disabled class="btn-primary">Add to Cart</button>{{ sg.caption("Disabled · secondary-200 / 300") }}</div>
+    </div>
+    <div class="mt-6 flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><span class="btn bg-accent text-white">Add to Cart</span>{{ sg.caption("Normal · accent") }}</div>
+      <div><span class="btn bg-accent-dark text-white">Add to Cart</span>{{ sg.caption("Hover · accent-dark") }}</div>
+      <div><span class="btn bg-[#9a6232] text-white">Add to Cart</span>{{ sg.caption("Pressed · #9a6232") }}</div>
+      <div><button type="button" disabled class="btn-accent">Add to Cart</button>{{ sg.caption("Disabled · secondary-200 / 300") }}</div>
+    </div>
+    {% endcall %}
+
+    {% call sg.example("Secondary · .btn-secondary", "14714:56715") %}
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><button type="button" class="btn-secondary pl-[30px]">{% icon "trash" %}Clear Cart</button>{{ sg.caption("Icon left · pl-[30px]") }}</div>
+      <div><button type="button" class="btn-secondary">Clear All Filters</button>{{ sg.caption("Text only · 32px sides") }}</div>
+      <div><button type="button" aria-label="Print this page" class="btn-secondary w-[52px] px-0">{% icon "printer" %}</button>{{ sg.caption("Icon only") }}</div>
+    </div>
+    {% endcall %}
+    {% call sg.example("Secondary states", "", "bg-white", false) %}
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><span class="btn border border-secondary-200 bg-white text-primary-500">Clear All Filters</span>{{ sg.caption("Normal") }}</div>
+      <div><span class="btn border border-secondary-200 bg-[#f5f5f5] text-ink">Clear All Filters</span>{{ sg.caption("Hover · #f5f5f5") }}</div>
+      <div><span class="btn border border-secondary-200 bg-outline text-ink">Clear All Filters</span>{{ sg.caption("Pressed · outline") }}</div>
+      <div><button type="button" disabled class="btn-secondary">Clear All Filters</button>{{ sg.caption("Disabled · secondary-200 / 300") }}</div>
+    </div>
+    {% endcall %}
+
+    {% call sg.example("Disabled · every button", "", "bg-white", true, "<p class=\"text-sm text-body\">One look for all buttons, set on " + sg.tok(".btn") + ": secondary-200 fill and border, secondary-300 text and icon, no hover. Add the " + sg.tok("disabled") + " attribute; no extra classes.</p>") %}
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><button type="button" disabled class="btn-primary pl-[30px]">{% icon "shopping-cart" %}Add to Cart</button>{{ sg.caption("Primary") }}</div>
+      <div><button type="button" disabled class="btn-secondary">Reset</button>{{ sg.caption("Secondary") }}</div>
+      <div><button type="button" disabled class="btn-accent pl-[30px]">{% icon "shopping-cart" %}Add to Cart</button>{{ sg.caption("Accent") }}</div>
+      <div><button type="button" disabled aria-label="Next products" class="btn-secondary w-[52px] px-0">{% icon "arrow-right" %}</button>{{ sg.caption("Icon only") }}</div>
+    </div>
+    {% endcall %}
+
+    {% call sg.example("Link button · .btn-link", "14714:56748", "bg-white", true, "<p class=\"text-sm text-body\">A button without a fill, for the less important action next to a primary one (Cancel, Return to Login). Same size and sides as the other buttons. Underlined inline links use " + sg.tok(".link") + ", see Links.</p>") %}
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><button type="button" class="btn-link pl-[30px]">{% icon "reload" %}Reorder</button>{{ sg.caption("Icon left · pl-[30px]") }}</div>
+      <div><button type="button" class="btn-link pr-[30px]">Reorder{% icon "reload" %}</button>{{ sg.caption("Icon right · pr-[30px]") }}</div>
+      <div><button type="button" class="btn-link">Cancel</button>{{ sg.caption("Text only · 32px sides") }}</div>
+      <div><button type="button" aria-label="Reorder" class="btn-link w-[52px] px-0">{% icon "reload" %}</button>{{ sg.caption("Icon only") }}</div>
+    </div>
+    {% endcall %}
+    {% call sg.example("Link button states", "", "bg-white", false) %}
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div><span class="btn text-primary-500">Cancel</span>{{ sg.caption("Normal · no fill") }}</div>
+      <div><span class="btn bg-ink/5 text-primary-500">Cancel</span>{{ sg.caption("Hover · ink 5%") }}</div>
+      <div><span class="btn bg-primary-900/10 text-primary-500">Cancel</span>{{ sg.caption("Pressed · primary-900 10%") }}</div>
+    </div>
+    {% endcall %}
+
+    {% call sg.example("Cart button (header)", "14714:56850", "bg-white", true, sg.diff("no pressed state; the item count tab follows the hover colour.")) %}
+    <div class="flex flex-wrap items-start gap-x-8 gap-y-6">
+      <div>
+        <button type="button" class="group relative flex h-[52px] items-center gap-2 rounded bg-accent pl-[30px] pr-8 text-lg font-medium text-white hover:bg-accent-dark">{% icon "shopping-cart" %}Cart</button>
+        {{ sg.caption("No items") }}
+      </div>
+      <div>
+        <button type="button" class="group relative flex h-[52px] items-center gap-2 rounded bg-accent pl-[30px] pr-8 text-lg font-medium text-white hover:bg-accent-dark">{% icon "shopping-cart" %}Cart<span class="absolute right-0.5 top-0.5 flex h-5 min-w-[22px] items-center justify-center rounded-bl rounded-tr-[3px] bg-white p-0.5 text-xs font-bold text-accent group-hover:text-accent-dark">10</span></button>
+        {{ sg.caption("With items") }}
+      </div>
+      <div>
+        <button type="button" aria-label="Cart" class="group relative flex h-[52px] w-[52px] items-center justify-center bg-accent text-white hover:bg-accent-dark">{% icon "shopping-cart" %}<span class="absolute right-0.5 top-0.5 flex h-5 min-w-[22px] items-center justify-center rounded-bl rounded-tr-[3px] bg-white p-0.5 text-xs font-bold text-accent group-hover:text-accent-dark">10</span></button>
+        {{ sg.caption("Mobile header") }}
+      </div>
+    </div>
+    {% endcall %}
+
+    {{ sg.gap("the loading state (primary-900 with a spinner and “Loading …”). Actions in the prototype finish at once.") }}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Links #}
+    {% call sg.section("links", "Links & breadcrumbs", "14714:56988") %}
+    {% call sg.example("Inline link · .link", "14714:57005", "bg-white", true) %}
+    <p class="text-base text-body">Read the <a href="/conditions-of-sale/" class="link">Conditions of Sale</a> before you return an item, or <a href="/contact/" class="link">contact Customer Support</a>.</p>
+    {% endcall %}
+    {% call sg.example("Link states", "", "bg-white", false) %}
+    <div class="flex flex-wrap gap-x-10 gap-y-4 text-base">
+      <div><span class="text-primary-500 underline underline-offset-2">Conditions of Sale</span>{{ sg.caption("Normal · primary-500") }}</div>
+      <div><span class="text-primary-700 underline underline-offset-2">Conditions of Sale</span>{{ sg.caption("Hover · primary-700") }}</div>
+      <div><span class="text-primary-900 underline underline-offset-2">Conditions of Sale</span>{{ sg.caption("Pressed · primary-900") }}</div>
+    </div>
+    {% endcall %}
+    {% call sg.example("Link on navy · .link-inverse", "", "bg-primary-500", true) %}
+    <p class="text-base text-white">Free Lifetime Repair is included with most Ambler ophthalmic instruments. <a href="/free-lifetime-repair/" class="link-inverse">Read about Free Lifetime Repair</a></p>
+    {% endcall %}
+    {% call sg.example("Breadcrumbs · ui.breadcrumbs()", "34747:15412", "bg-white !p-0 overflow-hidden", true, "<p class=\"text-sm text-body\">Web only: phones show no breadcrumbs and use a back button next to the title instead.</p>") %}
+    {{ ui.breadcrumbs([{ label: "Browse by Specialty", href: "/browse-by-specialty/" }, { label: "Ophthalmology", href: "/browse-by-specialty/ophthalmology/" }, { label: "Forceps" }]) }}
+    {% endcall %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Inputs #}
+    {% call sg.section("inputs", "Inputs", "14714:56948", "“Large input”: 52px, white, 1px secondary-200 border, 20px sides, Medium 18/28 ink text and placeholder (the button weight), label 16/24 ink 8px above. Hover grayscale-400 border, focus primary-500.") %}
+    {% call sg.example("Text field · ui.field()", "14714:56950") %}
+    <div class="grid max-w-[640px] gap-5 sm:grid-cols-2">
+      {{ ui.field("First Name", "firstname", "text", true, "given-name") }}
+      {{ ui.field("Last Name", "lastname", "text", true, "family-name") }}
+    </div>
+    {% endcall %}
+    {% call sg.example("Input states", "14714:56950", "bg-white", false, "<p class=\"text-sm text-body\">Hover and focus come with " + sg.tok(".input") + ". Error: add " + sg.tok('aria-invalid="true"') + " and put the message under the field (" + sg.tok("mt-1 text-xs text-error") + ", linked with " + sg.tok("aria-describedby") + "). Success: add " + sg.tok(".input-success") + ". Disabled: add the " + sg.tok("disabled") + " attribute.</p>") %}
+    <div class="grid max-w-[880px] gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <label class="block"><span class="label">Normal</span><input class="input" placeholder="Enter discount code"></label>
+      <label class="block"><span class="label">Hover · grayscale-400</span><input class="input !border-grayscale-400" placeholder="Enter discount code"></label>
+      <label class="block"><span class="label">Focus · primary-500</span><input class="input !border-primary-500" value="Castroviejo"></label>
+      <label class="block"><span class="label">Disabled · grayscale-300</span><input class="input" disabled placeholder="Enter discount code"></label>
+      <label class="block"><span class="label">Error · error</span><input class="input" aria-invalid="true" aria-describedby="sg-sku-error" value="12345"><span id="sg-sku-error" class="mt-1 block text-xs text-error">SKU not found. Verify the number or check the catalog.</span></label>
+      <label class="block"><span class="label">Success · success</span><input class="input input-success" value="2100E"></label>
+    </div>
+    {% endcall %}
+    {% call sg.example("Input with icon", "", "bg-white", true) %}
+    <label class="relative block max-w-[320px]">
+      <span class="sr-only">Search within Forceps</span>
+      <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-primary-500">{% icon "search" %}</span>
+      <input type="search" placeholder="Search within Forceps" class="input pl-[60px]">
+    </label>
+    {% endcall %}
+    {% call sg.example("Select · co.select()", "", "bg-white", true) %}
+    <div class="max-w-[320px]">{{ co.select("sg-month", "", checkout.months, "Month", "Expiry month") }}</div>
+    {% endcall %}
+    {% call sg.example("Password · acc.passwordField()", "", "bg-white", true) %}
+    <div class="max-w-[320px]">{{ acc.passwordField("Password", "sg-password", "", true) }}</div>
+    {% endcall %}
+    {% call sg.example("Text area", "", "bg-white", true) %}
+    <label class="block max-w-[640px]"><span class="label">Message</span><textarea rows="4" placeholder="Describe the problem" class="input h-auto min-h-[120px] resize-y py-3"></textarea></label>
+    {% endcall %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Checkbox & radio #}
+    {% call sg.section("selection", "Checkbox & radio", "14714:56988", "20px boxes with a 4px radius and a secondary-200 border; checked is primary-500 with a white check. The label goes 12px to the right, Regular 16/24 in body colour, ink when checked.") %}
+    {% call sg.example("Checkbox · acc.checkbox()", "14714:56989") %}
+    <div class="flex flex-col gap-4">
+      {{ acc.checkbox("Save as my default shipping address") }}
+      {{ acc.checkbox("Save in address book", 'checked') }}
+    </div>
+    {% endcall %}
+    {% call sg.example("Checkbox states", "", "bg-white", false, sg.diff("disabled checkboxes aren’t used.")) %}
+    <div class="flex flex-wrap gap-x-10 gap-y-4 text-base">
+      <span class="flex items-center gap-3 text-body"><span class="h-5 w-5 rounded border border-secondary-200 bg-white"></span>Default</span>
+      <span class="flex items-center gap-3 text-ink"><span class="h-5 w-5 rounded border border-grayscale-400 bg-white"></span>Hover</span>
+      <span class="flex items-center gap-3 text-ink"><span class="relative h-5 w-5 rounded border border-primary-500 bg-primary-500">{% icon "check-small", "absolute inset-0 h-5 w-5 text-white" %}</span>Checked</span>
+    </div>
+    {% endcall %}
+    {% call sg.example("Radio · co.radioClass()", "", "bg-white", true, "<p class=\"text-sm text-body\">Not in the styleguide; drawn in the checkout (shipping and payment methods): a 7px primary-500 ring around a white dot. Option labels are Medium 16/24, body colour, ink when selected.</p>") %}
+    <div class="flex flex-col gap-4">
+      <label class="flex cursor-pointer items-center gap-3 text-base font-medium text-ink"><input type="radio" name="sg-ship" checked class="{{ co.radioClass() }}">Ground</label>
+      <label class="flex cursor-pointer items-center gap-3 text-base font-medium text-body"><input type="radio" name="sg-ship" class="{{ co.radioClass() }}">2 Day</label>
+    </div>
+    {% endcall %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Elements #}
+    {% call sg.section("elements", "Elements", "14714:56986") %}
+    <div class="grid gap-8 md:grid-cols-2 md:gap-10">
+      {% call sg.example("Count label", "34747:15380") %}
+      <span class="rounded border border-secondary-200 bg-white px-1 py-0.5 text-sm font-bold text-ink">145</span>
+      {% endcall %}
+
+      {% call sg.example("Status · acc.statusBadge()", "34747:15388") %}
+      <div class="flex flex-wrap gap-3">{% for s in sgd.statuses %}{{ acc.statusBadge(s) }}{% endfor %}</div>
+      {% endcall %}
+
+      {% call sg.example("Quantity · ui.qtyStepper()", "34747:15433") %}
+      <div x-data="{ qty: 1, qtyLg: 1 }" class="flex flex-wrap items-start gap-x-10 gap-y-6">
+        <div>{{ ui.qtyStepper("qty", "v => qty = v") }}{{ sg.caption("Default · 44px") }}</div>
+        <div>{{ ui.qtyStepper("qtyLg", "v => qtyLg = v", "Quantity", 52) }}{{ sg.caption("Large · 52px") }}</div>
+      </div>
+      {% endcall %}
+
+      {% call sg.example("Price", "34747:15461") %}
+      <div class="flex flex-col gap-4">
+        <span class="text-lg font-bold tracking-title text-ink">$22.00</span>
+        <span class="flex flex-wrap items-baseline gap-x-2"><span class="text-lg font-bold tracking-title text-sale">$22.00</span><span class="text-sm text-body">was <s>$29.99</s> <b class="text-sale">-15%</b></span></span>
+      </div>
+      {% endcall %}
+
+      {% call sg.example("Trust badge", "34747:15477") %}
+      {% set t = plp.trust[1] %}
+      <div class="flex min-w-0 items-center gap-4">
+        <span class="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">{% icon t.icon %}</span>
+        <span class="min-w-0">
+          <span class="block text-lg font-medium text-ink">{{ t.title }}</span>
+          <span class="block text-base text-body">{{ t.text }}</span>
+        </span>
+      </div>
+      {% endcall %}
+
+      <div class="min-w-0">
+        {{ sg.label("Tooltip", "14714:57021") }}
+        <div class="mt-2">{{ sg.gap("no page uses a tooltip. Figma: overlay #0c2a4b at 60%, white Regular 14/20, 16px sides, 32px tall, 4px radius, an 8×4 arrow centred above or below.") }}</div>
+        <div class="mt-4 rounded border border-outline bg-white p-5 md:p-8">
+          <span class="relative inline-flex h-8 items-center rounded bg-secondary-700/60 px-4 text-sm text-white">We’ll send your order confirmation here.<span class="absolute left-1/2 top-full -translate-x-1/2 border-x-4 border-t-4 border-x-transparent border-t-secondary-700/60"></span></span>
+        </div>
+      </div>
+    </div>
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Alerts #}
+    {% call sg.section("alerts", "Alerts & toasts", "34739:92113", "Alerts sit in the page flow above the form they belong to; toasts float bottom right (full width on phones) for saved changes (“You saved the address.”).") %}
+    {% call sg.example("Alert · acc.alert(message, type, close)", "34739:92115", "bg-white", true, "<p class=\"text-sm text-body\">56px with 24px sides, the state icon in the state colour, Regular 16/24 text and a close button. The type picks the colours and icon. Full width on phones too.</p>") %}
+    <div class="flex flex-col gap-3">
+      {{ acc.alert("You saved the account information.", "success") }}
+      {{ acc.alert("2 of 3 SKUs were added to your cart. The 1 below needs your attention.", "info") }}
+      {{ acc.alert("To change e-mail address please enter your password!") }}
+      {{ acc.alert("The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.", "error") }}
+    </div>
+    {% endcall %}
+    {% call sg.example("Toast · window.toast({ message })", "", "bg-secondary-100", true, "<p class=\"text-sm text-body\">Not in the styleguide; the prototype’s notice for actions (partials/toaster.njk). Ink fill, white 16/24 text, shadow-300.</p>") %}
+    <div class="flex max-w-96 items-start gap-3 rounded bg-ink px-4 py-3 text-base text-white shadow-300">
+      <p class="flex-1 pt-0.5">You saved the address.</p>
+      <button type="button" aria-label="Dismiss" class="-mr-1 rounded p-1 hover:bg-white/10">{% icon "close-x", "h-5 w-5" %}</button>
+    </div>
+    {% endcall %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Empty states #}
+    {% call sg.section("empty", "Empty states", "", "When a list has nothing in it: white, outline border, centred, a 160px illustration, an H2 (H4 on phones), a line of body text and the way forward. Every page that has one shows it with " + sg.tok("?empty") + " in its address; the cards below open each one in place.") %}
+    {% call sg.example("Empty state · acc.emptyState(image, title, text, href, label)", "32215:84205") %}
+    {{ acc.emptyState(account.illustrations.emptyBox, "You haven't ordered yet", "It looks like you haven't placed any orders. Once you make a purchase, your orders will appear here.", "/", "Start Shopping") }}
+    {% endcall %}
+    {{ sg.label("In place") }}
+    <ul class="grid gap-4 sm:grid-cols-3">
+      {% for e in [
+        { page: "My Orders", href: "/sales/order/history/?empty", image: account.illustrations.emptyBox, figma: "illustration_empty-box" },
+        { page: "Address Book", href: "/customer/address/?empty", image: account.illustrations.noAddresses, figma: "No Addresses" },
+        { page: "Meeting Schedule · Upcoming Meetings", href: "/meeting-schedule/?empty", image: account.illustrations.emptyClock, figma: "illustration_empty-clock" }
+      ] %}
+      <li class="min-w-0"><a href="{{ e.href }}" class="card-hover flex h-full flex-col items-center gap-3 rounded border border-outline bg-white p-6 text-center">
+        <img src="{{ e.image }}" alt="" width="160" height="160" class="h-24 w-24">
+        <span class="text-base font-medium text-primary-500">{{ e.page }}</span>
+        <code class="text-xs text-body">{{ e.href }}</code>
+        <span class="text-xs text-body">{{ e.figma }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Cards #}
+    {% call sg.section("cards", "Cards", "14714:57150", "Clickable cards lift on hover with " + sg.tok(".card-hover") + " (shadow-200, 300ms). Resize the window below 768px to see the phone layouts.") %}
+    {% set popular = catalog.products | find("slug", "bishop-harmon-irrigating-cannula-set-1044e") %}
+    {% set sale = catalog.products | find("slug", "westcott-tenotomy-scissors") %}
+    {% call sg.example("Product card · ui.productCard(product)", "14714:57152") %}
+    <ul class="grid gap-2 sm:grid-cols-2 md:gap-6 xl:grid-cols-3">
+      <li class="min-w-0">{{ ui.productCard(popular) }}</li>
+      <li class="min-w-0">{{ ui.productCard(sale) }}</li>
+    </ul>
+    {% endcall %}
+    {% set firstCategoryPage = plp.categoryPages | first %}
+    {% set cardSample = firstCategoryPage.cards | first %}
+    {% call sg.example("Category card · plp_ui.categoryCard(card)", "34748:90161", "bg-white", true, "<p class=\"text-sm text-body\">Browse by Type and category pages: title and product count. Hover turns the strip navy and shows the description over the photo.</p>") %}
+    <ul class="grid gap-2 sm:grid-cols-2 md:gap-6 xl:grid-cols-3">
+      <li class="min-w-0">{{ plp_ui.categoryCard(cardSample) }}</li>
+    </ul>
+    {% endcall %}
+    {% set mediumSample = contentPages.home.repairCards | first %}
+    {% call sg.example("Category card, medium · c.imageCard(card, \"medium\")", "34748:90182", "bg-white", true, "<p class=\"text-sm text-body\">Landing page and mega menu: title with an arrow, no count. Hover turns the strip navy with white text.</p>") %}
+    <ul class="grid grid-cols-2 gap-2 md:gap-6 xl:grid-cols-4">
+      <li class="flex min-w-0 [&>*]:flex-1">{{ c.imageCard(mediumSample, "medium") }}</li>
+    </ul>
+    {% endcall %}
+    {% set firstSpecialty = plp.specialtyPages | first %}
+    {% set menuSample = firstSpecialty.categories | first %}
+    {% call sg.example("Category card with menu · plp_ui.navCard(card)", "34757:76354", "bg-white", true, "<p class=\"text-sm text-body\">Specialty pages (Shop By Categories): title with an arrow, photo, and a “Select a Category” menu listing the category’s instrument types.</p>") %}
+    <ul class="grid gap-2 sm:grid-cols-2 md:gap-6 xl:grid-cols-3">
+      <li class="min-w-0">{{ plp_ui.navCard(menuSample) }}</li>
+    </ul>
+    {% endcall %}
+    {% call sg.example("Brand card · plp_ui.logoTile(brand)", "14714:57267") %}
+    <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:gap-5 xl:grid-cols-4">
+      {% for b in plp.topLines | batch(4) | first %}<li class="min-w-0">{{ plp_ui.logoTile(b) }}</li>{% endfor %}
+    </ul>
+    {% endcall %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Filters #}
+    {% call sg.section("filters", "Filters", "34739:92243", "The filter panel and the phone filter screen are part of the product listing (" + sg.tok("plp_ui.listing()") + ", Alpine " + sg.tok("plpListing") + ") and need its data, so they are shown on the listing pages.") %}
+    <div class="flex flex-wrap gap-3">
+      <a href="/browse-by-type/forceps/" class="btn-primary pr-[30px]">Try the Filters on Forceps{% icon "arrow-narrow-right" %}</a>
+    </div>
+    {% call sg.example("Applied filter chip", "", "bg-white", true) %}
+    <ul class="flex flex-wrap gap-2">
+      <li class="flex h-9 items-center gap-2 whitespace-nowrap rounded bg-[#eff7fd] py-1.5 pl-4 pr-3 text-base text-heading"><span><span class="font-medium">Type:</span> Tying</span><button type="button" aria-label="Remove filter Type Tying" class="flex h-6 w-6 items-center justify-center text-heading hover:text-accent">{% icon "close-x", "h-4 w-4" %}</button></li>
+      <li class="flex h-9 items-center gap-2 whitespace-nowrap rounded bg-[#eff7fd] py-1.5 pl-4 pr-3 text-base text-heading"><span><span class="font-medium">Shaft Pattern:</span> Curved</span><button type="button" aria-label="Remove filter Shaft Pattern Curved" class="flex h-6 w-6 items-center justify-center text-heading hover:text-accent">{% icon "close-x", "h-4 w-4" %}</button></li>
+    </ul>
+    {% endcall %}
+    {% call sg.example("Filter option", "", "bg-secondary-100", true) %}
+    <div class="flex flex-col">
+      <label class="flex cursor-pointer items-center gap-2 py-1">
+        <input type="checkbox" class="peer sr-only">
+        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-secondary-200 bg-white text-white peer-checked:border-primary-500 peer-checked:bg-primary-500 peer-focus-visible:ring-2 peer-focus-visible:ring-primary-200">{% icon "check-small", "h-5 w-5" %}</span>
+        <span class="ml-1 text-base text-body peer-checked:text-ink">Round</span>
+        <span class="rounded border border-secondary-200 bg-white px-1 py-0.5 text-sm font-bold text-ink">86</span>
+      </label>
+      <label class="flex cursor-pointer items-center gap-2 py-1">
+        <input type="checkbox" checked class="peer sr-only">
+        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-secondary-200 bg-white text-white peer-checked:border-primary-500 peer-checked:bg-primary-500 peer-focus-visible:ring-2 peer-focus-visible:ring-primary-200">{% icon "check-small", "h-5 w-5" %}</span>
+        <span class="ml-1 text-base text-body peer-checked:text-ink">Curved</span>
+        <span class="rounded border border-secondary-200 bg-white px-1 py-0.5 text-sm font-bold text-ink">20</span>
+      </label>
+    </div>
+    {% endcall %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Search #}
+    {% call sg.section("search", "Search", "21596:82171", "The header search: a white pill on the navy bar with the orange search button; on phones a 52px white row under the header. Typing opens the suggestions panel (partials/search.njk).") %}
+    {% call sg.example("Search field (web)", "14714:56950", "bg-primary-500", true) %}
+    <form role="search" action="/search/" class="flex h-[60px] w-full max-w-[640px]">
+      <label class="relative flex min-w-0 flex-1 items-center">
+        <span class="sr-only">Search the catalog</span>
+        <input name="q" autocomplete="off" placeholder="Cross-Reference Catalog # or Search by Description" class="h-full w-full rounded-l-[30px] border border-white bg-white pl-6 pr-12 text-lg font-medium text-ink outline-none placeholder:font-medium placeholder:text-body focus:border-accent">
+      </label>
+      <button type="submit" aria-label="Search" class="flex w-[68px] items-center justify-center rounded-r-[30px] bg-accent text-white hover:bg-accent-dark">{% icon "search" %}</button>
+    </form>
+    {% endcall %}
+    {% call sg.example("Search term chips", "21596:82171", "bg-white", true, "<p class=\"text-sm text-body\">Hover fills the chip primary-500, pressed primary-900, with white text.</p>") %}
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="rounded border border-secondary-200 px-5 py-3 text-base text-ink hover:border-primary-500 hover:bg-primary-500 hover:text-white active:border-primary-900 active:bg-primary-900">Ophthalmology</button>
+      <button type="button" class="flex items-center gap-2 rounded border border-secondary-200 px-5 py-3 text-base text-body hover:border-primary-500 hover:bg-primary-500 hover:text-white active:border-primary-900 active:bg-primary-900"><span>Forceps</span><span class="rounded border border-secondary-200 bg-white px-1 py-0.5 text-sm font-bold text-ink">146</span></button>
+    </div>
+    {% endcall %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Header & footer #}
+    {% call sg.section("header-footer", "Header & footer", "14714:57065", "Both are on this page: " + sg.tok("partials/header.njk") + " (sticky, shadow-100) and " + sg.tok("partials/footer.njk") + ". Resize the window to see the phone versions.") %}
+    {% call sg.example("Header nav link", "14714:57072", "bg-white", true, "<p class=\"text-sm text-body\">Not underlined; orange on hover and while its menu is open (the chevron flips up).</p>") %}
+    <div class="flex flex-wrap items-start gap-x-12 gap-y-6">
+      <div><button type="button" class="flex items-center gap-1 text-lg font-medium text-primary-500 hover:text-accent">Browse by Specialty{% icon "dropdown" %}</button>{{ sg.caption("Normal · hover orange") }}</div>
+      <div><span class="flex items-center gap-1 text-lg font-medium text-accent">Browse by Specialty{% icon "dropdown-up" %}</span>{{ sg.caption("Active (menu open)") }}</div>
+    </div>
+    {% endcall %}
+    {% call sg.example("Mega menu · specialty rail", "14714:57112", "bg-menu", false, "<p class=\"text-sm text-body\">Hovering a specialty opens its columns, so hover and active look the same: orange with a chevron.</p>") %}
+    <div class="flex flex-wrap items-start gap-x-12 gap-y-6">
+      <div><span class="flex items-center gap-1 text-lg font-medium text-primary-500">Ophthalmology</span>{{ sg.caption("Normal") }}</div>
+      <div><span class="flex items-center gap-1 text-lg font-medium text-accent">Ophthalmology{% icon "chevron-right" %}</span>{{ sg.caption("Hover / active (open)") }}</div>
+    </div>
+    {% endcall %}
+    {% call sg.example("Mega menu · category column", "34743:15466", "bg-white", true) %}
+    <div class="flex flex-wrap items-start gap-x-12 gap-y-6">
+      <div><a href="/browse-by-specialty/ophthalmology/instruments/" class="flex items-center gap-1 whitespace-nowrap text-lg font-extrabold text-primary-500 hover:underline">Instruments{% icon "arrow-narrow-right" %}</a>{{ sg.caption("Column heading · hover underlined") }}</div>
+      <div><a href="/browse-by-specialty/ophthalmology/instruments/forceps/" class="whitespace-nowrap text-lg text-primary-500 hover:underline">Forceps</a>{{ sg.caption("Sub-category link · hover underlined") }}</div>
+    </div>
+    {% endcall %}
+    {% call sg.example("Footer links", "14714:57128", "bg-white", true) %}
+    <div class="flex flex-wrap items-start gap-x-12 gap-y-6">
+      <div><a href="/about-ambler-surgical/" class="text-lg text-ink hover:text-primary-500 hover:underline">About Ambler Surgical</a>{{ sg.caption("Normal ink · hover navy underlined") }}</div>
+    </div>
+    {% endcall %}
+    {% call sg.example("Footer bottom bar links", "34742:22455", "bg-primary-500", true) %}
+    <p class="flex items-center gap-2 text-base text-white">
+      <a href="#" data-proto class="hover:underline">Privacy Policy</a>
+      <span class="h-3 w-px bg-secondary-200" aria-hidden="true"></span>
+      <a href="#" data-proto class="hover:underline">Manage Cookies</a>
+    </p>
+    {% endcall %}
+    {% endcall %}
+
+    {# ---------------------------------------------------------------- Icons #}
+    {% call sg.section("icons", "Icons", "14714:56873", "Outline icons drawn in currentColor, so they take the text colour. Every icon is 28px: " + sg.tok('{% icon "name" %}') + " renders " + sg.tok("h-7 w-7") + " by default (the Venta template used 24px). Smaller only inside 20px checkboxes and 16px chip close buttons. Hover an icon to download its SVG; the paths are in src/_data/icons.js.") %}
+    <ul class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
+      {% for name, i in icons %}
+      {% set svgFile = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="' + i.viewBox + '" fill="none">' + i.body + '</svg>' %}
+      <li class="min-w-0">
+        <a href="data:image/svg+xml;charset=utf-8,{{ svgFile | urlencode }}" download="{{ name }}.svg" title="Download {{ name }}.svg"
+           class="group relative flex h-full flex-col items-center gap-2 rounded border border-outline bg-white px-2 py-4 text-primary-500 transition-colors hover:border-primary-500 focus-visible:border-primary-500">
+          {% icon name %}
+          <code class="w-full truncate text-center font-mono text-[11px] text-body">{{ name }}</code>
+          <span aria-hidden="true" class="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded bg-primary-500 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{% icon "download", "h-5 w-5" %}</span>
+          <span class="sr-only">Download {{ name }}.svg</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endcall %}
+
+  </div>
+</div>

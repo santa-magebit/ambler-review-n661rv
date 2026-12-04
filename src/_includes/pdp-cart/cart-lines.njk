@@ -1,21 +1,61 @@
 {#
-  Cart lines (14714:103261): 60px #f1f5f8 header row, then one 148px row per item with
-  alternating white / #f1f5f8 backgrounds. Columns Item 424, Price 240, Qty 132,
-  Subtotal 100, Actions 132 with 40px gaps. Lines come from $store.cart (x-for).
-  Phones (14714:103652): white lines split by 1px #dde7ee rules, 108px image, then name, Bold 18/28
-  price and a 44px stepper + heart + pencil row; the bin sits top right, no subtotal (cells are
-  display: contents and placed on a 124 / 1fr / 44 grid).
+  Cart lines. From md: the "Order Items" table Tony picked (2026-11-24) with the brief's changes (product image,
+  block rows, the − qty + stepper): a bordered box (secondary-200, 4px corners), a #f5f8fa header row of Bold 14/20
+  navy labels, centred over their columns, and rows split by 1px outline rules, cells by outline lines: Product (the
+  photo filling its 140px cell, 120px tall, no frame or padding: the user, 2026-11-24), Description ("ITEM#: sku" in Bold navy as on the product cards and page, the product name in Medium navy and its description in body grey under it, the variant last; all 16/24 with no gaps: the user, 2026-11-24), Unit Price, Qty (the 44px
+  stepper; after the price as the line reads price × qty = total), Ext. Price (both the styleguide Price, Bold 18/28 ink), then Remove, the bin (no Edit or wish list: Tony, 2026-11-24; remove at the end as in Venta). Lines come from $store.cart
+  (x-for).
+  Phones (14714:103652): white lines split by 1px #dde7ee rules, 108px image, then name, Bold 18/28 price and a 44px
+  stepper (no Edit pencil or wish list heart); the bin sits top right, no subtotal (cells are display: contents and placed on a
+  124 / 1fr / 44 grid).
 #}
 {% import "macros/ui.njk" as ui with context %}
-{% set cols = "md:grid md:grid-cols-[minmax(0,424fr)_minmax(0,240fr)_132px_minmax(0,100fr)_132px] md:gap-x-6 2xl:gap-x-10" %}
-<div role="table" aria-label="Items in your cart" class="flex flex-col border-t border-outline md:border-t-0" data-figma="14714:103261">
-  <div role="row" class="hidden h-[60px] items-center rounded bg-secondary-100 pl-6 pr-3 text-sm text-heading {{ cols }}" data-figma="14714:103262">
-    <span role="columnheader">Item</span>
-    <span role="columnheader">Price</span>
-    <span role="columnheader">Qty</span>
-    <span role="columnheader">Subtotal</span>
-    <span role="columnheader" class="pl-2.5">Actions</span>
-  </div>
+{% set th = "border-l border-outline px-4 py-3 text-center text-sm font-bold text-heading first:border-l-0" %}
+{# Both prices in the styleguide Price (34747:15461): Bold 18/28 ink, -2% tracking. #}
+{% set price = "text-lg font-bold tracking-title text-ink" %}
+{% set td = "border-l border-t border-outline px-4 py-3 text-center first:border-l-0" %}
+<div class="hidden overflow-hidden rounded border border-secondary-200 md:block" data-figma="14714:103261">
+  <table class="w-full table-fixed border-collapse text-base text-primary-500" aria-label="Items in your cart">
+    <colgroup><col class="w-[140px]"><col><col class="w-[112px] lg:w-[136px]"><col class="w-[164px]"><col class="w-[112px] lg:w-[136px]"><col class="w-[84px]"></colgroup>
+    <thead class="bg-menu">
+      <tr>
+        <th scope="col" class="{{ th }}">Product</th>
+        <th scope="col" class="{{ th }} !text-left">Description</th>
+        <th scope="col" class="{{ th }}">Unit Price</th>
+        <th scope="col" class="{{ th }}">Qty</th>
+        <th scope="col" class="{{ th }}">Ext. Price</th>
+        <th scope="col" class="{{ th }} !px-2">Remove</th>
+      </tr>
+    </thead>
+    <tbody>
+      <template x-for="item in $store.cart.items" :key="item.slug">
+        <tr class="bg-white">
+          <td class="{{ td }} !p-0">
+            <a :href="url(item.product.url)" tabindex="-1" aria-hidden="true" class="block"><img :src="url(item.product.image)" alt="" class="h-[120px] w-full object-contain"></a>
+          </td>
+          <th scope="row" class="{{ td }} !text-left font-normal">
+            <a :href="url(item.product.url)" class="group flex flex-col text-base">
+              <span x-show="item.product.sku" class="font-bold text-primary-500">ITEM#: <span x-text="item.product.sku"></span></span>
+              <span class="font-medium text-primary-500 group-hover:underline" x-text="item.product.name"></span>
+              <span class="text-body" x-text="item.product.description"></span>
+              <span x-show="item.product.variant" class="text-body" x-text="item.product.variant"></span>
+            </a>
+          </th>
+          <td class="{{ td }} {{ price }}" x-text="money(item.product.price)"></td>
+          <td class="{{ td }}"><div class="inline-flex align-middle">{{ ui.qtyStepper("item.qty", "v => $store.cart.setQty(item.slug, v)", "Quantity") }}</div></td>
+          <td class="{{ td }} {{ price }}" x-text="money(item.product.price * item.qty)"></td>
+          <td class="{{ td }} px-2">
+            <div class="flex items-center justify-center text-primary-500">
+              <button type="button" @click="$store.cart.remove(item.slug)" :aria-label="'Remove ' + item.product.name" class="flex h-11 w-11 items-center justify-center hover:text-error">{% icon "trash" %}</button>
+            </div>
+          </td>
+        </tr>
+      </template>
+    </tbody>
+  </table>
+</div>
+
+<div role="table" aria-label="Items in your cart" class="flex flex-col border-t border-outline md:hidden" data-figma="14714:103652">
   <template x-for="(item, i) in $store.cart.items" :key="item.slug">
     <div role="row" class="grid grid-cols-[124px_minmax(0,1fr)_44px] items-start border-b border-outline bg-white pb-[15px] pt-4 md:items-center md:gap-y-3 md:rounded md:border-b-0 md:py-5 md:pl-6 md:pr-3 {{ cols }}"
          :class="i % 2 ? 'md:bg-secondary-100' : ''" data-figma="14714:103269">
@@ -24,7 +64,8 @@
           <img :src="url(item.product.image)" alt="" class="h-[108px] w-[108px] rounded border border-outline bg-white object-contain">
         </a>
         <div class="col-start-2 row-start-1 flex min-w-0 flex-col gap-1">
-          <a :href="url(item.product.url)" class="text-base text-body hover:text-primary-500 hover:underline" x-text="lineText(item.product)"></a>
+          <span x-show="item.product.sku" class="text-base font-bold text-primary-500">ITEM#: <span x-text="item.product.sku"></span></span>
+          <a :href="url(item.product.url)" class="text-base text-body hover:text-primary-500 hover:underline" x-text="item.product.name + (item.product.variant ? '' : ', ' + item.product.description)"></a>
           <span x-show="item.product.variant" class="text-xs text-body" x-text="item.product.variant"></span>
         </div>
       </div>
@@ -32,9 +73,7 @@
       <div role="cell" class="col-start-2 row-start-3 mt-2 md:col-start-auto md:row-start-auto md:mt-0">{{ ui.qtyStepper("item.qty", "v => $store.cart.setQty(item.slug, v)", "Quantity") }}</div>
       <div role="cell" class="hidden text-base font-bold text-ink md:block"><span class="font-normal text-body md:sr-only">Subtotal </span><span x-text="money(item.product.price * item.qty)"></span></div>
       <div role="cell" class="contents text-primary-500 md:flex" data-figma="14714:103276">
-        <button type="button" data-proto :aria-label="'Move ' + item.product.name + ' to wish list'" class="col-start-2 row-start-3 mt-2 flex h-11 w-11 items-center justify-center justify-self-end hover:text-ink md:mt-0">{% icon "heart", "h-6 w-6" %}</button>
-        <a :href="url(item.product.url)" :aria-label="'Edit ' + item.product.name" class="col-start-3 row-start-3 mt-2 flex h-11 w-11 items-center justify-center hover:text-ink md:mt-0">{% icon "pencil", "h-6 w-6" %}</a>
-        <button type="button" @click="$store.cart.remove(item.slug)" :aria-label="'Remove ' + item.product.name" class="col-start-3 row-start-1 flex h-11 w-11 items-center justify-center hover:text-error">{% icon "trash", "h-6 w-6" %}</button>
+        <button type="button" @click="$store.cart.remove(item.slug)" :aria-label="'Remove ' + item.product.name" class="col-start-3 row-start-1 flex h-11 w-11 items-center justify-center hover:text-error">{% icon "trash" %}</button>
       </div>
     </div>
   </template>

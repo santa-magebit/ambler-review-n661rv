@@ -25,9 +25,9 @@
       {# Mobile slider controls (34224:49918): 44px #eff7fd back + zoom buttons 20px in, dots, count. #}
       {% set backHref = typeHref or "/browse-by-specialty/ophthalmology/" %}
       <a href="{{ backHref }}" aria-label="Back to {{ product.typeName }}"
-         class="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded bg-[#eff7fd] text-primary-500 md:hidden">{% icon "chevron-left", "h-6 w-6" %}</a>
+         class="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded bg-[#eff7fd] text-primary-500 md:hidden">{% icon "chevron-left" %}</a>
       <button type="button" @click="open()" aria-label="Zoom image"
-              class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded bg-[#eff7fd] text-primary-500 md:hidden">{% icon "zoom-in", "h-6 w-6" %}</button>
+              class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded bg-[#eff7fd] text-primary-500 md:hidden">{% icon "zoom-in" %}</button>
       {% if gallery.length > 1 %}
       <div class="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 md:hidden">
         {% for img in gallery %}
@@ -92,7 +92,7 @@
 
       <button type="button" @click="close()" aria-label="Close enlarged images" data-figma="21171:386872"
               class="absolute right-0 top-0 flex h-14 w-14 items-center justify-center border-b border-l border-outline bg-white text-primary-500 hover:bg-secondary-100 md:h-[104px] md:w-[104px]">
-        {% icon "close-x", "h-6 w-6" %}
+        {% icon "close-x" %}
       </button>
     </div>
   </template>

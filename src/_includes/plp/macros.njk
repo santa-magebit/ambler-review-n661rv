@@ -130,7 +130,7 @@
 <div class="card-hover group/card relative flex h-[200px] min-w-0 flex-col rounded border border-primary-500 bg-white md:aspect-square md:h-auto" data-figma="34777:59000" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
   <a href="{{ c.href }}" class="group flex h-11 shrink-0 items-center gap-3 rounded-t bg-[#f5f8fa] px-3 hover:bg-primary-500 md:h-14 md:px-5">
     <span class="truncate text-h4 font-medium tracking-title text-primary-500 group-hover:text-white md:text-h3">{{ c.title }}</span>
-    {% icon "arrow-narrow-right", "h-6 w-6 text-primary-500 group-hover:text-white" %}
+    {% icon "arrow-narrow-right", "h-7 w-7 text-primary-500 group-hover:text-white" %}
   </a>
   <a href="{{ c.href }}" tabindex="-1" aria-hidden="true" class="block min-h-0 flex-1 overflow-hidden">
     {# Phones: the wide 350x116 photo shows the middle of the picture, turned by c.mobileTransform instead (34777:58812). #}
@@ -139,13 +139,13 @@
   {% if c.menu.length %}
   <button type="button" @click="open = !open" :aria-expanded="open" class="flex h-10 shrink-0 items-center justify-between rounded-b bg-white px-3 text-base text-primary-500 hover:bg-secondary-100 md:h-[52px] md:px-5 md:text-lg">
     Select a Category
-    <span x-show="!open">{% icon "dropdown", "h-6 w-6" %}</span><span x-show="open" x-cloak>{% icon "dropdown-up", "h-6 w-6" %}</span>
+    <span x-show="!open">{% icon "dropdown" %}</span><span x-show="open" x-cloak>{% icon "dropdown-up" %}</span>
   </button>
   <ul x-show="open" x-cloak x-transition.opacity class="absolute inset-x-0 top-full z-30 mt-1 max-h-[320px] overflow-y-auto rounded border border-outline bg-white py-2 shadow-[0_8px_24px_0_rgba(13,48,84,0.12)]">
     {% for i in c.menu %}<li><a href="{{ i.href }}" {% if i.proto %}data-proto{% endif %} class="{{ optionClass }}">{{ i.label }}</a></li>{% endfor %}
   </ul>
   {% else %}
-  <a href="{{ c.href }}" class="flex h-10 shrink-0 items-center justify-between rounded-b bg-white px-3 text-base text-primary-500 hover:bg-secondary-100 md:h-[52px] md:px-5 md:text-lg">Select a Category{% icon "dropdown", "h-6 w-6" %}</a>
+  <a href="{{ c.href }}" class="flex h-10 shrink-0 items-center justify-between rounded-b bg-white px-3 text-base text-primary-500 hover:bg-secondary-100 md:h-[52px] md:px-5 md:text-lg">Select a Category{% icon "dropdown" %}</a>
   {% endif %}
 </div>
 {% endmacro %}
@@ -228,7 +228,7 @@
                       class="flex h-8 w-full items-center justify-between gap-2 whitespace-nowrap border-l-[3px] pl-6 pr-5 text-lg font-medium"
                       :class="active === '{{ a.key }}' ? 'border-accent bg-[#f5f7fa] text-accent' : 'border-transparent text-primary-500 hover:text-accent'">
                 <span class="flex items-center gap-2">{{ a.label }}<span x-show="attrCount('{{ a.key }}')" x-cloak x-text="attrCount('{{ a.key }}')" class="rounded border border-secondary-200 bg-white px-1 py-0.5 text-sm font-bold leading-5 text-ink"></span></span>
-                <span x-show="active === '{{ a.key }}'" class="hidden md:block">{% icon "chevron-right", "h-7 w-7" %}</span>
+                <span x-show="active === '{{ a.key }}'" class="hidden md:block">{% icon "chevron-right" %}</span>
               </button>
             </li>
             {% endfor %}
@@ -268,7 +268,7 @@
        class="fixed inset-0 z-50 flex flex-col bg-white md:hidden" role="dialog" aria-modal="true" aria-labelledby="{{ l.id }}-sheet-title" data-figma="34731:36331">
     <div class="flex h-14 shrink-0 items-center justify-between border-b border-outline pl-5">
       <h2 id="{{ l.id }}-sheet-title" class="text-h3 font-medium text-heading">Filters</h2>
-      <button type="button" @click="sheet = false" aria-label="Close filters" class="flex h-14 w-14 items-center justify-center border-l border-outline text-primary-500 hover:text-accent">{% icon "close-x", "h-6 w-6" %}</button>
+      <button type="button" @click="sheet = false" aria-label="Close filters" class="flex h-14 w-14 items-center justify-center border-l border-outline text-primary-500 hover:text-accent">{% icon "close-x" %}</button>
     </div>
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
       <div x-show="applied.length" class="flex flex-col gap-3 border-b border-secondary-200 bg-secondary-100 p-5">
@@ -327,7 +327,7 @@
           <label class="relative block w-full md:w-[320px]">
             <span class="sr-only">Search within {{ l.cfg.title }}</span>
             <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-primary-500">{% icon "search" %}</span>
-            <input type="search" x-model.debounce.150ms="within" @input="page = 1" placeholder="Search within {{ l.cfg.title }}" class="input pl-[60px] font-medium placeholder:font-medium">
+            <input type="search" x-model.debounce.150ms="within" @input="page = 1" placeholder="Search within {{ l.cfg.title }}" class="input pl-[60px]">
           </label>
           {% if l.filters.length %}
           <div class="flex-1 md:hidden">
@@ -506,7 +506,7 @@
            class="card-hover group flex h-full flex-col gap-4 rounded border border-body bg-white pb-5">
           <span class="flex h-14 items-center gap-3 rounded-t bg-secondary-100 px-5 group-hover:bg-primary-500">
             <span class="text-h3 font-medium tracking-title text-primary-500 group-hover:text-white">{{ c.title }}</span>
-            {% icon "arrow-narrow-right", "h-6 w-6 text-primary-500 group-hover:text-white" %}
+            {% icon "arrow-narrow-right", "h-7 w-7 text-primary-500 group-hover:text-white" %}
           </span>
           <span class="px-5 text-lg text-body">{{ c.text }}</span>
         </a>
@@ -516,6 +516,51 @@
     {% if t.outro %}<p class="mt-4 max-w-[756px] text-base text-body md:mt-8 md:text-lg">{{ rich(t.outro) }}</p>{% endif %}
   </div>
 </section>
+{% endmacro %}
+
+{#
+  A to Z list (Browse by Type "All Instrument Types" 34723:18155): "Jump to" letters, a "No … match" line and one
+  section per letter with a 2/3/5-column list. Goes inside x-data="plpTypeIndex", whose search field (q) filters the
+  names. Used by Browse by Type and Cross-Reference System (its company list).
+  Letters (the user, 2026-12-03: no ragged second row, made for phones):
+  - phones and tablets (below lg, the touch header): one row that scrolls sideways edge to edge (the next letter
+    peeks in) and sticks under the site header while the list scrolls, with the letter of the section in view filled
+    navy and glides to the row's start (data-reveal="start"), and a fade at each edge with more letters beyond it:
+    the About sub-nav's aboutSubnav component (content.js), 44px tap targets;
+  - from lg: beside "Jump to:", always one row: the letters share it (28 to 64px wide), so no ragged second row.
+  A clicked letter lands its section below the header (the page's scroll-padding, app.js) and the phone bar (80px).
+  letters: [{ letter, items: [{ name, url? (a link, else plain text), count? }] }]
+  o: { id (letter section ids: "<id>-a"), noun (the no-match line), figma: [nav, list],
+       bg? (the sticky bar's background: the section's own, default white on phones, #f1f5f8 from md like both callers) }
+#}
+{% macro azList(letters, o) %}
+<div class="max-lg:contents lg:mt-6 lg:flex lg:items-center lg:gap-3">
+  <span class="mt-4 block text-base text-body md:mt-6 lg:mt-0 lg:shrink-0">Jump to:</span>
+  <nav x-data="aboutSubnav" data-reveal="start" aria-label="Jump to letter" class="sticky top-[var(--header-h,0px)] z-20 -mx-5 mt-3 border-b border-outline {{ o.bg or 'bg-white md:bg-secondary-100' }} py-2 md:-mx-8 lg:static lg:mx-0 lg:mt-0 lg:min-w-0 lg:flex-1 lg:border-0 lg:bg-transparent lg:py-0"{% if o.figma %} data-figma="{{ o.figma[0] }}"{% endif %}>
+    <div x-ref="tabs" :style="edgeMask" class="flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] md:px-8 lg:gap-1.5 lg:overflow-visible lg:px-0 xl:gap-2 [&::-webkit-scrollbar]:hidden">
+      {% for l in letters %}
+      {% set sid = o.id + "-" + (l.letter | lower) %}
+      <a href="#{{ sid }}" data-section="{{ sid }}" @click="go('{{ sid }}')" x-show="hasMatch('{{ sid }}')" :aria-current="active === '{{ sid }}' ? 'location' : null" :class="active === '{{ sid }}' ? 'max-lg:!border-primary-500 max-lg:!bg-primary-500 max-lg:!text-white' : ''" class="flex h-11 min-w-[44px] shrink-0 items-center justify-center rounded border border-secondary-200 bg-white px-3 text-base text-ink hover:border-primary-500 hover:text-primary-500 lg:h-12 lg:min-w-[28px] lg:max-w-[64px] lg:flex-1 lg:shrink lg:px-0">{{ l.letter }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+</div>
+<p x-show="needle && !count" x-cloak class="mt-8 text-lg text-heading">No {{ o.noun }} match &ldquo;<span x-text="q.trim()"></span>&rdquo;</p>
+<div class="mt-8 flex flex-col gap-8 md:mt-10 md:gap-10"{% if o.figma %} data-figma="{{ o.figma[1] }}"{% endif %}>
+  {% for l in letters %}
+  <section id="{{ o.id }}-{{ l.letter | lower }}" x-show="hasMatch('{{ o.id }}-{{ l.letter | lower }}')" class="scroll-mt-20 lg:scroll-mt-4" aria-labelledby="{{ o.id }}-{{ l.letter | lower }}-h">
+    <div class="flex items-center gap-4 md:gap-6">
+      <h3 id="{{ o.id }}-{{ l.letter | lower }}-h" class="text-h3 font-medium text-heading md:text-h2 md:font-bold">{{ l.letter }}</h3>
+      <span class="h-px flex-1 bg-card"></span>
+    </div>
+    <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-2 md:mt-10 md:grid-cols-3 md:gap-x-6 md:gap-y-4 lg:grid-cols-5">
+      {% for t in l.items %}
+      <li class="min-w-0 text-base{{ '' if t.url else ' text-body' }}" data-name="{{ t.name }}" x-show="match($el.dataset.name)">{% if t.url %}<a href="{{ t.url }}" class="font-medium text-primary-500 hover:underline md:font-normal">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}{% if t.count %}<span class="text-body">&nbsp; ({{ t.count }})</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
 {% endmacro %}
 
 {#
@@ -540,9 +585,10 @@
 {#
   Product line tile (styleguide "Brands cards" 14714:57265): 80px, #3a526d border, logo or name.
   compact: 61px tall with logos at 72% on phones ("Shop by Product Lines" 34777:58812).
+  b.proto: the line has no page in the prototype (data-proto: the "not part of the prototype" toast).
 #}
 {% macro logoTile(b, compact=false) %}
-<a href="{{ b.url }}" class="card-hover flex {{ 'h-[61px] md:h-20' if compact else 'h-20' }} items-center justify-center rounded border border-card bg-white px-3 text-center hover:border-primary-500">
+<a href="{{ b.url }}" {% if b.proto %}data-proto {% endif %}class="card-hover flex {{ 'h-[61px] md:h-20' if compact else 'h-20' }} items-center justify-center rounded border border-card bg-white px-3 text-center hover:border-primary-500">
   {% if b.logo and compact %}
   <img src="{{ b.logo }}" alt="{{ b.name }}" loading="lazy" class="max-h-[34px] w-[calc(var(--w)*0.72)] max-w-full object-contain md:max-h-12 md:w-[var(--w)]" style="--w: {{ plp.logoWidths[b.slug] or 160 }}px">
   {% elif b.logo %}
@@ -558,31 +604,28 @@
   items: [{ q, a? }]; all questions start closed. Questions without a drawn answer are prototype gaps.
   layout: "wide" (971 + 525, gap 40) or "narrow" (886 + 590, gap 60).
   Phones (34777:58812): the "Can't find your answer?" box is a full-width navy band closing the section.
-  pt: top padding classes (phone and md:).
-  border: the outline-colour lines along the band's edges, like the content pages' FAQ band: bottom, and top after
-  a white section ("border-y"); none on top after a navy band or where the band continues a tinted section above
-  it (Browse by Type SEO text, from md).
+  pt: top padding classes (phone and md:). No outline lines along the band's edges (the user, 2026-11-24).
 #}
-{% macro faq(items, figma, layout="wide", tint="#f5f8fa", pt="pt-8 md:pt-10", border="border-y") %}
-<section class="border-outline {{ border }}" style="background-color: {{ tint }}" data-figma="{{ figma }}">
+{% macro faq(items, figma, layout="wide", tint="#f5f8fa", pt="pt-8 md:pt-10") %}
+<section style="background-color: {{ tint }}" data-figma="{{ figma }}">
   <div class="container-page {{ pt }} md:pb-10">
     <h2 class="text-h3 font-medium text-heading md:text-h2 md:font-bold">Frequently Asked Questions</h2>
     <div class="{{ 'mt-4 gap-8 md:mt-10 md:gap-10 lg:grid-cols-[minmax(0,971fr)_minmax(0,525fr)]' if layout == 'wide' else 'mt-4 gap-8 md:mt-8 md:gap-10 lg:grid-cols-[minmax(0,886fr)_minmax(0,590fr)] lg:gap-[60px]' }} grid items-start" x-data="{ open: null }">
       <div>
         {% for i in items %}
         {% set n = loop.index0 %}
-        <div class="border-b border-secondary-200 py-4">
+        <div class="border-b border-secondary-200">
           <h3>
             <button type="button" {% if i.a %}@click="open = open === {{ n }} ? null : {{ n }}" :aria-expanded="open === {{ n }}" aria-controls="faq-{{ figma | slugify }}-{{ n }}"{% else %}data-proto{% endif %}
-                    class="flex w-full items-center justify-between gap-3 text-left text-lg font-medium" :class="open === {{ n }} ? 'text-accent' : 'text-ink hover:text-primary-500'">
+                    class="flex w-full items-center justify-between gap-3 py-4 text-left text-lg font-medium" :class="open === {{ n }} ? 'text-accent' : 'text-ink hover:text-primary-500'">
               {{ i.q }}
-              <span x-show="open !== {{ n }}">{% icon "dropdown", "h-6 w-6 text-ink" %}</span>
-              <span x-show="open === {{ n }}" x-cloak>{% icon "dropdown-up", "h-6 w-6 text-accent" %}</span>
+              <span x-show="open !== {{ n }}">{% icon "dropdown", "h-7 w-7 text-ink" %}</span>
+              <span x-show="open === {{ n }}" x-cloak>{% icon "dropdown-up", "h-7 w-7 text-accent" %}</span>
             </button>
           </h3>
           {% if i.a %}
           <div id="faq-{{ figma | slugify }}-{{ n }}" x-show="open === {{ n }}" x-collapse x-cloak>
-            <div class="flex flex-col gap-3 pt-3">{% for p in i.a %}<p class="text-lg text-body">{{ p }}</p>{% endfor %}</div>
+            <div class="-mt-1 flex flex-col gap-3 pb-4">{% for p in i.a %}<p class="text-lg text-body">{{ p }}</p>{% endfor %}</div>
           </div>
           {% endif %}
         </div>

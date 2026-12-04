@@ -31,7 +31,7 @@ figma: "14714:137202"
   <section class="flex flex-col gap-4 md:gap-6" data-figma="14714:137243">
     <div class="flex flex-col gap-1">
       <h2 class="text-h4 font-medium tracking-title text-heading md:text-h3 md:tracking-normal">Address Book</h2>
-      <a x-show="count > 0" href="/customer/address/new/" class="flex w-fit items-center gap-1 text-base text-primary-500 hover:text-ink hover:underline max-md:underline max-md:underline-offset-2">New Address{% icon "arrow-right", "h-7 w-7" %}</a>
+      <a x-show="count > 0" href="/customer/address/new/" class="flex w-fit items-center gap-1 text-base text-primary-500 hover:text-ink hover:underline max-md:underline max-md:underline-offset-2">New Address{% icon "arrow-right" %}</a>
     </div>
 
     <div x-show="count > 0" class="flex flex-col gap-8 md:gap-6" data-figma="14714:137247">
@@ -45,8 +45,8 @@ figma: "14714:137202"
             {% call acc.cardRow("City:") %}{{ a.city }}{% endcall %}
           </dl>
           <div class="{{ acc.cardActionsCls }}">
-            <a href="/customer/address/new/" aria-label="Edit address {{ a.street }}" class="{{ acc.cardActionCls }}">{% icon "pencil", "h-6 w-6" %}Edit</a>
-            <button type="button" @click="remove($el.closest('[data-row]'))" aria-label="Delete address {{ a.street }}" class="{{ acc.cardActionCls }}">{% icon "trash", "h-6 w-6" %}Delete</button>
+            <a href="/customer/address/new/" aria-label="Edit address {{ a.street }}" class="{{ acc.cardActionCls }}">{% icon "pencil" %}Edit</a>
+            <button type="button" @click="remove($el.closest('[data-row]'))" aria-label="Delete address {{ a.street }}" class="{{ acc.cardActionCls }}">{% icon "trash" %}Delete</button>
           </div>
         </li>
         {% endfor %}
@@ -69,8 +69,8 @@ figma: "14714:137202"
               <td class="px-3 py-3">{{ a.city }}</td>
               <td class="rounded-r py-3 pl-3 pr-6">
                 <span class="flex">
-                  <a href="/customer/address/new/" aria-label="Edit address {{ a.street }}" class="flex h-11 w-11 items-center justify-center rounded text-body hover:bg-secondary-200/60 hover:text-primary-500">{% icon "pencil", "h-6 w-6" %}</a>
-                  <button type="button" @click="remove($el.closest('[data-row]'))" aria-label="Delete address {{ a.street }}" class="flex h-11 w-11 items-center justify-center rounded text-body hover:bg-secondary-200/60 hover:text-primary-500">{% icon "trash", "h-6 w-6" %}</button>
+                  <a href="/customer/address/new/" aria-label="Edit address {{ a.street }}" class="flex h-11 w-11 items-center justify-center rounded text-body hover:bg-secondary-200/60 hover:text-primary-500">{% icon "pencil" %}</a>
+                  <button type="button" @click="remove($el.closest('[data-row]'))" aria-label="Delete address {{ a.street }}" class="flex h-11 w-11 items-center justify-center rounded text-body hover:bg-secondary-200/60 hover:text-primary-500">{% icon "trash" %}</button>
                 </span>
               </td>
             </tr>

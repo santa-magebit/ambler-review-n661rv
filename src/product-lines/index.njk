@@ -28,7 +28,7 @@ permalink: /product-lines/
         <label class="relative block w-full md:w-[320px]">
           <span class="sr-only">Search product lines</span>
           <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-primary-500">{% icon "search" %}</span>
-          <input type="search" x-model="q" placeholder="Search product lines" class="input pl-[60px] font-medium placeholder:font-medium">
+          <input type="search" x-model="q" placeholder="Search product lines" class="input pl-[60px]">
         </label>
         <div class="flex w-full items-center gap-5 md:w-auto" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
           <span class="sr-only shrink-0 text-base text-body md:not-sr-only" id="lines-sort">Sort By:</span>

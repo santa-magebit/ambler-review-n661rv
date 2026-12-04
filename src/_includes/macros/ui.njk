@@ -13,7 +13,7 @@
     <li class="flex items-center gap-1"><a href="/" class="text-primary-500 hover:underline">Home</a></li>
     {% for c in items %}
     <li class="flex items-center gap-1">
-      {% icon "arrow-breadcrumb", "h-6 w-6 text-primary-500" %}
+      {% icon "arrow-breadcrumb", "h-7 w-7 text-primary-500" %}
       {% if c.href and not loop.last %}
       <a href="{{ c.href }}" class="text-primary-500 hover:underline">{{ c.label }}</a>
       {% else %}
@@ -64,9 +64,9 @@
 {% set box = "h-[52px] w-[52px]" if size == 52 else "h-11 w-11" %}
 {% set textClass = textClass or ("text-lg" if size == 52 else "text-sm") %}
 <div class="flex">
-  <button type="button" @click="({{ set }})(Math.max(1, ({{ get }}) - 1))" aria-label="Decrease quantity" class="{{ box }} flex items-center justify-center rounded-l border border-secondary-200 bg-white text-primary-500 hover:bg-secondary-100">{% icon "minus-xs", "h-6 w-6" %}</button>
-  <input aria-label="{{ label }}" inputmode="numeric" :value="{{ get }}" @change="({{ set }})(Math.max(1, parseInt($event.target.value.replace(/\D/g, '')) || 1))" class="{{ box }} border-y border-secondary-200 bg-white text-center {{ textClass }} text-body outline-none focus:border-primary-500">
-  <button type="button" @click="({{ set }})(({{ get }}) + 1)" aria-label="Increase quantity" class="{{ box }} flex items-center justify-center rounded-r border border-secondary-200 bg-white text-primary-500 hover:bg-secondary-100">{% icon "plus-xs", "h-6 w-6" %}</button>
+  <button type="button" @click="({{ set }})(Math.max(1, ({{ get }}) - 1))" aria-label="Decrease quantity" class="{{ box }} flex items-center justify-center rounded-l border border-secondary-200 bg-white text-primary-500 hover:bg-secondary-100">{% icon "minus-xs" %}</button>
+  <input aria-label="{{ label }}" inputmode="numeric" :value="{{ get }}" @change="({{ set }})(Math.max(1, parseInt($event.target.value.replace(/\D/g, '')) || 1))" class="{{ box }} border-y border-secondary-200 bg-white text-center {{ textClass }} font-medium text-body outline-none focus:border-primary-500">
+  <button type="button" @click="({{ set }})(({{ get }}) + 1)" aria-label="Increase quantity" class="{{ box }} flex items-center justify-center rounded-r border border-secondary-200 bg-white text-primary-500 hover:bg-secondary-100">{% icon "plus-xs" %}</button>
 </div>
 {% endmacro %}
 
@@ -89,5 +89,5 @@
 
 {# "card-title" strip label used by category cards: primary text + arrow. size "lg" = 24/32 title. #}
 {% macro cardTitle(label, size="md") %}
-<span class="flex items-center gap-3 text-primary-500 {{ 'text-h3 font-medium tracking-title' if size == 'lg' else 'text-lg font-medium' }}">{{ label }}{% icon "arrow-narrow-right", "h-6 w-6" %}</span>
+<span class="flex items-center gap-3 text-primary-500 {{ 'text-h3 font-medium tracking-title' if size == 'lg' else 'text-lg font-medium' }}">{{ label }}{% icon "arrow-narrow-right" %}</span>
 {% endmacro %}

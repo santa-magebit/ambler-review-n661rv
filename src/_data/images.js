@@ -5,7 +5,7 @@ export default {
   "050f5724": "/img/050f5724.png", // mobile-header 268x192
   "05b4b2ec": "/img/05b4b2ec.jpg", // Instrument Pic 1600x244 (ENT "Disposables" card, 35406:1389, the 3200px Figma fill scaled down)
   "06d43d81": "/img/06d43d81.jpg", // mobile-header 366x310
-  "077f3d82": "/img/077f3d82.jpg", // image 24 2048x768 (Cryosurgical Handpiece Repair hero)
+  "077f3d82": "/img/077f3d82.jpg", // image 24 2048x768 (Cryosurgical Handpiece Repair hero) [hero file: 3200x1200, the 2048px Figma fill upscaled 4x (Real-ESRGAN), the Erigitronics marking kept from the original]
   "0c03b05c": "/img/0c03b05c.png", // image 108x108
   "0cdfda6c": "/img/0cdfda6c.jpg", // Eye Image 1920x480
   "0d9fa3de": "/img/0d9fa3de.jpg", // mobile-header 366x200
@@ -13,7 +13,7 @@ export default {
   "0f5459fa": "/img/0f5459fa.png", // image 195x32
   "0fd85d1e": "/img/0fd85d1e.png", // Fiegert 1 147x40
   "11463f33": "/img/11463f33.png", // image 195x32
-  "14c60877": "/img/14c60877.jpg", // Hero Image Oph 2600x1451 (Ambler Alliance hero handshake, 35406:1106, the 4096px Figma fill scaled down)
+  "14c60877": "/img/14c60877.jpg", // Hero Image Oph 2600x1451 (Ambler Alliance hero handshake, 35406:1106, the 4096px Figma fill scaled down) [hero file: 3600x2009 from the 4096px Figma fill]
   "1582796d": "/img/1582796d.jpg", // MaxAC 20D Lens 1000x963 (Sterilization Products "Ultrasonic Cleaners" card, the 1672px Figma fill as JPEG)
   "17193ea2": "/img/17193ea2.png", // Instrument Pic 750x430 (ENT "Sinus" and "General Nasal" cards, 35406:1338)
   "1907881e": "/img/1907881e.png", // mobile-header 366x258
@@ -21,8 +21,8 @@ export default {
   "209da060": "/img/209da060.jpg", // mobile-header 366x200
   "2198b407": "/img/2198b407.png", // image 108x108
   "21df6061": "/img/21df6061.jpg", // Geuder D.D. Koch aspiration handpiece G-22100, amblersurgical.com product photo 1400x313 (Product Lines hover)
-  "21fc3c67": "/img/21fc3c67.png", // Eye Image 1920x480
-  "2578dcdb": "/img/2578dcdb.jpg", // Eye Image 1960x490
+  "21fc3c67": "/img/21fc3c67.jpg", // Eye Image 1920x480 [hero file: 3198x986, the Figma fill as JPEG]
+  "2578dcdb": "/img/2578dcdb.jpg", // Eye Image 1960x490 [hero file: 3200x1067, the 1200px Figma fill upscaled 4x (Real-ESRGAN), the "Alcon" marking kept from the original]
   "272be983": "/img/272be983.png", // image 195x32
   "2c1b3551": "/img/2c1b3551.jpg", // mobile-header 366x200
   "2c25871a": "/img/2c25871a.jpg", // MaxAC 20D Lens 1200x635 (Sterilization Products "Instrument Guards" card, the 4096px Figma fill as JPEG)
@@ -49,11 +49,11 @@ export default {
   "513dc3d7": "/img/513dc3d7.jpg", // mobile-header 366x310
   "5266a0eb": "/img/5266a0eb.png", // mobile-header 366x310
   "55dde4bd": "/img/55dde4bd.jpg", // mobile-header 974x522
-  "568ab6e3": "/img/568ab6e3.jpg", // Hero Image Oph 1125x375 (Sterilization Products hero, 35098:39470)
+  "568ab6e3": "/img/568ab6e3.jpg", // Hero Image Oph 1125x375 (Sterilization Products hero, 35098:39470) [hero file: 2880x960, the 1125px Figma fill upscaled 4x (Real-ESRGAN), the lid logo and phone number kept from the original]
   "56d61c03": "/img/56d61c03.jpg", // amblersurgical.com Diamond_Conversion.jpg 940x370 (Diamond Knife Repair "Blade Conversions" before/after, 35460:3082)
-  "5701dcf9": "/img/5701dcf9.jpg", // Hero 1920x528
+  "5701dcf9": "/img/5701dcf9.jpg", // Hero 1920x528 [hero file: 3298x1236, the Figma fill as JPEG]
   "583abbc0": "/img/583abbc0.jpg", // mobile-header 366x200
-  "5c7a3629": "/img/5c7a3629.jpg", // Instrument Image 1800x1005 (Ambler Alliance "Simplify Surgical Purchasing" band, 35406:1138, the 4096px Figma fill scaled down)
+  "5c7a3629": "/img/5c7a3629.jpg", // Instrument Image 1800x1005 (Ambler Alliance "Simplify Surgical Purchasing" band, 35406:1138, the 4096px Figma fill scaled down) [hero file: 2600x1451 from the 4096px Figma fill]
   "5d62af3b": "/img/5d62af3b.png", // mobile-header 366x310
   "622363e5": "/img/622363e5.jpg", // Toothbrush-style cleaning brush 243001BBG, amblersurgical.com product photo 1400x562 (also the "Cleaning Brushes" card)
   "630c4e4c": "/img/630c4e4c.jpg", // mobile-header 366x200
@@ -64,7 +64,7 @@ export default {
   "66e4e59f": "/img/66e4e59f.png", // mobile-header 369x313
   "6790e919": "/img/6790e919.jpg", // Instrument guards 092001BBG, amblersurgical.com product photo 1400x640
   "698c2272": "/img/698c2272.jpg", // mobile-header 366x200
-  "6aae2b57": "/img/6aae2b57.jpg", // Hero 1920x344
+  "6aae2b57": "/img/6aae2b57.jpg", // Hero 1920x344 [hero file: 2400x2400, the 1200px Figma fill upscaled 4x (Real-ESRGAN)]
   "6bda460e": "/img/6bda460e.jpg", // image 2 37x24
   "7291b38f": "/img/7291b38f.png", // mobile-header 369x313
   "74c4bce9": "/img/74c4bce9.jpg", // mobile-header 366x200
@@ -83,7 +83,7 @@ export default {
   "8a3fae28": "/img/8a3fae28.png", // image 108x108
   "8c9b5f40": "/img/8c9b5f40.jpg", // Why Us image 1250x732
   "8d9bd5b2": "/img/8d9bd5b2.png", // Instrument Pic 1600x217 (ENT "Laryngeal" and "General Throat" cards, 35406:1348, the 4096px Figma fill scaled down)
-  "91e2c639": "/img/91e2c639.jpg", // Hero Image Oph 1289x484
+  "91e2c639": "/img/91e2c639.jpg", // Hero Image Oph 1289x484 [hero file: 2880x960, the 1575px Figma fill upscaled 4x (Real-ESRGAN), the Ambler instrument marking kept from the original]
   "930848f8": "/img/930848f8.jpg", // mobile-header 366x200
   "93209bbc": "/img/93209bbc.jpg", // mobile-header 366x200
   "93e4ccd4": "/img/93e4ccd4.jpg", // Hero 1920x376
@@ -98,7 +98,7 @@ export default {
   "a9a24800": "/img/a9a24800.png", // ambler.logo 1 298x80
   "a9a5e53d": "/img/a9a5e53d.png", // mobile-header 366x310 (Free Lifetime Repair hook)
   "aa309b56": "/img/aa309b56.jpg", // mobile-header 366x200
-  "aac4f963": "/img/aac4f963.jpg", // Oph Forceps Header Graphic 1920x480
+  "aac4f963": "/img/aac4f963.jpg", // Oph Forceps Header Graphic 1920x480 [hero file: 3200x1067, the 1200px Figma fill upscaled 4x (Real-ESRGAN)]
   "aadc3c4a": "/img/aadc3c4a.jpg", // img 108x108
   "aae7aac2": "/img/aae7aac2.jpg", // geuder_wbw_2022 1 141x42
   "ac11dc60": "/img/ac11dc60.jpg", // image 8 1728x910 (Sterilization Products SEO band, 35098:39676, as JPEG)
@@ -110,8 +110,8 @@ export default {
   "b7a3c44f": "/img/b7a3c44f.png", // mobile-header 366x310
   "b92bdf3f": "/img/b92bdf3f.jpg", // mobile-header 366x310
   "bbd147f3": "/img/bbd147f3.png", // Instrument Pic 738x900 (ENT "General Ear" and "Middle/Inner Ear" cards, 35406:1328, the 3568px Figma fill scaled down)
-  "bdd345e8": "/img/bdd345e8.jpg", // Oph Forceps Header Graphic 1081x636
-  "be970610": "/img/be970610.jpg", // Eye Image 1920x480
+  "bdd345e8": "/img/bdd345e8.jpg", // Oph Forceps Header Graphic 1081x636 [hero file: 3200x1067, the 1200px Figma fill upscaled 4x (Real-ESRGAN), the D&K and Duckworth markings kept from the original]
+  "be970610": "/img/be970610.jpg", // Eye Image 1920x480 [hero file: 3200x1633 from the 4095px Figma fill]
   "becc0b30": "/img/becc0b30.jpg", // mobile-header 366x258
   "c19e9704": "/img/c19e9704.png", // mobile-header 366x200
   "c2747fef": "/img/c2747fef.jpg", // Hero 1920x440
@@ -143,8 +143,8 @@ export default {
   "ec2b7392": "/img/ec2b7392.jpg", // Brand Image 175x44
   "ea0e3c47": "/img/ea0e3c47.jpg", // image 27 4096x2732 (Meeting Schedule hero trade show booth, 35504:25542, as JPEG 2048px)
   "f188b990": "/img/f188b990.jpg", // Eye Image 2064x492 (Free Lifetime Repair hero)
-  "f9ef9b10": "/img/f9ef9b10.jpg", // Hero Image Oph 2600x867 (ENT hero otoscope, 35406:1309, the 4096px Figma fill scaled down)
-  "fb1d6319": "/img/fb1d6319.jpg", // Eye Image 1600x800
+  "f9ef9b10": "/img/f9ef9b10.jpg", // Hero Image Oph 2600x867 (ENT hero otoscope, 35406:1309, the 4096px Figma fill scaled down) [hero file: 3600x1201 from the 4096px Figma fill]
+  "fb1d6319": "/img/fb1d6319.jpg", // Eye Image 1600x800 [hero file: 3200x1697 from the 4094px Figma fill]
   "fc756c22": "/img/fc756c22.jpg", // Mini plastic instrument sterilization tray 93-230, amblersurgical.com product photo 1206x1400
   "fc765b3e": "/img/fc765b3e.png", // Rumex_LOGO_97804edd-f911-4b3a-87fb-4434e 162x38
   "bd561b8b": "/img/bd561b8b.jpg", // 5614E Westcott tenotomy scissors, amblersurgical.com product photo 900x234 (Browse by Type > Scissors)
@@ -183,6 +183,6 @@ export default {
   "f3a626bd": "/img/f3a626bd.jpg", // 5645E McPherson-Vannas iris scissors, amblersurgical.com product photo 900x211 (Browse by Type > Scissors)
   "b5169840": "/img/b5169840.jpg", // 16-2500 Potts-Smith scissors, amblersurgical.com product photo 899x378 (Browse by Type > Scissors)
   "e26f25d1": "/img/e26f25d1.jpg", // 79-909 Potts-Smith dissecting scissors, amblersurgical.com product photo 900x372 (Browse by Type > Scissors)
-  "cb0e27aa": "/img/cb0e27aa.jpg", // Scissors header 1500x500: the Forceps header (aac4f963) backdrop with amblersurgical.com photos of 5614E, 79-352, 1-111 and 78-872 (Browse by Type > Scissors hero)
-  "d0fc6447": "/img/d0fc6447.jpg", // scissors-specialty 645x406, amblersurgical.com/browse-by-type/scissors "Surgical Scissors for Every Specialty" photo (Scissors info band)
+  "cb0e27aa": "/img/cb0e27aa.jpg", // Scissors header 1500x500: the Forceps header (aac4f963) backdrop with amblersurgical.com photos of 5614E, 79-352, 1-111 and 78-872 (Browse by Type > Scissors hero) [hero file: 3000x1000, rebuilt at 2x on the upscaled aac4f963, instruments cut out by background connectivity (white touching the photo edge or large enclosed openings) so their highlights stay]
+  "d0fc6447": "/img/d0fc6447.jpg", // scissors-specialty 645x406, amblersurgical.com/browse-by-type/scissors "Surgical Scissors for Every Specialty" photo (Scissors info band) [hero file: 1800x1133, the 645px live photo upscaled 4x (Real-ESRGAN), the instrument markings kept from the original]
 };
